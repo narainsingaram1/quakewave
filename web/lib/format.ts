@@ -1,11 +1,10 @@
 import { distanceKm } from "./traveltime";
-import type { City } from "./types";
 
 const COMPASS = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"];
 
 /** "18 km northeast of Ridgecrest" */
-export function whereabouts(at: { lat: number; lon: number }, cities: City[]): string {
-  let best: City | null = null;
+export function whereabouts(at: { lat: number; lon: number }, cities: { name: string; lat: number; lon: number }[]): string {
+  let best: { name: string; lat: number; lon: number } | null = null;
   let km = Infinity;
   for (const c of cities) {
     const d = distanceKm(at, c);
@@ -28,6 +27,13 @@ const DATE = new Intl.DateTimeFormat("en-US", {
 
 export const clock = (ms: number): string => TIME.format(ms);
 export const date = (ms: number): string => DATE.format(ms);
+
+/** "5 min ago" */
+export function ago(ms: number): string {
+  const min = Math.max(0, Math.round(ms / 60_000));
+  if (min < 60) return `${min} min ago`;
+  return min < 48 * 60 ? `${Math.round(min / 60)} h ago` : `${Math.round(min / 1440)} days ago`;
+}
 
 /** "+12.4 s" relative to a moment. */
 export function offset(ms: number): string {

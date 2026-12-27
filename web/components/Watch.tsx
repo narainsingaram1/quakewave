@@ -1,13 +1,14 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, hasGateway, json, socketUrl } from "@/lib/api";
-import { announce, cityStatus } from "@/lib/countdown";
+import { announce, cityStatus, placeStatus } from "@/lib/countdown";
 import { clock, date } from "@/lib/format";
 import { useNow, useSession } from "@/lib/hooks";
 import { LiveLink } from "@/lib/live";
+import { usePlace } from "@/lib/place";
 import { RecordedPlayer } from "@/lib/recorded";
 import { Session } from "@/lib/session";
-import { TravelTimes, type TravelTable } from "@/lib/traveltime";
+import { distanceKm, TravelTimes, type TravelTable } from "@/lib/traveltime";
 import type { City, Recording, RecordingEntry, ReplayEntry, Site } from "@/lib/types";
 import { EventPanel } from "./EventPanel";
 import { LiveControls } from "./LiveControls";
@@ -49,6 +50,9 @@ function Dashboard({ cities, times, recordings, gateway }: Base) {
   const [replays, setReplays] = useState<ReplayEntry[]>([]);
   const [user, setUser] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [saved] = usePlace();
+  // These replays are Californian. A place elsewhere has no part in them.
+  const place = saved && distanceKm(saved, cities[0]!) < 600 ? saved : null;
   useSession(session);
 
   useEffect(() => {
@@ -109,7 +113,7 @@ function Dashboard({ cities, times, recordings, gateway }: Base) {
 
   const now = useNow(session, 500);
   const quake = session.main();
-  const spoken = announce(quake, cityStatus(quake, cities, now));
+  const spoken = announce(quake, cityStatus(quake, cities, now), placeStatus(quake, place, times, now));
   const refreshUser = useCallback((u: string | null) => setUser(u), []);
 
   return (
@@ -117,8 +121,8 @@ function Dashboard({ cities, times, recordings, gateway }: Base) {
       <h1 className="sr-only">Earthquake early warning, Southern California</h1>
       <p className="sr-only" aria-live="assertive">{spoken}</p>
       <div className="stage">
-        <SeismicMap session={session} cities={cities} times={times} />
-        <Sign session={session} cities={cities} />
+        <SeismicMap session={session} cities={cities} times={times} place={place} />
+        <Sign session={session} cities={cities} times={times} place={place} />
         <p className="stage__clock">
           {now > 0 && (
             <>

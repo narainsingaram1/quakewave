@@ -3,6 +3,7 @@ import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fit, useFrames } from "@/lib/hooks";
+import type { Place } from "@/lib/place";
 import type { QuakeRecord, Session } from "@/lib/session";
 import { color, face } from "@/lib/theme";
 import { destination, type TravelTimes } from "@/lib/traveltime";
@@ -14,7 +15,8 @@ const HOME: [[number, number], [number, number]] = [[-119.95, 32.5], [-115.2, 36
 // Which side of its dot each label sits on, so neighbours do not collide.
 const LABEL_LEFT = new Set(["los-angeles", "ridgecrest"]);
 
-function style(): maplibregl.StyleSpecification {
+/** The base map every page shares. */
+export function mapStyle(): maplibregl.StyleSpecification {
   const line = (id: string, paint: maplibregl.LineLayerSpecification["paint"]): maplibregl.LineLayerSpecification => ({
     id, type: "line", source: id, layout: { "line-join": "round", "line-cap": "round" }, paint,
   });
@@ -38,7 +40,7 @@ function style(): maplibregl.StyleSpecification {
 
 interface Hover { x: number; y: number; site: Site }
 
-export function SeismicMap({ session, cities, times }: { session: Session; cities: City[]; times: TravelTimes }) {
+export function SeismicMap({ session, cities, times, place }: { session: Session; cities: City[]; times: TravelTimes; place: Place | null }) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
@@ -50,7 +52,7 @@ export function SeismicMap({ session, cities, times }: { session: Session; citie
     let m: maplibregl.Map;
     try {
       m = new maplibregl.Map({
-        container: box.current, style: style(), bounds: HOME, fitBoundsOptions: { padding: padding(box.current) },
+        container: box.current, style: mapStyle(), bounds: HOME, fitBoundsOptions: { padding: padding(box.current) },
         minZoom: 4.6, maxZoom: 10, maxBounds: [[-126, 28.8], [-109.5, 40.2]], attributionControl: false,
         dragRotate: false, pitchWithRotate: false, touchPitch: false,
       });
@@ -96,7 +98,11 @@ export function SeismicMap({ session, cities, times }: { session: Session; citie
     stations(ctx, m, session, now);
     if (quake) epicenter(ctx, m, quake);
     labels(ctx, m, cities);
-  }, [session, cities, times]);
+    if (place) {
+      const { x, y } = m.project([place.lon, place.lat]);
+      placeMark(ctx, x, y);
+    }
+  }, [session, cities, times, place]);
   useFrames(draw);
 
   return (
@@ -282,4 +288,15 @@ function labels(ctx: CanvasRenderingContext2D, m: maplibregl.Map, cities: City[]
     ctx.strokeText(c.name, x + (left ? -9 : 9), y);
     ctx.fillText(c.name, x + (left ? -9 : 9), y);
   }
+}
+
+/** The marker for the visitor's place, the same on every map. */
+export function placeMark(ctx: CanvasRenderingContext2D, x: number, y: number): void {
+  ctx.beginPath();
+  ctx.arc(x, y, 8, 0, 2 * Math.PI);
+  ctx.fillStyle = color.caution;
+  ctx.strokeStyle = color.ink;
+  ctx.lineWidth = 3;
+  ctx.fill();
+  ctx.stroke();
 }

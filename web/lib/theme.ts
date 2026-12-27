@@ -7,6 +7,7 @@ export const color = {
   panel: "#fbfcfb",
   p: "#1b62b5",
   s: "#c8371b",
+  caution: "#f6b91a",
   sea: "#a9c3ca",
   land: "#e8e6db",
   road: "#a69f8c",

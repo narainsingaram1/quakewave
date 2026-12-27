@@ -26,14 +26,21 @@ export default function Page() {
           <li key={name}><h3>{name}</h3><p>{text}</p></li>
         ))}
       </ol>
-      <p>The five services pass messages through a log called Redpanda, which keeps every message until it has been dealt with. If a service dies, another picks up where it stopped. You can watch that happen in <Link href="/?run=ridgecrest-server-killed">this recorded run</Link>, where one detector is killed two seconds into the Ridgecrest earthquake.</p>
+      <p>The five services pass messages through a log called Redpanda, which keeps every message until it has been dealt with. If a service dies, another picks up where it stopped. You can watch that happen in <Link href="/replays?run=ridgecrest-server-killed">this recorded run</Link>, where one detector is killed two seconds into the Ridgecrest earthquake.</p>
 
-      <h2>Reading the Watch page</h2>
-      <p>The green sign works like the mileage signs on California freeways, except the number is seconds until shaking. Cities too close to the source say so: no system can warn them.</p>
+      <h2>The Watch globe</h2>
+      <p>Drag to turn it, scroll to zoom, and click an earthquake to play it. The rings are where the waves should be, from a standard model of the Earth, and stations change color as each wave reaches them. These are calculations; the Replays page plays real recordings.</p>
+
+      <h2>Reading the Replays page</h2>
+      <p>The green sign works like the mileage signs on California freeways, except the number is seconds until shaking. Cities too close to the source say so: no system can warn them. The word beside each city is how hard it is expected to shake there, so a long countdown to weak shaking does not look like an emergency.</p>
+      <p>If <Link href="/place">your place</Link> is in the region, it appears on a yellow panel at the top of the sign.</p>
+
+      <h2>From California to the world</h2>
+      <p>The detector was trained in Southern California, but it also <Link href="/results#world">works on large earthquakes in Italy and New Zealand</Link> without retraining. The Your place page takes what was learned there, about two seconds from the fourth station feeling the P-wave to an alert, and applies it to open stations everywhere. Where fewer than four are close enough, it says so. Japan, China, Taiwan and others run dense networks whose data is not fully open, so their own services do better than this page suggests.</p>
       <p>The plot on the right places each station&rsquo;s recording at its distance from the source. The dashed blue line is where the P-wave should be, the solid red line the S-wave. Where the two spread apart, there is time to act.</p>
 
       <h2>What this is not</h2>
-      <p>This does not predict earthquakes. It reacts after one has started. It does not send alerts to anyone, and it covers only Southern California. For real alerts, use the MyShake app or the Wireless Emergency Alerts already on your phone.</p>
+      <p>This does not predict earthquakes. It reacts after one has started. It does not send alerts to anyone, and its live detector follows only Southern California. For real alerts, use your country&rsquo;s official service; in California that is the MyShake app.</p>
 
       <h2>Credits</h2>
       <p>The design follows <a href="https://github.com/AI4EPS/QuakeFlow">QuakeFlow</a>, an earthquake monitoring system by Weiqiang Zhu and colleagues; no code was taken from it. Recordings, picks and catalog come from the Southern California Earthquake Data Center at Caltech (<a href="https://doi.org/10.7909/C3WD3xH1">doi:10.7909/C3WD3xH1</a>). Magnitudes use the relationship published by Kuyuk and Allen in 2013.</p>

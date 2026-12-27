@@ -153,7 +153,7 @@ func (g *gateway) protect(next http.Handler) http.Handler {
 		h.Set("X-Content-Type-Options", "nosniff")
 		h.Set("X-Frame-Options", "DENY")
 		h.Set("Referrer-Policy", "same-origin")
-		h.Set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' ws: wss:; frame-ancestors 'none'")
+		h.Set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://s3.amazonaws.com; worker-src 'self' blob:; connect-src 'self' ws: wss: https://earthquake.usgs.gov https://s3.amazonaws.com; frame-ancestors 'none'")
 		if o := r.Header.Get("Origin"); o != "" && !sameHost(o, r.Host) {
 			ok := false
 			for _, a := range allowed {

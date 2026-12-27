@@ -2,28 +2,99 @@
 import { useEffect, useState } from "react";
 import { json } from "@/lib/api";
 import { day, percent, town, type Benchmark, type Range } from "@/lib/benchmark";
-import type { City } from "@/lib/types";
+import { intensity } from "@/lib/shaking";
+import { distanceKm } from "@/lib/traveltime";
+import { ALERT_OVERHEAD, WorldTimes, type WorldTable } from "@/lib/world";
+import type { City, Site } from "@/lib/types";
 import { Legend, Scatter, ShareBars } from "./Charts";
 
 const MODEL = "#1b62b5";
 const CLASSIC = "#d07f00";
 
 export function Results() {
-  const [data, setData] = useState<{ b: Benchmark; cities: City[] } | null>(null);
+  const [data, setData] = useState<{ b: Benchmark; cities: City[]; shaking: Shaken[]; abroad: Abroad | null; times: WorldTimes } | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
-    Promise.all([json<Benchmark>("/data/benchmark.json"), json<{ targets: City[] }>("/data/targets.json")])
-      .then(([b, c]) => setData({ b, cities: c.targets }))
+    Promise.all([json<Benchmark>("/data/benchmark.json"), json<{ targets: City[] }>("/data/targets.json"),
+      json<{ quakes: Shaken[] }>("/data/shaking.json").catch(() => ({ quakes: [] })), json<Abroad>("/data/abroad.json").catch(() => null), json<WorldTable>("/data/world/times.json")])
+      .then(([b, c, s, abroad, t]) => setData({ b, cities: c.targets, shaking: s.quakes, abroad, times: new WorldTimes(t) }))
       .catch(() => setFailed(true));
   }, []);
   if (failed) return <main id="main" className="page"><h1>Results</h1><p>No benchmark has been run for this build. Run <code>make benchmark</code> and reload.</p></main>;
   if (!data) return <main id="main" className="loading">Loading results</main>;
-  return <Report b={data.b} cities={data.cities} />;
+  return <Report {...data} />;
 }
 
 const r = (x: Range, unit: string, digits = 1) => (x.n ? `${x.median!.toFixed(digits)}${unit}` : "none");
 
-function Report({ b, cities }: { b: Benchmark; cities: City[] }) {
+/** What stations recorded in one earthquake, from bench/shaking.py. */
+interface Shaken { id: string; title: string; lat: number; lon: number; depthKm: number; magnitude: number; stations: (Site & { mmi: number })[] }
+
+/** Predicted minus recorded shaking at every station, in Mercalli levels. */
+function misses(q: Shaken, magnitude: number): number[] {
+  return q.stations.map((s) => intensity(magnitude, distanceKm(q, s), q.depthKm) - s.mmi).sort((a, b) => a - b);
+}
+const within = (e: number[]) => (e.length ? percent(e.filter((x) => Math.abs(x) <= 1).length / e.length) : "");
+const lean = (e: number[]) => { const m = e[e.length >> 1]!; return Math.abs(m) < 0.05 ? "None" : `${Math.abs(m).toFixed(1)} too ${m > 0 ? "strong" : "weak"}`; };
+
+function Strength({ quakes, b }: { quakes: Shaken[]; b: Benchmark }) {
+  const every = quakes.flatMap((q) => misses(q, q.magnitude));
+  return (
+    <section id="shaking">
+      <h2>How hard it shakes</h2>
+      <p>The shaking shown on this site is an estimate from size and distance, using a formula published by Allen, Wald and Worden in 2012. We checked it against what {every.length} station records of four real earthquakes measured. {within(every)} were within one level on the ten-level Mercalli scale.</p>
+      <div className="scroll" tabIndex={0} role="region" aria-label="Expected against recorded shaking">
+        <table className="table">
+          <thead><tr><th scope="col">Earthquake</th><th scope="col">Stations</th><th scope="col">Within one level</th><th scope="col">Typical error, in levels</th><th scope="col">Within one level, using our own size estimate</th></tr></thead>
+          <tbody>
+            {[...quakes].sort((x, y) => y.magnitude - x.magnitude).map((q) => {
+              const e = misses(q, q.magnitude);
+              const ours = b.showcase.find((s) => s.magnitude.toFixed(2) === q.magnitude.toFixed(2))?.finalMagnitude;
+              return <tr key={q.id}><th scope="row">{q.title}, {q.magnitude.toFixed(1)}</th><td>{e.length}</td><td>{within(e)}</td><td>{lean(e)}</td><td>{ours ? `${within(misses(q, ours))}, sized at ${ours.toFixed(1)}` : ""}</td></tr>;
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p>The last column is what the Replays page has to work with. When the size comes out too high, so does the shaking: treat it as a guide to the order of places, not an exact level.</p>
+      <p className="aside">Stations that barely rose above their background noise are left out, which favors places that shook harder. Local soil is not included.</p>
+    </section>
+  );
+}
+
+/** The same system on earthquakes elsewhere, from bench/abroad.py. */
+interface Abroad {
+  rows: { id: string; title: string; time: number; magnitude: number; depth: number; stations: number; fourthKm: number; alerted: boolean; falseAlerts: number; alertAfter?: number; firstMagnitude?: number; finalMagnitude?: number; finalErrorKm?: number }[];
+  missing: { title: string; why: string }[];
+}
+
+function Elsewhere({ data, times }: { data: Abroad; times: WorldTimes }) {
+  const rows = [...data.rows].sort((a, b) => a.fourthKm - b.fourthKm);
+  const hits = rows.filter((x) => x.alerted).length;
+  const wrong = rows.reduce((n, x) => n + x.falseAlerts, 0);
+  return (
+    <section id="world">
+      <h2>Outside California</h2>
+      <p>The detector learned only from Southern California. We ran it, unchanged, on large earthquakes in New Zealand, Italy and Greece, from a list fixed beforehand. It alerted on {hits} of {rows.length}, with {wrong || "no"} false {wrong === 1 ? "alert" : "alerts"} in the 45 seconds before each one. How close the stations are decides it, so the table is in that order.</p>
+      <div className="scroll" tabIndex={0} role="region" aria-label="Earthquakes outside California">
+        <table className="table">
+          <thead><tr><th scope="col">Earthquake</th><th scope="col">Fourth-nearest station</th><th scope="col">First alert</th><th scope="col">Our map would say</th><th scope="col">First size</th><th scope="col">Final size</th><th scope="col">Location error</th></tr></thead>
+          <tbody>
+            {rows.map((x) => (
+              <tr key={x.id}><th scope="row">{x.title}, {x.magnitude.toFixed(1)}</th><td>{x.fourthKm} km</td><td>{x.alerted ? `${x.alertAfter!.toFixed(1)} s` : "None"}</td>
+                <td>{(times.p(x.fourthKm, x.depth) + ALERT_OVERHEAD).toFixed(1)} s</td><td>{x.firstMagnitude?.toFixed(1) ?? ""}</td><td>{x.finalMagnitude?.toFixed(1) ?? ""}</td><td>{x.finalErrorKm !== undefined ? `${Math.round(x.finalErrorKm)} km` : ""}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="aside">
+        {data.missing.length > 0 && `Could not be tested: ${data.missing.map((m) => `${m.title} (${m.why})`).join("; ")}. `}
+        The Visso alert came late because a small shock seconds earlier confused the system. Each recording is under two minutes long, so this says little about false alerts over months of listening.
+      </p>
+    </section>
+  );
+}
+
+function Report({ b, cities, shaking, abroad, times }: { b: Benchmark; cities: City[]; shaking: Shaken[]; abroad: Abroad | null; times: WorldTimes }) {
   const m = b.detectors.model;
   const c = b.detectors.stalta;
   const s = m.summary;
@@ -88,7 +159,7 @@ function Report({ b, cities }: { b: Benchmark; cities: City[] }) {
         </div>
         <div>
           <h2>Estimating the size</h2>
-          <p>Final estimate against the official catalog. Very large earthquakes come out low, because the first seconds of a rupture look alike. Rings are the replays on the Watch page, which the benchmark rules leave out.</p>
+          <p>Final estimate against the official catalog. Very large earthquakes come out low, because the first seconds of a rupture look alike. Rings are the replays on the Replays page, which the benchmark rules leave out.</p>
           <Scatter width={530} height={400} summary="Estimated magnitude against catalog magnitude"
             x={{ min: 3.8, max: 7.4, ticks: [4, 5, 6, 7], label: "Catalog magnitude" }} y={{ min: 3, max: 7.4, ticks: [3, 4, 5, 6, 7], label: "Our final estimate" }}
             reference={{ from: [3.8, 3.8], to: [7.4, 7.4], label: "Perfect match" }}
@@ -96,6 +167,10 @@ function Report({ b, cities }: { b: Benchmark; cities: City[] }) {
               tip: <>{quakeTip(e)}<span>Estimated {e.finalMagnitude.toFixed(1)}</span></> }] : [])) }]} />
         </div>
       </section>
+
+      {abroad && <Elsewhere data={abroad} times={times} />}
+
+      {shaking.length > 0 && <Strength quakes={shaking} b={b} />}
 
       {b.faults && (
         <section>
@@ -142,7 +217,7 @@ function Report({ b, cities }: { b: Benchmark; cities: City[] }) {
             <li>Places near the source get no warning. That is physics, not a bug.</li>
             <li>Very large earthquakes are underestimated: {magnitudeNote(b.showcase)}. The benchmark itself has none above {Math.max(...must.map((e) => e.magnitude)).toFixed(1)}, because its rules ask for isolated earthquakes.</li>
             <li>Network delay is simulated from a typical distribution, and processing adds {b.processingSeconds} s measured on one laptop.</li>
-            <li>Only Southern California, and only 202 of its stations.</li>
+            <li>The full benchmark covers only Southern California, with 202 of its stations. Elsewhere there are the few earthquakes above.</li>
             <li>Offshore and border earthquakes have stations on one side only, so their locations are weaker.</li>
           </ul>
           <h3>Rules set before the results</h3>

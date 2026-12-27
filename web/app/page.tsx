@@ -1,5 +1,5 @@
-import { Watch } from "@/components/Watch";
+import { WorldWatch } from "@/components/WorldWatch";
 
 export default function Page() {
-  return <Watch />;
+  return <WorldWatch />;
 }

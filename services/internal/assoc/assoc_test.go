@@ -205,6 +205,30 @@ func TestMainshockRightAfterAForeshock(t *testing.T) {
 
 // S-waves are stronger than P-waves. Mislabelled as P, they must not start a
 // second earthquake.
+// The dashboard drops revisions it has already seen for an ID, so a mainshock
+// that shared its foreshock's ID would never be shown. Found on the 2016 Visso
+// earthquake in Italy.
+func TestForeshockAndMainshockGetTheirOwnIDs(t *testing.T) {
+	st := network()
+	small := picks(quake{34.7, -118.0, 8, 3.2, 60}, st, 1)
+	big := picks(quake{34.7, -118.0, 8, 6.2, 200}, st, 2)
+	for _, p := range big {
+		p.OnsetTimeNs += 5e9
+		p.WindowEndNs += 5e9
+		p.AvailableTimeNs += 5e9
+	}
+	all := append(small, big...)
+	sort.SliceStable(all, func(i, j int) bool { return all[i].AvailableTimeNs < all[j].AvailableTimeNs })
+	e := engine(st)
+	revs := feed(e, all)
+	if len(e.events) != 2 {
+		t.Fatalf("want a foreshock and a mainshock, got %d events", len(e.events))
+	}
+	if ids := eventIDs(revs); len(ids) != 2 {
+		t.Fatalf("two earthquakes share an ID: %v", ids)
+	}
+}
+
 func TestMislabelledSWavesDoNotStartAnEvent(t *testing.T) {
 	st := network()
 	q := quake{34.7, -118.0, 9, 5, 150}

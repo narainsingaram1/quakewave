@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { cityStatus } from "../lib/countdown";
+import { cityStatus, placeStatus } from "../lib/countdown";
 import { whereabouts } from "../lib/format";
 import { Session } from "../lib/session";
 import { distanceKm, TravelTimes } from "../lib/traveltime";
-import type { City, Quake } from "../lib/types";
+import type { City, Quake, Recording } from "../lib/types";
 
 const cities: City[] = JSON.parse(readFileSync("public/data/targets.json", "utf8")).targets;
 const times = new TravelTimes(JSON.parse(readFileSync("public/data/traveltimes.json", "utf8")));
@@ -18,7 +18,7 @@ const quake = (revision: number, extra: Partial<Quake> = {}): Quake => ({
 describe("countdown", () => {
   const session = new Session();
   session.apply({ kind: "event", data: quake(1) });
-  const at = (now: number) => cityStatus(session.main(), cities, now).map((r) => [r.city.id, r.outlook, r.left]);
+  const at = (now: number) => cityStatus(session.main(), cities, now).map((r) => [r.id, r.outlook, r.left]);
 
   it("says no warning is possible when the S-wave beat the alert", () => {
     expect(at(6000)[0]).toEqual(["ridgecrest", "late", 0]);
@@ -27,6 +27,20 @@ describe("countdown", () => {
     expect(at(6000)[1]).toEqual(["los-angeles", "counting", 51]);
     expect(at(57_000)[1]![1]).toBe("shaking");
     expect(at(80_000)[1]![1]).toBe("passed");
+  });
+  it("gives a visitor's own place the same countdown the server gives a city", () => {
+    const run = JSON.parse(readFileSync("public/data/recordings/ridgecrest.json", "utf8")) as Recording;
+    const events = run.updates.flatMap((u) => (u.kind === "event" && u.data.alertedAt !== null ? [u.data] : []));
+    expect(events.length).toBeGreaterThan(3);
+    for (const q of events) {
+      const rows = cityStatus(q, cities, q.decided);
+      for (const c of cities) {
+        const mine = placeStatus(q, { name: c.name, lat: c.lat, lon: c.lon }, times, q.decided)!;
+        const row = rows.find((r) => r.id === c.id)!;
+        expect(Math.abs(mine.s - row.s)).toBeLessThan(500);
+        expect(mine.mmi).toBeCloseTo(row.mmi, 1);
+      }
+    }
   });
   it("shows nothing for a candidate", () => {
     const s = new Session();

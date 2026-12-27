@@ -5,7 +5,7 @@ PY := ml/.venv/bin/python
 PORT ?= 8090
 
 .DEFAULT_GOAL := help
-.PHONY: help demo up down clean monitoring live venv proto test test-go test-py test-web lint train benchmark \
+.PHONY: help demo up down clean monitoring live venv proto test test-go test-py test-web lint train benchmark shaking world \
 	failure-tests failure-tests-kind load-test soak-test kind-up kind-down recordings rollback
 
 help: ## Show this list
@@ -69,6 +69,12 @@ bin/qwtool: $(shell find services -name '*.go')
 benchmark: bin/qwtool ## Regenerate the full benchmark report
 	$(PY) bench/fetch.py
 	cd bench && ../$(PY) score.py && ../$(PY) tune.py && ../$(PY) phasenet.py && ../$(PY) clips.py && ../$(PY) run.py
+
+shaking: ## Measure the shaking recorded in the bundled replays
+	$(PY) bench/shaking.py
+
+world: ## Fetch the worldwide station, earthquake, city and travel-time data again
+	for p in stations quakes times map; do $(PY) bench/world.py $$p & done; wait
 
 load-test: bin/qwtool ## Measure speed at 1x, 5x and 10x the message rate
 	$(PY) bench/load.py

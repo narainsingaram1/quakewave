@@ -141,6 +141,7 @@ func associate(args []string) error {
 	healthy := fs.String("stations", "", "JSON file listing the stations that were recording")
 	tolerance := fs.Float64("tolerance", 0, "override the travel-time tolerance")
 	ratio := fs.Float64("ratio", 0, "override the hit ratio")
+	anywhere := fs.Bool("anywhere", false, "look for sources outside Southern California too")
 	_ = fs.Parse(args)
 	ss, ts, err := sites.Load(*data)
 	if err != nil {
@@ -160,6 +161,9 @@ func associate(args []string) error {
 	}
 	if *ratio > 0 {
 		cfg.MinHitRatio = *ratio
+	}
+	if *anywhere {
+		cfg.Region = assoc.World
 	}
 	st, tg := sites.ForAssoc(ss, ts)
 	e := assoc.New(cfg, traveltime.New(), st, tg, "bench")

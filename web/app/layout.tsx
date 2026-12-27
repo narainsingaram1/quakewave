@@ -11,7 +11,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "QuakeWave", template: "%s | QuakeWave" },
-  description: "Earthquake early warning on real Southern California recordings: detect the first waves, count down to the strong ones. A research simulation.",
+  description: "How much earthquake warning could you get, anywhere on Earth? Real earthquakes, real stations, and a working detector. A research simulation.",
   icons: { icon: "/icon.svg" },
 };
 export const viewport: Viewport = { themeColor: "#f6b91a", width: "device-width", initialScale: 1 };

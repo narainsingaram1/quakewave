@@ -35,3 +35,11 @@ Short notes on choices that were open in the plan, or that changed while buildin
 - When a broker vanished, clients waited up to 34 s for a dead connection to answer. Network timeouts are now a few seconds.
 
 **After a long outage, estimates can be rough for a moment.** Scorers work through a backlog in parallel, so old picks reach the associator out of order. The first alert during normal running is not affected.
+
+**Your place stays in the browser.** The countdown and shaking for a visitor's own place are worked out on the page from the public event stream. The server never learns where anyone is, and the feature also works on the static site.
+
+**Shaking from distance to the source, not to the fault.** The system knows a point and a size, not which way a fault is breaking, so the hypocentral version of Allen, Wald and Worden (2012) is the honest match. It ran high on Ridgecrest and Westmorland (0.6 and 0.8 of a level). It is used as published, because four earthquakes are too few to correct it with.
+
+**The world from open data only.** Watch and Your place use stations whose data anyone can get, from twelve data centres, thinned to 14 km apart. That is the spacing of the network the alert timing was measured on; dense local arrays would make alerts look faster than was ever measured. Where the fourth station is over 150 km away, they show no number.
+
+**One ID per earthquake.** An event's ID came from its first station and a 10-second slot, so a mainshock seconds after a foreshock could get the same ID and be dropped as a repeat. No California recording showed this; the 2016 Visso earthquake in Italy did. A second event in the same slot now gets its own ID. The California benchmark is unchanged. `TestForeshockAndMainshockGetTheirOwnIDs` covers it.

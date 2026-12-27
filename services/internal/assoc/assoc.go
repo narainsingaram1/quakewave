@@ -43,11 +43,23 @@ type Config struct {
 	// CoverageKm of the source is healthy.
 	MinCoverage float64
 	CoverageKm  float64
+	// Sources are looked for inside this box.
+	Region Box
 }
+
+// Box is an area in degrees.
+type Box struct{ MinLat, MaxLat, MinLon, MaxLon float64 }
+
+// Southern California is where the system is tuned and measured. World lifts the
+// limit, for tests on recordings from elsewhere.
+var (
+	SouthernCalifornia = Box{31.5, 37.5, -121.5, -113.5}
+	World              = Box{-90, 90, -180, 180}
+)
 
 // DefaultConfig is what the services and the benchmark both use.
 func DefaultConfig() Config {
-	return Config{MinStations: 4, Tolerance: 1.3, MinHitRatio: 0.5, CancelHitRatio: 0.25, MinCoverage: 0.4, CoverageKm: 80}
+	return Config{MinStations: 4, Tolerance: 1.3, MinHitRatio: 0.5, CancelHitRatio: 0.25, MinCoverage: 0.4, CoverageKm: 80, Region: SouthernCalifornia}
 }
 
 const (
@@ -58,10 +70,6 @@ const (
 	silentGraceS = 1.6 // a pick needs this long after onset to reach us
 	maxArrivals  = 24  // the earliest arrivals decide the location
 	sizedBy      = 16  // nearest measurements used for the magnitude
-	minLat       = 31.5
-	maxLat       = 37.5
-	minLon       = -121.5
-	maxLon       = -113.5
 	coarse       = 0.1
 	fine         = 0.02
 	minDispS     = 0.4 // shortest P-wave snippet used for magnitude
@@ -365,7 +373,12 @@ func (e *Engine) declare(first *arrival) *qwv1.EventRevision {
 	}
 	ev.loc = loc
 	// Built from the earliest pick, which a rebuilt engine sees again.
-	ev.id = seis.ID("event", e.runID, e.stations[support[0].station].ID, int64(math.Floor(float64(e.abs(support[0].onset))/10e9)))
+	slot := int64(math.Floor(float64(e.abs(support[0].onset)) / 10e9))
+	ev.id = seis.ID("event", e.runID, e.stations[support[0].station].ID, slot)
+	// A mainshock can reach the same station in the same slot as its foreshock.
+	for n := 2; slices.ContainsFunc(e.events, func(o *event) bool { return o.id == ev.id }); n++ {
+		ev.id = seis.ID("event", e.runID, e.stations[support[0].station].ID, slot, n)
+	}
 	ev.mag, ev.magErr = e.magnitude(ev)
 	e.events = append(e.events, ev)
 	return e.publish(ev)
@@ -458,8 +471,9 @@ func (e *Engine) locate(arr []*arrival, prior *solution, o Station) (solution, [
 		}
 	}
 	if prior == nil {
-		for lat := math.Max(minLat, o.Lat-searchDeg); lat <= math.Min(maxLat, o.Lat+searchDeg); lat += coarse {
-			for lon := math.Max(minLon, o.Lon-searchDeg); lon <= math.Min(maxLon, o.Lon+searchDeg); lon += coarse {
+		in := e.cfg.Region
+		for lat := math.Max(in.MinLat, o.Lat-searchDeg); lat <= math.Min(in.MaxLat, o.Lat+searchDeg); lat += coarse {
+			for lon := math.Max(in.MinLon, o.Lon-searchDeg); lon <= math.Min(in.MaxLon, o.Lon+searchDeg); lon += coarse {
 				try(lat, lon, 8)
 			}
 		}

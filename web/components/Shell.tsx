@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 
 const PAGES = [
   ["/", "Watch"],
+  ["/place", "Your place"],
+  ["/replays", "Replays"],
   ["/results", "Results"],
   ["/about", "How it works"],
 ] as const;
@@ -15,7 +17,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <>
       <a className="skip" href="#main">Skip to content</a>
       <div className="banner" role="note">
-        <strong>Research simulation, not a real alert.</strong> For real warnings in California, use the MyShake app.
+        <strong>Research simulation, not a real alert.</strong> For real warnings, use your country&rsquo;s official alert service.
       </div>
       <header className="header">
         <Link href="/" className="brand">
