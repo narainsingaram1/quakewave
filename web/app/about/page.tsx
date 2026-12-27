@@ -29,7 +29,7 @@ export default function Page() {
       <p>The five services pass messages through a log called Redpanda, which keeps every message until it has been dealt with. If a service dies, another picks up where it stopped. You can watch that happen in <Link href="/replays?run=ridgecrest-server-killed">this recorded run</Link>, where one detector is killed two seconds into the Ridgecrest earthquake.</p>
 
       <h2>The Watch globe</h2>
-      <p>Drag to turn it, scroll to zoom, and click an earthquake to play it. The rings are where the waves should be, from a standard model of the Earth, and stations change color as each wave reaches them. These are calculations; the Replays page plays real recordings.</p>
+      <p>Drag to turn it, scroll to zoom, and click an earthquake to play it. The rings are where the waves should be, from a standard model of the Earth, and stations change color as each wave reaches them. The dashed blue ring is the fast, weak P-wave; the heavy orange one is the slower S-wave that does the damage, and the gap between them is the warning. The colors inside show how hard the ground shakes, worked out from size and depth. The block of ground beside the map shows how deep it began, to scale. These are calculations; the Replays page plays real recordings.</p>
 
       <h2>Reading the Replays page</h2>
       <p>The green sign works like the mileage signs on California freeways, except the number is seconds until shaking. Cities too close to the source say so: no system can warn them. The word beside each city is how hard it is expected to shake there, so a long countdown to weak shaking does not look like an emergency.</p>

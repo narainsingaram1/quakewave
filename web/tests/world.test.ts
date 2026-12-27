@@ -1,10 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { alertTime, circle, reach, townsFor, type Shock } from "../lib/play";
+import { alertTime, reach, reachBelow, townsFor, type Shock } from "../lib/play";
+import { Playhead } from "../lib/playhead";
 import { readFeed } from "../lib/recent";
-import { intensity } from "../lib/shaking";
+import { intensity, shakingReach } from "../lib/shaking";
 import { distanceKm } from "../lib/traveltime";
 import type { Site } from "../lib/types";
+import { disc } from "../lib/waves";
 import { ALERT_OVERHEAD, felt, readQuakes, readTowns, search, Stations, warningAt, WorldTimes } from "../lib/world";
 
 const load = (f: string) => JSON.parse(readFileSync(`public/data/${f}`, "utf8"));
@@ -78,8 +80,56 @@ describe("playing an earthquake", () => {
     expect(alertTime({ ...tohoku, lat: 14.6, lon: 121 }, stations, times)).toBeNull();
     expect(alertTime({ ...tohoku, lat: -41.3, lon: 174.8 }, stations, times)).toBeLessThan(15);
   });
-  it("draws circles across the date line without a jump", () => {
-    const c = circle({ lat: -17, lon: 179 }, 800);
-    for (let i = 1; i < c.length; i++) expect(Math.abs(c[i]![0] - c[i - 1]![0])).toBeLessThan(5);
+  it("sends the wave underground first, then out along the surface", () => {
+    const up = times.p(0, 232);
+    expect(reachBelow(times, "p", up / 2, 232)).toBeCloseTo(116, 0);
+    expect(reachBelow(times, "p", up + 0.01, 232)).toBeGreaterThanOrEqual(232);
+    expect(reachBelow(times, "s", 90, 232)).toBeCloseTo(Math.hypot(232, reach(times, "s", 90, 232)), 6);
+  });
+  it("finds where each shaking level ends, and shrinks it with depth", () => {
+    const far = shakingReach(4.5, 7, 10);
+    expect(intensity(7, far, 10)).toBeCloseTo(4.5, 1);
+    expect(shakingReach(4.5, 7, 232)).toBeLessThan(far);
+    expect(shakingReach(9.5, 4, 10)).toBe(0);
+  });
+  it("gives the graphics card the same distances and shaking as the panels", () => {
+    const d = disc(tohoku, 3000);
+    for (let i = 0; i < d.length; i += 5 * 501) {
+      const [x, y, km, mmi] = [d[i]!, d[i + 1]!, d[i + 2]!, d[i + 3]!];
+      const at = { lon: (x - 0.5) * 360, lat: (Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180) / Math.PI };
+      expect(Math.abs(distanceKm(tohoku, at) - km)).toBeLessThan(1);
+      expect(mmi).toBeCloseTo(intensity(9.1, km, 29), 4);
+    }
+  });
+});
+
+describe("the playhead", () => {
+  it("keeps its place through pauses, speed changes and the end", () => {
+    let ms = 0;
+    const h = new Playhead(420, () => ms);
+    h.set({ playing: true });
+    ms = 2000;
+    expect(h.now()).toBe(20);
+    h.set({ speed: 1 });
+    ms = 5000;
+    expect(h.now()).toBe(23);
+    h.toggle();
+    ms = 9000;
+    expect(h.now()).toBe(23);
+    h.set({ t: 419, playing: true, speed: 30 });
+    ms = 20000;
+    expect(h.now()).toBe(420);
+    h.toggle();
+    expect(h.playing).toBe(true);
+    expect(h.now()).toBe(0);
+    h.set({ playing: false });
+  });
+  it("skips frames in which nothing would move", () => {
+    const h = new Playhead(420);
+    h.speed = 1;
+    expect(h.pause(1.5)).toBeGreaterThan(50);
+    expect(h.pause(5)).toBe(100);
+    h.speed = 30;
+    expect(h.pause(5)).toBeLessThan(17);
   });
 });

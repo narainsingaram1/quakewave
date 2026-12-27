@@ -12,6 +12,21 @@ export function intensity(mag: number, km: number, depth: number): number {
   return clamp(2.085 + 1.428 * mag - 1.402 * Math.log(Math.hypot(r, near)) + far);
 }
 
+/** How far out shaking stays at `mmi` or above, or 0 if it never gets there. */
+export function shakingReach(mmi: number, mag: number, depth: number, most = 3000): number {
+  if (intensity(mag, 0, depth) < mmi) return 0;
+  let [lo, hi] = [0, most];
+  while (hi - lo > 0.5) {
+    const mid = (lo + hi) / 2;
+    if (intensity(mag, mid, depth) >= mmi) lo = mid;
+    else hi = mid;
+  }
+  return lo;
+}
+
+/** The formula was fitted to shallow earthquakes; below this it is only a rough guide. */
+export const ROUGH_DEPTH = 150;
+
 /** The shaking a plan should count: whatever rounds to "Moderate" (5) or more. */
 export const MATTERS = 4.5;
 

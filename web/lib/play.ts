@@ -1,5 +1,5 @@
 import { intensity } from "./shaking";
-import { destination, distanceKm } from "./traveltime";
+import { distanceKm } from "./traveltime";
 import { ALERT_OVERHEAD, SPARSE_KM, type Point, type Stations, type Town, type WorldTimes } from "./world";
 
 /** Any earthquake the world view can play: live, or from the past. */
@@ -44,13 +44,8 @@ export function reach(times: WorldTimes, phase: "p" | "s", t: number, depth: num
   return lo;
 }
 
-/** A circle on the globe. Longitudes run on past 180 so the line never jumps. */
-export function circle(at: Point, km: number): [number, number][] {
-  const out: [number, number][] = [];
-  for (let i = 0; i <= 120; i++) {
-    const [lon, lat] = destination(at, km, (i / 120) * 2 * Math.PI);
-    const last = out.at(-1)?.[0] ?? lon;
-    out.push([lon + 360 * Math.round((last - lon) / 360), lat]);
-  }
-  return out;
+/** How far the wave has come underground, measured from where the earthquake began. */
+export function reachBelow(times: WorldTimes, phase: "p" | "s", t: number, depth: number): number {
+  const up = times[phase](0, depth);
+  return t < up ? (depth * Math.max(0, t)) / up : Math.hypot(depth, reach(times, phase, t, depth));
 }

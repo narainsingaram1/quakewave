@@ -1,4 +1,4 @@
-import { intensity } from "./shaking";
+import { intensity, ROUGH_DEPTH } from "./shaking";
 import { distanceKm } from "./traveltime";
 
 export interface Point { lat: number; lon: number }
@@ -97,7 +97,7 @@ export function felt(place: Point, quakes: WorldQuake[], stations: Stations, tim
   const out: Forecast[] = [];
   for (const quake of quakes) {
     // The shaking formula is for shallow earthquakes; very deep ones break it.
-    if (Math.abs(quake.lat - place.lat) > 15 || quake.depth > 150) continue;
+    if (Math.abs(quake.lat - place.lat) > 15 || quake.depth > ROUGH_DEPTH) continue;
     const km = distanceKm(place, quake);
     if (km > 1500) continue;
     const mmi = intensity(quake.mag, km, quake.depth);

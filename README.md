@@ -27,7 +27,9 @@ To start replays or break things from the page, sign in as `admin` with the pass
 
 ## What can I use it for?
 
-**Watch** is a globe you can zoom, turn and drag. It shows the last day or week of earthquakes, 6,800 open stations and the plate edges. Click any earthquake, live or one of 1,027 of magnitude 7 or more since 1950, and its waves spread out while nearby cities count down. The waves are calculated from travel times, not recorded.
+**Watch** is a globe you can zoom, turn and drag. It shows the last day or week of earthquakes, 6,800 open stations and the plate edges. Click any earthquake, live or one of 1,027 of magnitude 7 or more since 1950, and its waves spread out while nearby cities count down: a fast, weak P-wave (dashed blue) and the slower, damaging S-wave (orange) behind it. Colors and contour lines show how hard the ground shakes, from the size and depth, and a block of ground cut through the earthquake shows how deep it began, to scale. Waves and shaking are calculated, not recorded.
+
+Waves, shaking and stations are drawn by shaders inside the map ([`web/lib/waves.ts`](web/lib/waves.ts)), so a frame updates a few numbers instead of rebuilding shapes, and frames in which nothing would visibly move are skipped.
 
 ![The globe](docs/images/watch.jpg)
 
