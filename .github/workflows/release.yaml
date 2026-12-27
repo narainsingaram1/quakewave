@@ -21,7 +21,7 @@ jobs:
         with: { role-to-assume: "${{ vars.AWS_DEPLOY_ROLE }}", aws-region: "${{ env.AWS_REGION }}" }
       - uses: aws-actions/amazon-ecr-login@v2
         id: ecr
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
       - uses: sigstore/cosign-installer@v3
       - id: image
         run: echo "name=${{ steps.ecr.outputs.registry }}/quakewave/${{ matrix.service }}" >> "$GITHUB_OUTPUT"
