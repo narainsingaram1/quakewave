@@ -1,0 +1,65 @@
+{
+ "note": "The magnitude 7.1 Ridgecrest earthquake, replayed at true speed with one thing broken each time. A clean run alerts 6.3 s after the earthquake begins.",
+ "rows": [
+  {
+   "name": "Kill one scorer",
+   "where": "Kubernetes",
+   "firstAlert": "6.3 s",
+   "change": "+0.0 s",
+   "lost": 0,
+   "duplicates": 0,
+   "passed": true,
+   "detail": "Slowest pick 1.2 s"
+  },
+  {
+   "name": "Kill the active associator",
+   "where": "Kubernetes",
+   "firstAlert": "6.3 s",
+   "change": "+0.0 s",
+   "lost": 0,
+   "duplicates": 0,
+   "passed": true,
+   "detail": "Slowest pick 0.1 s"
+  },
+  {
+   "name": "Stop one of three brokers",
+   "where": "Kubernetes",
+   "firstAlert": "6.3 s",
+   "change": "+0.0 s",
+   "lost": 0,
+   "duplicates": 0,
+   "passed": true,
+   "detail": "Slowest pick 5.8 s"
+  },
+  {
+   "name": "Database down for 30 s",
+   "where": "Compose",
+   "firstAlert": "6.3 s",
+   "change": "+0.0 s",
+   "lost": 0,
+   "duplicates": 0,
+   "passed": true,
+   "detail": "Alerts kept flowing; all 11 revisions stored afterwards"
+  },
+  {
+   "name": "Browser loses its connection for 10 s",
+   "where": "Compose",
+   "firstAlert": "6.3 s",
+   "change": "+0.0 s",
+   "lost": 0,
+   "duplicates": 0,
+   "passed": true,
+   "detail": "29 missed updates delivered in order"
+  },
+  {
+   "name": "30% of stations offline",
+   "where": "Compose",
+   "firstAlert": "6.8 s",
+   "change": "+0.5 s",
+   "lost": 0,
+   "duplicates": 0,
+   "passed": true,
+   "detail": "Final magnitude 6.32, +0.7 s origin error"
+  }
+ ]
+}

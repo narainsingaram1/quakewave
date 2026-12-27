@@ -1,0 +1,6 @@
+apiVersion: v2
+name: quakewave
+description: Earthquake early warning on replayed and live recordings. Research simulation, not a public alert system.
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

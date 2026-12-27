@@ -1,0 +1,68 @@
+{{- if .Values.postgres.enabled }}
+{{- $ctx := dict "root" . "component" "postgres" }}
+apiVersion: v1
+kind: Service
+metadata: { name: postgres }
+spec:
+  selector: { app.kubernetes.io/component: postgres }
+  ports: [{ port: 5432 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  labels: {{- include "qw.allLabels" $ctx | nindent 4 }}
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector:
+    matchLabels: {{- include "qw.labels" $ctx | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "qw.allLabels" $ctx | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: postgres
+          image: {{ .Values.postgres.image }}
+          env:
+            - { name: POSTGRES_USER, value: quakewave }
+            - { name: POSTGRES_DB, value: quakewave }
+            - { name: PGDATA, value: /var/lib/postgresql/data/pg }
+            {{- include "qw.secret" (dict "root" . "env" "POSTGRES_PASSWORD" "key" "postgres-password") | nindent 12 }}
+          ports: [{ containerPort: 5432 }]
+          readinessProbe: { exec: { command: [pg_isready, -U, quakewave, -h, 127.0.0.1] }, periodSeconds: 3 }
+          resources: { requests: { cpu: 100m, memory: 256Mi }, limits: { memory: 768Mi } }
+          volumeMounts: [{ name: data, mountPath: /var/lib/postgresql/data }]
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec: { accessModes: [ReadWriteOnce], resources: { requests: { storage: {{ .Values.postgres.storage }} } } }
+{{- if .Values.postgres.backup.enabled }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: postgres-backups }
+spec: { accessModes: [ReadWriteOnce], resources: { requests: { storage: {{ .Values.postgres.storage }} } } }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: { name: postgres-backup }
+spec:
+  schedule: {{ .Values.postgres.backup.schedule | quote }}
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        metadata: { labels: { app.kubernetes.io/component: postgres-backup } }
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          containers:
+            - name: backup
+              image: {{ .Values.postgres.image }}
+              command: [sh, -c, 'pg_dump -Fc -f "/backups/$(date +%Y%m%d-%H%M).dump" "$DATABASE_URL" && find /backups -name "*.dump" -mtime +14 -delete']
+              env: [{{ include "qw.secret" (dict "root" . "env" "DATABASE_URL" "key" "database-url") | trimPrefix "- " }}]
+              volumeMounts: [{ name: backups, mountPath: /backups }]
+          volumes: [{ name: backups, persistentVolumeClaim: { claimName: postgres-backups } }]
+{{- end }}
+{{- end }}

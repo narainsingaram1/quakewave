@@ -1,0 +1,143 @@
+# The whole system on one machine. Start it with `make demo` from the repo root.
+name: quakewave
+
+x-common: &common
+  restart: unless-stopped
+  depends_on:
+    redpanda: { condition: service_healthy }
+  environment: &env
+    QW_BROKERS: redpanda:9092
+    QW_SCHEMA_REGISTRY: http://redpanda:8081
+    QW_INTERNAL_TOKEN: ${QW_INTERNAL_TOKEN:?run make demo, which creates .env}
+    QW_SESSION_SECONDS: "3"
+    OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+
+x-scorer: &scorer
+  <<: *common
+  image: quakewave/scorer:dev
+  build: { context: ../../services/scorer }
+  environment:
+    <<: *env
+    QW_ALLOW_CRASH: "true" # local failure demo only
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:9100/readyz', timeout=2)"]
+    interval: 2s
+    timeout: 3s
+    retries: 30
+
+services:
+  redpanda:
+    image: redpandadata/redpanda:v25.3.1
+    command:
+      - redpanda start
+      - --smp=1
+      - --memory=1G
+      - --reserve-memory=0M
+      - --overprovisioned
+      - --node-id=0
+      - --check=false
+      - --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr=internal://redpanda:9092,external://localhost:19092
+      - --schema-registry-addr=0.0.0.0:8081
+    ports: ["127.0.0.1:19092:19092", "127.0.0.1:18081:8081"]
+    volumes:
+      - redpanda:/var/lib/redpanda/data
+      - ../redpanda/bootstrap.yaml:/etc/redpanda/.bootstrap.yaml:ro
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -qE 'Healthy:.+true' && curl -sf http://localhost:8081/subjects"]
+      interval: 2s
+      timeout: 5s
+      retries: 40
+    restart: unless-stopped
+
+  postgres:
+    image: imresamu/postgis:17-3.5 # same as postgis/postgis, also built for arm64
+    environment:
+      POSTGRES_USER: quakewave
+      POSTGRES_DB: quakewave
+      POSTGRES_PASSWORD: ${QW_DB_PASSWORD:?run make demo, which creates .env}
+    ports: ["127.0.0.1:15432:5432"]
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "quakewave", "-h", "127.0.0.1"]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+    restart: unless-stopped
+
+  ingest:
+    <<: *common
+    image: quakewave/ingest:dev
+    build: { context: ../.., dockerfile: services/Dockerfile, target: service, args: { SERVICE: ingest } }
+
+  ingest-live:
+    <<: *common
+    image: quakewave/ingest:dev
+    build: { context: ../.., dockerfile: services/Dockerfile, target: service, args: { SERVICE: ingest } }
+    profiles: [live]
+    environment:
+      <<: *env
+      QW_MODE: live
+
+  windower:
+    <<: *common
+    image: quakewave/windower:dev
+    build: { context: ../.., dockerfile: services/Dockerfile, target: service, args: { SERVICE: windower } }
+
+  scorer-1: *scorer
+  scorer-2: *scorer
+
+  # One is active; the other is a warm standby.
+  associator:
+    <<: *common
+    image: quakewave/associator:dev
+    build: { context: ../.., dockerfile: services/Dockerfile, target: service, args: { SERVICE: associator } }
+    deploy: { replicas: 2 }
+
+  gateway:
+    <<: *common
+    image: quakewave/gateway:dev
+    build: { context: ../.., dockerfile: services/Dockerfile, target: gateway, args: { SERVICE: gateway } }
+    ports: ["127.0.0.1:${QW_PORT:-8090}:8080"]
+    environment:
+      <<: *env
+      QW_DATABASE_URL: postgres://quakewave:${QW_DB_PASSWORD}@postgres:5432/quakewave
+      QW_INGEST: http://ingest:9100
+      QW_SCORERS: scorer-1:9100,scorer-2:9100
+      QW_ADMIN_USER: ${QW_ADMIN_USER:-admin}
+      QW_ADMIN_PASSWORD: ${QW_ADMIN_PASSWORD:?run make demo, which creates .env}
+      QW_SESSION_KEY: ${QW_SESSION_KEY:?run make demo, which creates .env}
+      QW_COOKIE_SECURE: "false" # plain http on localhost
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.141.0
+    profiles: [monitoring]
+    command: ["--config=/etc/otel.yaml"]
+    volumes: ["../monitoring/otel.yaml:/etc/otel.yaml:ro"]
+  tempo:
+    image: grafana/tempo:2.9.0
+    profiles: [monitoring]
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes: ["../monitoring/tempo.yaml:/etc/tempo.yaml:ro"]
+  prometheus:
+    image: prom/prometheus:v3.8.0
+    profiles: [monitoring]
+    ports: ["127.0.0.1:19090:9090"]
+    volumes:
+      - ../monitoring/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+      - ../monitoring/alerts.yaml:/etc/prometheus/alerts.yaml:ro
+  grafana:
+    image: grafana/grafana:12.3.0
+    profiles: [monitoring]
+    ports: ["127.0.0.1:13000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${QW_ADMIN_PASSWORD}
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    volumes:
+      - ../monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+
+volumes:
+  redpanda:
+  postgres:

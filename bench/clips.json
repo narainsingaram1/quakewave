@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "name": "Strong-motion sensors (HN)",
+   "n": 1921,
+   "recall2": 0.9729
+  },
+  {
+   "name": "Broadband sensors (HH)",
+   "n": 1597,
+   "recall2": 0.9912
+  },
+  {
+   "name": "Strong-motion subset, undamaged",
+   "n": 1200,
+   "recall2": 0.9725
+  },
+  {
+   "name": "One horizontal channel missing",
+   "n": 1200,
+   "recall2": 0.9842
+  },
+  {
+   "name": "Vertical channel missing",
+   "n": 1200,
+   "recall2": 0.8675
+  },
+  {
+   "name": "Half-second gap just before the P-wave",
+   "n": 1200,
+   "recall2": 0.9292
+  }
+ ],
+ "note": "Validation clips, January to June 2020. Compare rows with each other."
+}

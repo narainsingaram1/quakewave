@@ -1,0 +1,183 @@
+{
+ "clean": {
+  "report": {
+   "alertMessagesRepeated": 0,
+   "alertedEventsForTheSameEarthquake": 1,
+   "alerts": 15,
+   "alertsIssued": 1,
+   "events": 2,
+   "faults": null,
+   "mainEvent": {
+    "firstAlertAfterOriginS": 6.35,
+    "id": "acd244963eca304275e8",
+    "magnitude": 6.34,
+    "originErrorS": 0.51,
+    "revisions": 12
+   },
+   "packetsExpected": 10486,
+   "packetsMissing": 0,
+   "packetsRepeated": 0,
+   "pickToEventMs": {
+    "max": 1.94,
+    "n": 2,
+    "p50": 1.94,
+    "p99": 1.94
+   },
+   "picks": 4033,
+   "picksRepeated": 0,
+   "revisions": 15,
+   "revisionsRepeated": 0,
+   "run": "20261227-221742.053-ridgecrest-m71",
+   "status": "ended",
+   "windowToPickMs": {
+    "max": 56.83,
+    "n": 4033,
+    "p50": 17.38,
+    "p99": 36.64
+   },
+   "windows": 42979,
+   "windowsRepeated": 0
+  },
+  "extra": {
+   "stored": 12
+  }
+ },
+ "Database down for 30 s": {
+  "report": {
+   "alertMessagesRepeated": 0,
+   "alertedEventsForTheSameEarthquake": 1,
+   "alerts": 14,
+   "alertsIssued": 1,
+   "events": 2,
+   "faults": null,
+   "mainEvent": {
+    "firstAlertAfterOriginS": 6.35,
+    "id": "5074813e91dcfa7f5764",
+    "magnitude": 6.34,
+    "originErrorS": 0.51,
+    "revisions": 11
+   },
+   "packetsExpected": 10486,
+   "packetsMissing": 0,
+   "packetsRepeated": 0,
+   "pickToEventMs": {
+    "max": 1.4,
+    "n": 2,
+    "p50": 1.4,
+    "p99": 1.4
+   },
+   "picks": 4033,
+   "picksRepeated": 0,
+   "revisions": 14,
+   "revisionsRepeated": 0,
+   "run": "20261227-221919.094-ridgecrest-m71",
+   "status": "ended",
+   "windowToPickMs": {
+    "max": 64.38,
+    "n": 4033,
+    "p50": 17.18,
+    "p99": 37.06
+   },
+   "windows": 42979,
+   "windowsRepeated": 0
+  },
+  "extra": {
+   "result": null,
+   "stored": 11
+  }
+ },
+ "Browser loses its connection for 10 s": {
+  "report": {
+   "alertMessagesRepeated": 0,
+   "alertedEventsForTheSameEarthquake": 1,
+   "alerts": 14,
+   "alertsIssued": 1,
+   "events": 2,
+   "faults": null,
+   "mainEvent": {
+    "firstAlertAfterOriginS": 6.35,
+    "id": "cfbb9e47bab279dec24e",
+    "magnitude": 6.34,
+    "originErrorS": 0.51,
+    "revisions": 11
+   },
+   "packetsExpected": 10486,
+   "packetsMissing": 0,
+   "packetsRepeated": 0,
+   "pickToEventMs": {
+    "max": 1.24,
+    "n": 2,
+    "p50": 1.24,
+    "p99": 1.24
+   },
+   "picks": 4033,
+   "picksRepeated": 0,
+   "revisions": 14,
+   "revisionsRepeated": 0,
+   "run": "20261227-222055.887-ridgecrest-m71",
+   "status": "ended",
+   "windowToPickMs": {
+    "max": 68.67,
+    "n": 4033,
+    "p50": 17.3,
+    "p99": 45.6
+   },
+   "windows": 42979,
+   "windowsRepeated": 0
+  },
+  "extra": {
+   "result": {
+    "by": "catchup",
+    "caughtUp": 29,
+    "consistent": true,
+    "leftAt": 5533
+   },
+   "stored": 11
+  }
+ },
+ "30% of stations offline": {
+  "report": {
+   "alertMessagesRepeated": 0,
+   "alertedEventsForTheSameEarthquake": 1,
+   "alerts": 13,
+   "alertsIssued": 1,
+   "events": 1,
+   "faults": [
+    "41 stations offline"
+   ],
+   "mainEvent": {
+    "firstAlertAfterOriginS": 6.81,
+    "id": "0875fd232e48e33680ee",
+    "magnitude": 6.32,
+    "originErrorS": 0.65,
+    "revisions": 13
+   },
+   "packetsExpected": 7289,
+   "packetsMissing": 0,
+   "packetsRepeated": 0,
+   "pickToEventMs": {
+    "max": 4.38,
+    "n": 1,
+    "p50": 4.38,
+    "p99": 4.38
+   },
+   "picks": 2717,
+   "picksRepeated": 0,
+   "revisions": 13,
+   "revisionsRepeated": 0,
+   "run": "20261227-222232.728-ridgecrest-m71",
+   "status": "ended",
+   "windowToPickMs": {
+    "max": 34.97,
+    "n": 2717,
+    "p50": 15.66,
+    "p99": 29.99
+   },
+   "windows": 29853,
+   "windowsRepeated": 0
+  },
+  "extra": {
+   "stored": 13
+  }
+ }
+}

@@ -1,0 +1,235 @@
+syntax = "proto3";
+
+// QuakeWave message formats.
+//
+// Rules for changing this file (enforced by `buf breaking` in CI):
+//   * never renumber or reuse a field
+//   * only add fields; give removed ones a `reserved` line
+//   * every top-level message carries Meta as field 1
+package quakewave.v1;
+
+option go_package = "github.com/quakewave/quakewave/services/gen/quakewave/v1;qwv1";
+
+// Meta travels with every message.
+message Meta {
+  uint32 schema_version = 1;
+  // Keeps replays separate from the live feed and from each other.
+  string run_id = 2;
+  // Deterministic ID. The same input always yields the same ID, so a
+  // redelivered message can be recognised and ignored.
+  string message_id = 3;
+  // Time on the sensor's clock, in Unix nanoseconds.
+  int64 sensor_time_ns = 4;
+  // One entry per service that handled the message, in order.
+  repeated Hop hops = 5;
+}
+
+message Hop {
+  string service = 1;
+  string instance = 2;
+  // Wall clock, Unix nanoseconds.
+  int64 received_ns = 3;
+  int64 published_ns = 4;
+}
+
+enum SensorType {
+  SENSOR_TYPE_UNSPECIFIED = 0;
+  SENSOR_TYPE_BROADBAND = 1;     // HH: velocity
+  SENSOR_TYPE_STRONG_MOTION = 2; // HN: acceleration
+}
+
+enum Phase {
+  PHASE_UNSPECIFIED = 0;
+  PHASE_P = 1;
+  PHASE_S = 2;
+}
+
+// Samples for one component. Missing samples are zero AND flagged in the mask,
+// never silently interpolated.
+message Component {
+  // "Z", "N" or "E".
+  string code = 1;
+  // Raw digital counts.
+  repeated sint32 counts = 2 [packed = true];
+  // One bit per sample, LSB first; 1 = present.
+  bytes mask = 3;
+  // Counts per physical unit, from the station metadata for this date.
+  double sensitivity = 4;
+}
+
+// waveforms.raw.v1, keyed by station. One second, all three components.
+message RawPacket {
+  Meta meta = 1;
+  string station = 2; // "CI.CLC"
+  SensorType sensor = 3;
+  double sample_rate = 4;
+  // Seconds since the Unix epoch on the sensor clock. Orders the packets.
+  int64 sequence = 5;
+  repeated Component components = 6;
+  // How long the packet took to reach us, sensor clock to ingest.
+  double network_delay_s = 7;
+  // Arrival time on the sensor clock: end of the packet plus network delay.
+  int64 available_time_ns = 8;
+}
+
+// waveforms.windows.v1, keyed by station. Four seconds, every 250 ms.
+message Window {
+  Meta meta = 1;
+  string station = 2;
+  SensorType sensor = 3;
+  double sample_rate = 4;
+  // Sensor time of the last sample.
+  int64 end_time_ns = 5;
+  // 3 x 400 little-endian float32, component order Z, N, E, in physical units:
+  // m/s for broadband, m/s^2 for strong motion.
+  bytes samples = 6;
+  // 3 x 400 bits, LSB first; 1 = present.
+  bytes mask = 7;
+  // Simulated arrival time of the newest packet used, sensor clock.
+  int64 available_time_ns = 8;
+}
+
+// picks.v1, keyed by region.
+message Pick {
+  Meta meta = 1;
+  string region = 2;
+  string station = 3;
+  SensorType sensor = 4;
+  Phase phase = 5;
+  // Estimated onset, sensor clock.
+  int64 onset_time_ns = 6;
+  // End of the window that produced this pick, sensor clock.
+  int64 window_end_ns = 7;
+  float confidence = 8;
+  // Peak vertical displacement since onset, metres. 0 when not measured.
+  double peak_displacement_m = 9;
+  // Seconds of signal after onset used for peak_displacement_m.
+  float displacement_window_s = 10;
+  string model_version = 11;
+  int64 available_time_ns = 12;
+}
+
+enum EventStatus {
+  EVENT_STATUS_UNSPECIFIED = 0;
+  EVENT_STATUS_ACTIVE = 1;
+  EVENT_STATUS_CANCELLED = 2;
+  EVENT_STATUS_FINAL = 3;
+}
+
+message StationArrival {
+  string station = 1;
+  int64 onset_time_ns = 2;
+  double residual_s = 3;
+  double epicentral_km = 4;
+  double magnitude = 5; // single-station estimate, 0 when not measured
+}
+
+message TargetArrival {
+  string target_id = 1;
+  int64 s_arrival_ns = 2;
+  double epicentral_km = 3;
+}
+
+// events.v1, keyed by event. Every revision is a complete estimate.
+message EventRevision {
+  Meta meta = 1;
+  string region = 2;
+  string event_id = 3;
+  uint32 revision = 4;
+  EventStatus status = 5;
+  int64 origin_time_ns = 6;
+  double latitude = 7;
+  double longitude = 8;
+  double depth_km = 9;
+  double horizontal_error_km = 10;
+  double magnitude = 11;
+  double magnitude_error = 12;
+  uint32 stations_used = 13;
+  // Healthy stations that should have triggered by now and have not.
+  uint32 stations_silent = 14;
+  double rms_residual_s = 15;
+  repeated StationArrival arrivals = 16;
+  repeated TargetArrival targets = 17;
+  // Sensor-clock time at which this estimate was made.
+  int64 decided_time_ns = 18;
+  string model_version = 19;
+  // Too few healthy stations near the source to stand behind an alert.
+  bool coverage_reduced = 20;
+}
+
+enum AlertState {
+  ALERT_STATE_UNSPECIFIED = 0;
+  ALERT_STATE_CANDIDATE = 1;
+  ALERT_STATE_ISSUED = 2;
+  ALERT_STATE_UPDATED = 3;
+  ALERT_STATE_CANCELLED = 4;
+  ALERT_STATE_ENDED = 5;
+}
+
+// alerts.v1, keyed by event. Unique on (run, event, revision).
+message Alert {
+  Meta meta = 1;
+  string event_id = 2;
+  uint32 revision = 3;
+  AlertState state = 4;
+  EventRevision event = 5;
+  // Always true. QuakeWave never produces a real public alert.
+  bool simulation = 6;
+}
+
+// station.health.v1, keyed by station.
+message StationHealth {
+  Meta meta = 1;
+  string station = 2;
+  int64 last_sample_ns = 3;
+  double delay_s = 4;
+  // Share of samples missing over the last 30 s, 0 to 1.
+  double gap_ratio = 5;
+  bool healthy = 6;
+  string reason = 7;
+}
+
+// runs.v1 (compacted), keyed by run. Lets every service agree on the clock and
+// lets ingest pick a replay back up after a restart.
+message RunState {
+  Meta meta = 1;
+  string run_id = 2;
+  RunKind kind = 3;
+  RunStatus status = 4;
+  string replay_id = 5;
+  // sensor_now = clock_sensor_ns + (wall_now - clock_wall_ns) * speed
+  int64 clock_wall_ns = 6;
+  int64 clock_sensor_ns = 7;
+  double speed = 8;
+  int64 end_sensor_ns = 9;
+  repeated string dropped_stations = 10;
+  double added_delay_s = 11;
+  // Everything up to this sensor time has been acknowledged by the broker.
+  int64 checkpoint_sensor_ns = 12;
+  // SeedLink resume points, station to sequence number.
+  map<string, uint32> seedlink_sequence = 13;
+  repeated string faults = 14;
+  int64 start_sensor_ns = 15;
+}
+
+enum RunKind {
+  RUN_KIND_UNSPECIFIED = 0;
+  RUN_KIND_REPLAY = 1;
+  RUN_KIND_LIVE = 2;
+}
+
+enum RunStatus {
+  RUN_STATUS_UNSPECIFIED = 0;
+  RUN_STATUS_RUNNING = 1;
+  RUN_STATUS_PAUSED = 2;
+  RUN_STATUS_ENDED = 3;
+}
+
+// dead-letter.v1, keyed by the original key.
+message DeadLetter {
+  Meta meta = 1;
+  string source_topic = 2;
+  string service = 3;
+  string reason = 4;
+  bytes payload = 5;
+}

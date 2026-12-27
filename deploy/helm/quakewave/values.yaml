@@ -1,0 +1,76 @@
+image:
+  registry: quakewave
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+# Change this to roll the pods when the image tag stays the same (local builds).
+buildStamp: ""
+
+# Copies of each message, and brokers to hold them. Writes need a majority.
+redpanda:
+  enabled: true
+  image: redpandadata/redpanda:v25.3.1
+  replicas: 3
+  replication: 3
+  storage: 20Gi
+  storageClass: ""
+  memory: 1536Mi
+  cpu: 500m
+  tls:
+    enabled: false # needs cert-manager
+  # Used when enabled is false
+  external: { brokers: "", schemaRegistry: "" }
+
+postgres:
+  enabled: true # false on AWS, which uses RDS
+  image: imresamu/postgis:17-3.5
+  storage: 5Gi
+  backup:
+    enabled: true
+    schedule: "17 9 * * *"
+
+# A Secret with: database-url, postgres-password, admin-password-hash,
+# session-key, internal-token
+secrets:
+  name: quakewave-secrets
+  # Read them from AWS Secrets Manager through External Secrets.
+  external: { enabled: false, store: aws-secrets-manager, key: quakewave/app }
+
+sessionSeconds: 3
+tracing: { endpoint: "" }
+
+ingest:
+  delayMedian: 0.6
+  delaySpread: 0.45
+  resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { memory: 512Mi } }
+  live: { enabled: false }
+
+windower:
+  replicas: 2
+  resources: { requests: { cpu: 150m, memory: 128Mi }, limits: { memory: 512Mi } }
+
+scorer:
+  # Warm at all times: a new pod takes longer to start than an earthquake lasts.
+  minReplicas: 2
+  maxReplicas: 24 # never above the partitions of waveforms.windows.v1
+  threads: 2
+  resources: { requests: { cpu: 500m, memory: 256Mi }, limits: { memory: 768Mi } }
+  keda:
+    enabled: false
+    lagThreshold: "200"
+
+associator:
+  replicas: 2 # one active, one warm standby
+  resources: { requests: { cpu: 100m, memory: 64Mi }, limits: { memory: 256Mi } }
+
+gateway:
+  replicas: 2
+  cookieSecure: true
+  trustProxy: false
+  service: { type: ClusterIP, port: 80 }
+  ingress: { enabled: false, className: alb, host: "", certificateArn: "" }
+  failureControls: true
+  resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { memory: 512Mi } }
+
+networkPolicy: { enabled: true, monitoringNamespace: monitoring }
+monitors: { enabled: false } # Prometheus Operator objects

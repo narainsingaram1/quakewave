@@ -1,0 +1,8 @@
+
+line-length = 180
+target-version = "py312"
+extend-exclude = ["services/scorer/gen", "*.ipynb"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501", "E402", "B905", "SIM108"]

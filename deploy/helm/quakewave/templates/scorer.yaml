@@ -1,0 +1,65 @@
+{{- $ctx := dict "root" . "component" "scorer" }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scorer
+  labels: {{- include "qw.allLabels" $ctx | nindent 4 }}
+spec:
+  {{- if not .Values.scorer.keda.enabled }}
+  replicas: {{ .Values.scorer.minReplicas }}
+  {{- end }}
+  strategy: { rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector:
+    matchLabels: {{- include "qw.labels" $ctx | nindent 6 }}
+  template:
+    metadata:
+      {{- with .Values.buildStamp }}
+      annotations: { quakewave.dev/build: {{ . | quote }} }
+      {{- end }}
+      labels:
+        {{- include "qw.allLabels" $ctx | nindent 8 }}
+        quakewave.dev/killable: "true"
+    spec:
+      automountServiceAccountToken: false
+      {{- include "qw.spread" $ctx | nindent 6 }}
+      {{- include "qw.volumes" . | nindent 6 }}
+      containers:
+        - name: scorer
+          image: {{ include "qw.image" (dict "root" . "name" "scorer") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports: [{ name: internal, containerPort: 9100 }]
+          env:
+            - { name: QW_THREADS, value: {{ .Values.scorer.threads | quote }} }
+            {{- include "qw.env" . | nindent 12 }}
+          resources: {{- toYaml .Values.scorer.resources | nindent 12 }}
+          {{- include "qw.probes" . | nindent 10 }}
+          {{- include "qw.container" . | nindent 10 }}
+{{- if .Values.scorer.keda.enabled }}
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: { name: scorer }
+spec:
+  scaleTargetRef: { name: scorer }
+  minReplicaCount: {{ .Values.scorer.minReplicas }}
+  maxReplicaCount: {{ .Values.scorer.maxReplicas }}
+  pollingInterval: 5
+  cooldownPeriod: 300
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: {{ include "qw.brokers" . }}
+        consumerGroup: scorer
+        topic: waveforms.windows.v1
+        lagThreshold: {{ .Values.scorer.keda.lagThreshold | quote }}
+        {{- if .Values.redpanda.tls.enabled }}
+        tls: enable
+      authenticationRef: { name: redpanda-ca }
+---
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata: { name: redpanda-ca }
+spec:
+  secretTargetRef: [{ parameter: ca, name: redpanda-tls, key: ca.crt }]
+        {{- end }}
+{{- end }}

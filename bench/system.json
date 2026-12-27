@@ -1,0 +1,41 @@
+{
+ "note": "Three-node kind cluster with three brokers on one laptop, 135 stations at true speed.",
+ "rows": [
+  {
+   "measure": "Window to pick, 99th percentile",
+   "target": "under 500 ms",
+   "value": "39 ms",
+   "met": true
+  },
+  {
+   "measure": "Fourth station's pick to alert",
+   "target": "under 250 ms",
+   "value": "4 ms",
+   "met": true
+  },
+  {
+   "measure": "Alert to browser, 99th percentile",
+   "target": "under 200 ms",
+   "value": "under 5 ms",
+   "met": true
+  },
+  {
+   "measure": "Longest wait when a pod is killed",
+   "target": "under 10 s",
+   "value": "5.8 s",
+   "met": true
+  },
+  {
+   "measure": "Accepted packets lost",
+   "target": "0",
+   "value": "0",
+   "met": true
+  },
+  {
+   "measure": "Duplicate alerts",
+   "target": "0",
+   "value": "0",
+   "met": true
+  }
+ ]
+}

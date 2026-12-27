@@ -1,0 +1,6 @@
+# Small enough for a laptop. Three brokers stay, because the failure tests need them.
+image: { registry: quakewave, tag: dev, pullPolicy: Never }
+redpanda: { storage: 3Gi, memory: 1Gi, cpu: 200m }
+postgres: { storage: 1Gi, backup: { enabled: false } }
+scorer: { minReplicas: 2, maxReplicas: 4, resources: { requests: { cpu: 200m, memory: 200Mi }, limits: { memory: 768Mi } } }
+gateway: { cookieSecure: false }

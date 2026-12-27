@@ -1,0 +1,8 @@
+# `make aws-deploy` fills in the registry, tag, host and certificate from Terraform.
+image: { pullPolicy: IfNotPresent }
+redpanda: { storage: 50Gi, storageClass: gp3-encrypted, memory: 2560Mi, cpu: "1", tls: { enabled: true } }
+postgres: { enabled: false }
+secrets: { external: { enabled: true } }
+scorer: { minReplicas: 3, maxReplicas: 24, keda: { enabled: true } }
+gateway: { trustProxy: true, ingress: { enabled: true } }
+monitors: { enabled: true }

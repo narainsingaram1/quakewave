@@ -1,0 +1,78 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = { title: "How it works" };
+
+const STEPS = [
+  ["Ingest", "Reads a replay or the public feed and passes on one second of data per station."],
+  ["Windower", "Puts late data in order, marks what is missing, and cuts overlapping 4-second windows."],
+  ["Detector", "Runs the model on each window and reports P-waves and S-waves. Two or more run at once."],
+  ["Associator", "Decides whether several stations saw the same earthquake, then works out where and how big. A standby is always ready."],
+  ["Gateway", "Stores alerts and streams them to this page."],
+] as const;
+
+export default function Page() {
+  return (
+    <main id="main" className="page page--text">
+      <h1>A head start of seconds</h1>
+      <p className="lead">An earthquake sends out two kinds of waves. The P-wave is fast and usually harmless. The S-wave is slower and does the damage. Detect the first near the source, and places farther away can be warned about the second.</p>
+      <Travel />
+      <p>P-waves cross Southern California at about 6 to 8 km per second, S-waves at a little over half that. An alert travels at nearly the speed of light. So the warning a city gets is the S-wave&rsquo;s travel time, minus the time it takes to be sure.</p>
+      <p>Being sure is the hard part. Trucks, storms and faulty sensors all look like small earthquakes to a single station. QuakeWave waits until at least four stations agree on one source, and it treats nearby stations that stayed quiet as evidence against.</p>
+
+      <h2>What happens to each second of data</h2>
+      <ol className="steps">
+        {STEPS.map(([name, text]) => (
+          <li key={name}><h3>{name}</h3><p>{text}</p></li>
+        ))}
+      </ol>
+      <p>The five services pass messages through a log called Redpanda, which keeps every message until it has been dealt with. If a service dies, another picks up where it stopped. You can watch that happen in <Link href="/?run=ridgecrest-server-killed">this recorded run</Link>, where one detector is killed two seconds into the Ridgecrest earthquake.</p>
+
+      <h2>Reading the Watch page</h2>
+      <p>The green sign works like the mileage signs on California freeways, except the number is seconds until shaking. Cities too close to the source say so: no system can warn them.</p>
+      <p>The plot on the right places each station&rsquo;s recording at its distance from the source. The dashed blue line is where the P-wave should be, the solid red line the S-wave. Where the two spread apart, there is time to act.</p>
+
+      <h2>What this is not</h2>
+      <p>This does not predict earthquakes. It reacts after one has started. It does not send alerts to anyone, and it covers only Southern California. For real alerts, use the MyShake app or the Wireless Emergency Alerts already on your phone.</p>
+
+      <h2>Credits</h2>
+      <p>The design follows <a href="https://github.com/AI4EPS/QuakeFlow">QuakeFlow</a>, an earthquake monitoring system by Weiqiang Zhu and colleagues; no code was taken from it. Recordings, picks and catalog come from the Southern California Earthquake Data Center at Caltech (<a href="https://doi.org/10.7909/C3WD3xH1">doi:10.7909/C3WD3xH1</a>). Magnitudes use the relationship published by Kuyuk and Allen in 2013.</p>
+    </main>
+  );
+}
+
+// From the travel-time table and the recorded Ridgecrest run.
+const P_WAVE = [1.4, 8.4, 16.4, 24.0, 30.5];
+const S_WAVE = [2.4, 14.6, 28.3, 41.4, 52.7];
+const ALERT = 6.4;
+const WARNING = Math.floor(S_WAVE[4]! - ALERT);
+
+/** Distance against time for both waves, with one city's warning marked. */
+function Travel() {
+  const x = (s: number) => 70 + s * 9;
+  const y = (km: number) => 30 + km * 1.02;
+  const alert = ALERT;
+  const path = (times: number[]) => times.map((t, i) => `${i ? "L" : "M"}${x(t)},${y(i * 50)}`).join("");
+  return (
+    <figure className="figure">
+      <svg viewBox="0 0 720 290" role="img" aria-label={`Both waves leave the source together. By 200 kilometres, the distance to Los Angeles, the S-wave is 22 seconds behind the P-wave and ${WARNING} seconds behind the alert.`}>
+        {[0, 50, 100, 150, 200].map((km) => (
+          <g key={km}>
+            <line x1={70} x2={700} y1={y(km)} y2={y(km)} className="chart__grid" />
+            <text x={60} y={y(km)} textAnchor="end" className="chart__tick">{km} km</text>
+          </g>
+        ))}
+        {[0, 10, 20, 30, 40, 50, 60].map((s) => <text key={s} x={x(s)} y={262} textAnchor="middle" className="chart__tick">{s}</text>)}
+        <text x={385} y={284} textAnchor="middle" className="chart__axis">Seconds since the Ridgecrest earthquake began</text>
+        <rect x={x(alert)} y={y(200) - 9} width={x(S_WAVE[4]!) - x(alert)} height={18} fill="var(--sign)" rx={3} />
+        <text x={(x(alert) + x(S_WAVE[4]!)) / 2} y={y(200)} textAnchor="middle" className="figure__band">{WARNING} seconds of warning in Los Angeles</text>
+        <path d={path(P_WAVE)} fill="none" stroke="var(--p)" strokeWidth={2.5} strokeDasharray="8 5" />
+        <path d={path(S_WAVE)} fill="none" stroke="var(--s)" strokeWidth={4} />
+        <line x1={x(alert)} x2={x(alert)} y1={y(0) - 14} y2={y(200) + 9} stroke="var(--ink)" strokeWidth={1.5} />
+        <text x={x(alert) + 7} y={y(0) - 14} className="figure__label">Alert, {ALERT} s</text>
+        <text x={x(19)} y={y(112)} className="figure__label">P-wave</text>
+        <text x={x(37)} y={y(126)} className="figure__label">S-wave</text>
+      </svg>
+    </figure>
+  );
+}

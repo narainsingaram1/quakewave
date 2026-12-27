@@ -1,0 +1,7 @@
+version: v2
+plugins:
+  - local: protoc-gen-go
+    out: services/gen
+    opt: paths=source_relative
+  - protoc_builtin: python
+    out: services/scorer/gen

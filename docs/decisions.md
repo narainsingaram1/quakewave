@@ -1,0 +1,37 @@
+# Decisions
+
+Short notes on choices that were open in the plan, or that changed while building.
+
+**Stations and cities.** The network is fixed: 202 strong-motion sites that ran from July 2019 to 2024, at least 14 km apart. Every earthquake uses the same list, so the answer cannot leak into the network. Nine cities are shown, from Ridgecrest to El Centro.
+
+**Strong motion first.** Live and replayed data use HN channels. Broadband sensors clip close to a large earthquake, which is when the warning matters most. The model is trained on both kinds.
+
+**SCEDC instead of STEAD for training.** SCEDC's own event files and analyst picks give 23,847 clean clips from 416 earthquakes in the region the system serves, on the sensors it uses. STEAD is 85 GB, worldwide, and mostly broadband. The checks planned for STEAD (repeated channels, bad labels, gaps) run on this data.
+
+**Redpanda's license.** The Business Source License allows everything here; it forbids only selling Redpanda itself as a service. The code uses the plain Kafka protocol, so Apache Kafka would work with a change of address.
+
+**QuakeFlow.** Ideas only. No code was copied, so its license does not apply.
+
+**One extra topic, `runs.v1`.** Every service needs the replay clock, and ingest needs a place to resume from. A small compacted topic does both without making the live path depend on the database.
+
+**Two paths in the gateway.** Browsers are updated straight from the event stream. Storage follows separately and waits for the database if it must. Both apply the same pure function to the same input, so they reach the same alert states.
+
+**Commits that trail behind.** The windower and the associator commit their position 8 and 150 seconds late on purpose. After a restart they re-read just enough to rebuild their memory. Repeats are harmless, because every message ID is derived from its content.
+
+**Onset times.** The network decides whether there is a P-wave. An Akaike picker on the filtered trace, limited to samples already received, decides when.
+
+**Killing a scorer.** On Kubernetes the gateway deletes a pod. RBAC cannot filter by label, so an admission policy makes the API server check the label. With Compose the scorer has a crash endpoint instead: handing the gateway the Docker socket would give it the whole machine.
+
+**Mainshocks after foreshocks.** The first version treated the Ridgecrest mainshock as the coda of a small earthquake a few seconds earlier. Arrivals far stronger than a known earthquake can explain now stand alone. `TestMainshockRightAfterAForeshock` keeps it that way.
+
+**Left out.** The fault-aware alert rule and its experiment belong to the research track and are not built. The benchmark, seeds and fault switches it needs are in place.
+
+**A fix made after the first held-out run.** The search for a source used to centre on the earliest pick in the buffer, which could be a stray one far away. A live test with a longer lead-in showed the Ridgecrest alert 8 seconds late because of it. The fix (centre on the newest pick, use the stations nearest to it) was found from that replay and checked on validation earthquakes, but it came after the held-out results had been seen once, so read the benchmark with that in mind. The thresholds did not change. `TestStrayPicksDoNotDelayTheAlert` covers it.
+
+**Three faults the failure tests found.** All three would have turned a short outage into a long one.
+
+- A windower catching up on a backlog built batches larger than the brokers accept, and then hung while shutting down. Batches are now capped below the limit and shutdown cannot block.
+- A scorer catching up used over 1 GB, was killed for it, and restarted into the same backlog for ever. It now scores 128 windows at a time and peaks near 360 MB.
+- When a broker vanished, clients waited up to 34 s for a dead connection to answer. Network timeouts are now a few seconds.
+
+**After a long outage, estimates can be rough for a moment.** Scorers work through a backlog in parallel, so old picks reach the associator out of order. The first alert during normal running is not affected.

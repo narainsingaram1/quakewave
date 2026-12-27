@@ -1,0 +1,8 @@
+{
+ "alertSeconds": 0.05,
+ "parts": {
+  "windowToPickP99Ms": 38.56,
+  "pickToAlertMs": 4.24,
+  "alertToBrowserP99Ms": 5.0
+ }
+}

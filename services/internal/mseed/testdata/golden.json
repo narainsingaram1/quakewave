@@ -1,0 +1,86 @@
+{
+ "ADO.HNE": {
+  "samples": 17018,
+  "sha256": "b6ce58fdfd004877d07f77d6132cf71240e191cbc1f1876f95564c3a2f47e1eb"
+ },
+ "AVM.HNZ": {
+  "samples": 16842,
+  "sha256": "0a0b4444ac312a3968294cef4339807f5721ae8118054aab2c98e346d1ed4ab5"
+ },
+ "BHP.HNN": {
+  "samples": 17150,
+  "sha256": "32c796a68c4feedc25fa2d2a6ebbef256cf44a0a38886d0ab19d3867ef311a56"
+ },
+ "CCC.HNE": {
+  "samples": 16710,
+  "sha256": "ef177518b869b0138f4c71748535c5617aba1c3d779d972740648939928ba66b"
+ },
+ "CHF.HNZ": {
+  "samples": 17221,
+  "sha256": "ac08521e41514b720967691dc00a108eeb2970e6df56e3ad2df29889abf49823"
+ },
+ "CLO.HNN": {
+  "samples": 16695,
+  "sha256": "4d3a4cdaf01f8176a584f1fd8d8a79a7ada6af7f18d0daf50d3dec94f6b8ea01"
+ },
+ "CZN.HNE": {
+  "samples": 16992,
+  "sha256": "d0ab3c60902d98521de866d52578898179be9e8fb47b5472182454d2eca75898"
+ },
+ "DSC.HNZ": {
+  "samples": 17013,
+  "sha256": "8ecbfde5ef299a439990a0745e77733e8e0bfd95357d2226278dc14db0a585fc"
+ },
+ "FIG.HNN": {
+  "samples": 16820,
+  "sha256": "971e5cdf7e319f9df27ef2f0a4f4d0bb1463b3fc673f87d8fa4d0f3268cff9e9"
+ },
+ "GMA.HNE": {
+  "samples": 17346,
+  "sha256": "30db2bc29a9dc3fab5b500a1c967e7dfeb4ea31fb8c8a3adca18c56b6465180a"
+ },
+ "HIW.HNZ": {
+  "samples": 17059,
+  "sha256": "1fea715eaced2a5ad25aaafae19ec7e657b941cc6a0fd67e13934362822376f9"
+ },
+ "JTH.HNN": {
+  "samples": 16861,
+  "sha256": "93ab7a3c36962b1cf34049622fdf7007531acb58964cb2d2ea1898fee7136180"
+ },
+ "LGB.HNE": {
+  "samples": 16608,
+  "sha256": "53622091e16654fc2feb50087b05e21851dbcd1ec58505e500adb3cbbe6b5e90"
+ },
+ "MPI.HNZ": {
+  "samples": 16908,
+  "sha256": "de7e6dcf6a6d2effe6fa4a362f8ba7a8aba650f2d0ae616f02b0f2f5ac6587c9"
+ },
+ "NWH.HNN": {
+  "samples": 16997,
+  "sha256": "50e6dd7757f9eac99815fc01020eab8c0aac95088b7252073977f6cf671bff84"
+ },
+ "QLC.HNE": {
+  "samples": 16805,
+  "sha256": "fdb878105d4497816693efccd937911fba8a665f4ebb3d91a39d9d68ad59ea5c"
+ },
+ "SBPX.HNZ": {
+  "samples": 16849,
+  "sha256": "72cc953576786e07b05472eeb16b83d3034354dc9d521b47b9986e199750351b"
+ },
+ "SRA.HNN": {
+  "samples": 16722,
+  "sha256": "b2221a5d78b16d295b81cabd826929ed963fe5eba6bf8454427d4b3b58b8a346"
+ },
+ "TPO.HNE": {
+  "samples": 16769,
+  "sha256": "2a67ef7529b4fd7e934720372c39afd31e90502a5bd9bf3324bdf38591712d9e"
+ },
+ "WBS.HNZ": {
+  "samples": 17031,
+  "sha256": "b80508808696f4aadaab07fb396eb4d9935bd6f977d8dc2a8a9e460c7bfcf704"
+ },
+ "WWC.HNN": {
+  "samples": 17056,
+  "sha256": "cf3c0f6a7bef11c1ddeb84cab0baa58c59c546b291d6656aa95318a7f63fcdef"
+ }
+}

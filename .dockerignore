@@ -1,0 +1,11 @@
+**/.venv
+**/node_modules
+**/__pycache__
+**/.next
+web/out
+ml
+bench
+docs
+.git
+.env
+.kube

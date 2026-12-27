@@ -1,0 +1,53 @@
+# Each alert links to a runbook that says what to check first.
+groups:
+  - name: quakewave
+    rules:
+      - alert: BacklogGrowing
+        expr: sum by (group, topic) (qw_consumer_lag) > 500 and sum by (group, topic) (deriv(qw_consumer_lag[1m])) > 0
+        for: 30s
+        labels: { severity: page }
+        annotations:
+          summary: "{{ $labels.group }} is falling behind on {{ $labels.topic }}"
+          runbook: docs/runbooks/backlog-growing.md
+      - alert: StationsStale
+        expr: qw_stations{state="unhealthy"} / ignoring(state) sum without (state) (qw_stations) > 0.3
+        for: 1m
+        labels: { severity: page }
+        annotations:
+          summary: "More than 30% of stations are not reporting"
+          runbook: docs/runbooks/stations-stale.md
+      - alert: ScorerErrors
+        expr: increase(qw_scorer_errors_total[5m]) > 0 or increase(qw_dead_letter_total[5m]) > 20
+        labels: { severity: ticket }
+        annotations:
+          summary: "A scorer failed, or messages are being rejected"
+          runbook: docs/runbooks/scorer-errors.md
+      - alert: TooFewScorers
+        expr: count(up{service=~"scorer.*"} == 1) < 2
+        for: 30s
+        labels: { severity: page }
+        annotations:
+          summary: "Fewer than two warm scorers"
+          runbook: docs/runbooks/scorer-errors.md
+      - alert: UnusualPickRate
+        # With no alert under way, this many picks means noise or a bad sensor.
+        expr: sum(rate(qw_picks_total[5m])) > 5 and sum(increase(qw_alerts_total[5m])) == 0
+        for: 5m
+        labels: { severity: ticket }
+        annotations:
+          summary: "Many picks but no earthquake"
+          runbook: docs/runbooks/unusual-pick-rate.md
+      - alert: NoActiveAssociator
+        expr: sum(qw_associator_active) != 1
+        for: 15s
+        labels: { severity: page }
+        annotations:
+          summary: "{{ $value }} associators are active; there must be exactly one"
+          runbook: docs/runbooks/no-active-associator.md
+      - alert: SlowPicks
+        expr: histogram_quantile(0.99, sum by (le) (rate(qw_window_to_pick_seconds_bucket[5m]))) > 0.5
+        for: 2m
+        labels: { severity: ticket }
+        annotations:
+          summary: "Window to pick is over 500 ms at the 99th percentile"
+          runbook: docs/runbooks/backlog-growing.md

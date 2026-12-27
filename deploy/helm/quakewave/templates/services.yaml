@@ -1,0 +1,81 @@
+{{- $root := . }}
+{{- $stateless := dict "windower" .Values.windower "associator" .Values.associator }}
+{{- range $name, $v := $stateless }}
+{{- $ctx := dict "root" $root "component" $name }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels: {{- include "qw.allLabels" $ctx | nindent 4 }}
+spec:
+  replicas: {{ $v.replicas }}
+  strategy: { rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector:
+    matchLabels: {{- include "qw.labels" $ctx | nindent 6 }}
+  template:
+    metadata:
+      {{- with $root.Values.buildStamp }}
+      annotations: { quakewave.dev/build: {{ . | quote }} }
+      {{- end }}
+      labels: {{- include "qw.allLabels" $ctx | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      {{- include "qw.spread" $ctx | nindent 6 }}
+      {{- include "qw.volumes" $root | nindent 6 }}
+      containers:
+        - name: {{ $name }}
+          image: {{ include "qw.image" (dict "root" $root "name" $name) }}
+          imagePullPolicy: {{ $root.Values.image.pullPolicy }}
+          ports: [{ name: internal, containerPort: 9100 }]
+          env: {{- include "qw.env" $root | nindent 12 }}
+          resources: {{- toYaml $v.resources | nindent 12 }}
+          {{- include "qw.probes" $root | nindent 10 }}
+          {{- include "qw.container" $root | nindent 10 }}
+---
+{{- end }}
+{{- range $mode := (ternary (list "replay" "live") (list "replay") .Values.ingest.live.enabled) }}
+{{- $name := ternary "ingest-live" "ingest" (eq $mode "live") }}
+{{- $ctx := dict "root" $root "component" $name }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels: {{- include "qw.allLabels" $ctx | nindent 4 }}
+spec:
+  # One reader per source. A restart resumes from the saved position.
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: {{- include "qw.labels" $ctx | nindent 6 }}
+  template:
+    metadata:
+      {{- with $root.Values.buildStamp }}
+      annotations: { quakewave.dev/build: {{ . | quote }} }
+      {{- end }}
+      labels: {{- include "qw.allLabels" $ctx | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      {{- include "qw.spread" $ctx | nindent 6 }}
+      {{- include "qw.volumes" $root | nindent 6 }}
+      containers:
+        - name: ingest
+          image: {{ include "qw.image" (dict "root" $root "name" "ingest") }}
+          imagePullPolicy: {{ $root.Values.image.pullPolicy }}
+          ports: [{ name: internal, containerPort: 9100 }]
+          env:
+            - { name: QW_MODE, value: {{ $mode }} }
+            - { name: QW_DELAY_MEDIAN, value: {{ $root.Values.ingest.delayMedian | quote }} }
+            - { name: QW_DELAY_SPREAD, value: {{ $root.Values.ingest.delaySpread | quote }} }
+            {{- include "qw.secret" (dict "root" $root "env" "QW_INTERNAL_TOKEN" "key" "internal-token") | nindent 12 }}
+            {{- include "qw.env" $root | nindent 12 }}
+          resources: {{- toYaml $root.Values.ingest.resources | nindent 12 }}
+          {{- include "qw.probes" $root | nindent 10 }}
+          {{- include "qw.container" $root | nindent 10 }}
+---
+{{- end }}
+apiVersion: v1
+kind: Service
+metadata: { name: ingest }
+spec:
+  selector: { app.kubernetes.io/component: ingest }
+  ports: [{ name: internal, port: 9100 }]

@@ -1,0 +1,178 @@
+{
+ "clean": {
+  "report": {
+   "alertMessagesRepeated": 0,
+   "alertedEventsForTheSameEarthquake": 1,
+   "alerts": 14,
+   "alertsIssued": 1,
+   "events": 2,
+   "faults": null,
+   "mainEvent": {
+    "firstAlertAfterOriginS": 6.35,
+    "id": "e34a48e910cc424a6ba6",
+    "magnitude": 6.34,
+    "originErrorS": 0.51,
+    "revisions": 11
+   },
+   "packetsExpected": 10486,
+   "packetsMissing": 0,
+   "packetsRepeated": 0,
+   "pickToEventMs": {
+    "max": 4.24,
+    "n": 2,
+    "p50": 4.24,
+    "p99": 4.24
+   },
+   "picks": 4033,
+   "picksRepeated": 0,
+   "revisions": 14,
+   "revisionsRepeated": 0,
+   "run": "20261227-223944.127-ridgecrest-m71",
+   "status": "ended",
+   "windowToPickMs": {
+    "max": 53.49,
+    "n": 4033,
+    "p50": 18.19,
+    "p99": 38.56
+   },
+   "windows": 42979,
+   "windowsRepeated": 0
+  },
+  "extra": {
+   "stored": 11,
+   "browserP99": 0.005
+  }
+ },
+ "Kill one scorer": {
+  "report": {
+   "alertMessagesRepeated": 0,
+   "alertedEventsForTheSameEarthquake": 1,
+   "alerts": 14,
+   "alertsIssued": 1,
+   "events": 2,
+   "faults": null,
+   "mainEvent": {
+    "firstAlertAfterOriginS": 6.35,
+    "id": "96c8def7f0dfc302f07d",
+    "magnitude": 6.34,
+    "originErrorS": 0.51,
+    "revisions": 11
+   },
+   "packetsExpected": 10486,
+   "packetsMissing": 0,
+   "packetsRepeated": 0,
+   "pickToEventMs": {
+    "max": 2.29,
+    "n": 2,
+    "p50": 2.29,
+    "p99": 2.29
+   },
+   "picks": 4033,
+   "picksRepeated": 0,
+   "revisions": 14,
+   "revisionsRepeated": 0,
+   "run": "20261227-222739.423-ridgecrest-m71",
+   "status": "ended",
+   "windowToPickMs": {
+    "max": 1184.62,
+    "n": 4033,
+    "p50": 17.38,
+    "p99": 44.85
+   },
+   "windows": 42979,
+   "windowsRepeated": 0
+  },
+  "extra": {
+   "result": null,
+   "stored": 11
+  }
+ },
+ "Kill the active associator": {
+  "report": {
+   "alertMessagesRepeated": 0,
+   "alertedEventsForTheSameEarthquake": 1,
+   "alerts": 14,
+   "alertsIssued": 1,
+   "events": 2,
+   "faults": null,
+   "mainEvent": {
+    "firstAlertAfterOriginS": 6.35,
+    "id": "0069c13271e767bac253",
+    "magnitude": 6.34,
+    "originErrorS": 0.51,
+    "revisions": 11
+   },
+   "packetsExpected": 10486,
+   "packetsMissing": 0,
+   "packetsRepeated": 0,
+   "pickToEventMs": {
+    "max": 1.52,
+    "n": 2,
+    "p50": 1.52,
+    "p99": 1.52
+   },
+   "picks": 4033,
+   "picksRepeated": 0,
+   "revisions": 14,
+   "revisionsRepeated": 0,
+   "run": "20261227-222916.547-ridgecrest-m71",
+   "status": "ended",
+   "windowToPickMs": {
+    "max": 78.83,
+    "n": 4033,
+    "p50": 18.2,
+    "p99": 73.87
+   },
+   "windows": 42979,
+   "windowsRepeated": 0
+  },
+  "extra": {
+   "result": null,
+   "stored": 11
+  }
+ },
+ "Stop one of three brokers": {
+  "report": {
+   "alertMessagesRepeated": 0,
+   "alertedEventsForTheSameEarthquake": 1,
+   "alerts": 13,
+   "alertsIssued": 1,
+   "events": 2,
+   "faults": null,
+   "mainEvent": {
+    "firstAlertAfterOriginS": 6.35,
+    "id": "aa85a3287e0a727dfff4",
+    "magnitude": 6.34,
+    "originErrorS": 0.71,
+    "revisions": 10
+   },
+   "packetsExpected": 10486,
+   "packetsMissing": 0,
+   "packetsRepeated": 0,
+   "pickToEventMs": {
+    "max": 3.93,
+    "n": 2,
+    "p50": 3.93,
+    "p99": 3.93
+   },
+   "picks": 4033,
+   "picksRepeated": 0,
+   "revisions": 13,
+   "revisionsRepeated": 0,
+   "run": "20261227-224125.017-ridgecrest-m71",
+   "status": "ended",
+   "windowToPickMs": {
+    "max": 5773.23,
+    "n": 4033,
+    "p50": 381.76,
+    "p99": 5684.78
+   },
+   "windows": 42979,
+   "windowsRepeated": 0
+  },
+  "extra": {
+   "result": null,
+   "stored": 10
+  }
+ }
+}

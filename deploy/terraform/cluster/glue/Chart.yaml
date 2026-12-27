@@ -1,0 +1,3 @@
+apiVersion: v2
+name: quakewave-glue
+version: 1.0.0

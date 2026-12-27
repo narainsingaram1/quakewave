@@ -1,0 +1,2618 @@
+{
+ "id": "westmorland-m53",
+ "title": "Westmorland",
+ "eventId": "39919392",
+ "place": "11.5 km (   7.1 mi) N (az= 353.7) from Westmorland, CA",
+ "startTime": 1622915713.82,
+ "endTime": 1622915878.82,
+ "catalog": {
+  "time": 1622915758.82,
+  "lat": 33.14,
+  "lon": -115.6348333,
+  "depthKm": 5.78,
+  "magnitude": 5.25
+ },
+ "stations": [
+  {
+   "id": "CI.AGM",
+   "lat": 32.84474,
+   "lon": -114.78425,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213462.927686122
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213890.623393768
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213762.314681474
+    }
+   }
+  },
+  {
+   "id": "CI.BAC",
+   "lat": 33.6122,
+   "lon": -117.0406,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213771.792980068
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213634.935238084
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214319.223948007
+    }
+   }
+  },
+  {
+   "id": "CI.BAR",
+   "lat": 32.68005,
+   "lon": -116.67215,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214292.426834696
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214532.204166512
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214532.204166512
+    }
+   }
+  },
+  {
+   "id": "CI.BBR",
+   "lat": 34.2623,
+   "lon": -116.92075,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214361.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214018.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214053.0
+    }
+   }
+  },
+  {
+   "id": "CI.BBS",
+   "lat": 33.92139,
+   "lon": -116.98058,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214155.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214601.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214190.0
+    }
+   }
+  },
+  {
+   "id": "CI.BC3",
+   "lat": 33.65515,
+   "lon": -115.45366,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214600.711975603
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214129.720788106
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213615.912219929
+    }
+   }
+  },
+  {
+   "id": "CI.BEL",
+   "lat": 34.0006,
+   "lon": -115.9982,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214566.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214429.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214190.0
+    }
+   }
+  },
+  {
+   "id": "CI.BLA2",
+   "lat": 34.06931,
+   "lon": -116.38993,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214488.782903842
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214249.130632441
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214283.366671213
+    }
+   }
+  },
+  {
+   "id": "CI.BLY",
+   "lat": 33.7503,
+   "lon": -114.52375,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214326.680739241
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214600.711975603
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214600.711975603
+    }
+   }
+  },
+  {
+   "id": "CI.BOM",
+   "lat": 33.36465,
+   "lon": -115.72963,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214184.931280325
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213945.427363558
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214150.716435073
+    }
+   }
+  },
+  {
+   "id": "CI.BOR",
+   "lat": 33.2682,
+   "lon": -116.41716,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214223.919025606
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214292.426834696
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214223.919025606
+    }
+   }
+  },
+  {
+   "id": "CI.CFS",
+   "lat": 34.10539,
+   "lon": -117.28287,
+   "band": "HN",
+   "location": "00",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214155.411216515
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214155.411216515
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214121.15731197
+    }
+   }
+  },
+  {
+   "id": "CI.CFT",
+   "lat": 34.03547,
+   "lon": -117.11241,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213498.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213669.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214182.0
+    }
+   }
+  },
+  {
+   "id": "CI.CKP",
+   "lat": 33.55507,
+   "lon": -114.8904,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214025.675688924
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213897.285961456
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213768.896233988
+    }
+   }
+  },
+  {
+   "id": "CI.CLI2",
+   "lat": 33.12112,
+   "lon": -115.58016,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 855225.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 857277.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 856867.0
+    }
+   }
+  },
+  {
+   "id": "CI.COA",
+   "lat": 32.86341,
+   "lon": -115.12339,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213714.477158104
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214313.236950022
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213714.477158104
+    }
+   }
+  },
+  {
+   "id": "CI.COK2",
+   "lat": 32.85053,
+   "lon": -115.7284,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213601.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214285.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213943.0
+    }
+   }
+  },
+  {
+   "id": "CI.CPO",
+   "lat": 32.64266,
+   "lon": -116.48514,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213840.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213909.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213909.0
+    }
+   }
+  },
+  {
+   "id": "CI.CPT2",
+   "lat": 33.34183,
+   "lon": -117.32502,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214190.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213720.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213591.0
+    }
+   }
+  },
+  {
+   "id": "CI.CRN",
+   "lat": 33.87574,
+   "lon": -117.56106,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213883.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213840.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214054.0
+    }
+   }
+  },
+  {
+   "id": "CI.CRR",
+   "lat": 32.88682,
+   "lon": -115.96918,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213958.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213830.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214001.0
+    }
+   }
+  },
+  {
+   "id": "CI.CSH",
+   "lat": 33.6442,
+   "lon": -116.5956,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213726.099658165
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213768.896233988
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213640.50650652
+    }
+   }
+  },
+  {
+   "id": "CI.CTC",
+   "lat": 33.65516,
+   "lon": -115.99006,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214395.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214532.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214464.0
+    }
+   }
+  },
+  {
+   "id": "CI.CWP",
+   "lat": 33.5579755,
+   "lon": -117.5577503,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213683.303082343
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213512.116779052
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213426.523627407
+    }
+   }
+  },
+  {
+   "id": "CI.CYP",
+   "lat": 32.906111,
+   "lon": -116.627222,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213769.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213726.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213812.0
+    }
+   }
+  },
+  {
+   "id": "CI.CZN",
+   "lat": 33.91375,
+   "lon": -116.78409,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213711.91771795
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213027.629008027
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213711.91771795
+    }
+   }
+  },
+  {
+   "id": "CI.DAN",
+   "lat": 34.63745,
+   "lon": -115.38115,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213623.536186245
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213709.174003918
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213066.890371368
+    }
+   }
+  },
+  {
+   "id": "CI.DEV",
+   "lat": 33.93597,
+   "lon": -116.57794,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213809.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213774.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213980.0
+    }
+   }
+  },
+  {
+   "id": "CI.DPP",
+   "lat": 32.99889,
+   "lon": -116.94187,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214464.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214395.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214292.0
+    }
+   }
+  },
+  {
+   "id": "CI.DRE",
+   "lat": 32.80532,
+   "lon": -115.44679,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214112.186477355
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214180.658554898
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214454.546865071
+    }
+   }
+  },
+  {
+   "id": "CI.ELS2",
+   "lat": 33.64907,
+   "lon": -117.42604,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214228.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213501.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213372.0
+    }
+   }
+  },
+  {
+   "id": "CI.EML",
+   "lat": 32.89083,
+   "lon": -116.84566,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213916.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214224.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214121.0
+    }
+   }
+  },
+  {
+   "id": "CI.EMS",
+   "lat": 32.73921,
+   "lon": -114.98521,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213711.91771795
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213925.757939801
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213540.845540469
+    }
+   }
+  },
+  {
+   "id": "CI.ERR",
+   "lat": 33.11652,
+   "lon": -115.82273,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213573.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214173.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214429.0
+    }
+   }
+  },
+  {
+   "id": "CI.FHO",
+   "lat": 34.09355,
+   "lon": -116.93588,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214601.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214429.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214121.0
+    }
+   }
+  },
+  {
+   "id": "CI.FON",
+   "lat": 34.09957,
+   "lon": -117.43876,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213755.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213584.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213755.0
+    }
+   }
+  },
+  {
+   "id": "CI.GLA",
+   "lat": 33.05149,
+   "lon": -114.82706,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213683.303082343
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213897.285961456
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213726.099658165
+    }
+   }
+  },
+  {
+   "id": "CI.GMA",
+   "lat": 34.29148,
+   "lon": -116.38256,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213615.912219929
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213658.72960061
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214086.903407425
+    }
+   }
+  },
+  {
+   "id": "CI.GMR",
+   "lat": 34.78457,
+   "lon": -115.65994,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214190.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214292.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214224.0
+    }
+   }
+  },
+  {
+   "id": "CI.GOR",
+   "lat": 33.1537,
+   "lon": -117.22921,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213842.782827801
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214219.146125578
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214184.931280325
+    }
+   }
+  },
+  {
+   "id": "CI.HAY",
+   "lat": 33.70734,
+   "lon": -115.63889,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213415.097262145
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214056.625610629
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213757.24571467
+    }
+   }
+  },
+  {
+   "id": "CI.HEC",
+   "lat": 34.8294,
+   "lon": -116.335,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214566.458071057
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214086.903407425
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214155.411216515
+    }
+   }
+  },
+  {
+   "id": "CI.IDO",
+   "lat": 33.79678,
+   "lon": -116.22152,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213906.770244726
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214009.47836104
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214488.782903842
+    }
+   }
+  },
+  {
+   "id": "CI.IDY",
+   "lat": 33.74642,
+   "lon": -116.71536,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214011.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214439.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213883.0
+    }
+   }
+  },
+  {
+   "id": "CI.IKP",
+   "lat": 32.65012,
+   "lon": -116.10948,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214395.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214498.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214395.0
+    }
+   }
+  },
+  {
+   "id": "CI.IMP",
+   "lat": 32.90147,
+   "lon": -115.56071,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213787.181742654
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214215.355549469
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213915.633884699
+    }
+   }
+  },
+  {
+   "id": "CI.IRM",
+   "lat": 34.15738,
+   "lon": -115.14513,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214155.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214053.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214155.0
+    }
+   }
+  },
+  {
+   "id": "CI.JEM",
+   "lat": 33.08098,
+   "lon": -116.59755,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214327.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214292.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214327.0
+    }
+   }
+  },
+  {
+   "id": "CI.JTH",
+   "lat": 34.12644,
+   "lon": -116.03785,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213854.489385633
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213597.709930697
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213469.32020323
+    }
+   }
+  },
+  {
+   "id": "CI.JVA",
+   "lat": 34.36622,
+   "lon": -116.61266,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214356.005506587
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214048.071899315
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214184.931280325
+    }
+   }
+  },
+  {
+   "id": "CI.KYV",
+   "lat": 33.92545,
+   "lon": -116.1734,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214142.16272376
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214056.625610629
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213329.560149014
+    }
+   }
+  },
+  {
+   "id": "CI.LKH",
+   "lat": 33.23598,
+   "lon": -116.75876,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214057.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213971.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214185.0
+    }
+   }
+  },
+  {
+   "id": "CI.LUC2",
+   "lat": 34.45638,
+   "lon": -116.96423,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214429.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214087.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214155.0
+    }
+   }
+  },
+  {
+   "id": "CI.LUS",
+   "lat": 33.01375,
+   "lon": -117.16305,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213812.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213384.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214026.0
+    }
+   }
+  },
+  {
+   "id": "CI.MOR",
+   "lat": 33.50388,
+   "lon": -117.13993,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213797.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213284.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213113.0
+    }
+   }
+  },
+  {
+   "id": "CI.OLP",
+   "lat": 32.60771,
+   "lon": -116.93019,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214292.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214532.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213950.0
+    }
+   }
+  },
+  {
+   "id": "CI.PALA",
+   "lat": 33.38905,
+   "lon": -117.03182,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214399.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213800.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213629.0
+    }
+   }
+  },
+  {
+   "id": "CI.PDM",
+   "lat": 34.30336,
+   "lon": -114.14152,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214086.903407425
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214258.172930151
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214429.442452877
+    }
+   }
+  },
+  {
+   "id": "CI.PER",
+   "lat": 33.86164,
+   "lon": -117.20529,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214224.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213847.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214121.0
+    }
+   }
+  },
+  {
+   "id": "CI.PLM",
+   "lat": 33.35361,
+   "lon": -116.86265,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213980.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214048.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213809.0
+    }
+   }
+  },
+  {
+   "id": "CI.PMD",
+   "lat": 33.64785,
+   "lon": -116.37769,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214258.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214532.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214292.0
+    }
+   }
+  },
+  {
+   "id": "CI.RAG",
+   "lat": 34.68289,
+   "lon": -116.15139,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213714.477158104
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213286.791592448
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213586.171488407
+    }
+   }
+  },
+  {
+   "id": "CI.RHR",
+   "lat": 33.2902134,
+   "lon": -117.1764822,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213940.082537278
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213640.50650652
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213726.099658165
+    }
+   }
+  },
+  {
+   "id": "CI.RMM",
+   "lat": 34.64384,
+   "lon": -116.62438,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214011.294028542
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213737.578544572
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214148.151770526
+    }
+   }
+  },
+  {
+   "id": "CI.RSB",
+   "lat": 33.9731,
+   "lon": -117.3272,
+   "band": "HN",
+   "location": "01",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 428155.403910608
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 428113.460787184
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 427777.915799793
+    }
+   }
+  },
+  {
+   "id": "CI.RUN",
+   "lat": 32.97222,
+   "lon": -114.97809,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213401.825316521
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213573.094839247
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213401.825316521
+    }
+   }
+  },
+  {
+   "id": "CI.SAL",
+   "lat": 33.2801,
+   "lon": -115.98585,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214250.795077015
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214113.93733503
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214148.151770526
+    }
+   }
+  },
+  {
+   "id": "CI.SBPX",
+   "lat": 34.2324,
+   "lon": -117.23484,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213469.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213769.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213384.0
+    }
+   }
+  },
+  {
+   "id": "CI.SDG",
+   "lat": 32.784,
+   "lon": -117.13805,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214087.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213984.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214190.0
+    }
+   }
+  },
+  {
+   "id": "CI.SGL",
+   "lat": 32.64933,
+   "lon": -115.72638,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214258.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214001.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214301.0
+    }
+   }
+  },
+  {
+   "id": "CI.SLB",
+   "lat": 33.48519,
+   "lon": -115.86643,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214077.950438584
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214420.310826299
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 214249.130632441
+    }
+   }
+  },
+  {
+   "id": "CI.SLH",
+   "lat": 33.19269,
+   "lon": -116.25399,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213333.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213761.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213761.0
+    }
+   }
+  },
+  {
+   "id": "CI.SOC",
+   "lat": 33.38761,
+   "lon": -117.58013,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214325.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213812.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213769.0
+    }
+   }
+  },
+  {
+   "id": "CI.SRA",
+   "lat": 34.60601,
+   "lon": -115.94987,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213897.285961456
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213768.896233988
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213683.303082343
+    }
+   }
+  },
+  {
+   "id": "CI.SWP",
+   "lat": 32.79184,
+   "lon": -116.09718,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213940.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213641.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213683.0
+    }
+   }
+  },
+  {
+   "id": "CI.TOR",
+   "lat": 33.57526,
+   "lon": -116.22584,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214228.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213714.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213886.0
+    }
+   }
+  },
+  {
+   "id": "CI.VCP",
+   "lat": 33.23934,
+   "lon": -117.02125,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214190.01038912
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213462.927686122
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213634.00596918
+    }
+   }
+  },
+  {
+   "id": "CI.VDJ",
+   "lat": 34.18986,
+   "lon": -114.57145,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213726.099658165
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213512.116779052
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213683.303082343
+    }
+   }
+  },
+  {
+   "id": "CI.VLY",
+   "lat": 33.736134,
+   "lon": -117.156523,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213969.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213199.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 212899.0
+    }
+   }
+  },
+  {
+   "id": "CI.WWC",
+   "lat": 33.94068,
+   "lon": -116.40876,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214014.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 214151.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213980.0
+    }
+   }
+  },
+  {
+   "id": "CI.WWF",
+   "lat": 33.27884,
+   "lon": -115.57888,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 213669.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213712.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213626.0
+    }
+   }
+  },
+  {
+   "id": "CI.YUH2",
+   "lat": 32.64752,
+   "lon": -115.92227,
+   "band": "HN",
+   "location": "",
+   "channels": {
+    "Z": {
+     "code": "HNZ",
+     "sensitivity": 214087.0
+    },
+    "N": {
+     "code": "HNN",
+     "sensitivity": 213873.0
+    },
+    "E": {
+     "code": "HNE",
+     "sensitivity": 213744.0
+    }
+   }
+  }
+ ],
+ "picks": [
+  {
+   "station": "NP.5062",
+   "phase": "P",
+   "time": 1622915760.241,
+   "distanceKm": 4.53
+  },
+  {
+   "station": "NP.5062",
+   "phase": "S",
+   "time": 1622915761.81,
+   "distanceKm": 4.53
+  },
+  {
+   "station": "CI.RXH",
+   "phase": "P",
+   "time": 1622915760.326,
+   "distanceKm": 4.93
+  },
+  {
+   "station": "CI.CLI2",
+   "phase": "P",
+   "time": 1622915760.422,
+   "distanceKm": 5.5
+  },
+  {
+   "station": "CI.CLI2",
+   "phase": "S",
+   "time": 1622915762.953,
+   "distanceKm": 5.5
+  },
+  {
+   "station": "SB.WLA",
+   "phase": "P",
+   "time": 1622915761.383,
+   "distanceKm": 10.78
+  },
+  {
+   "station": "SB.WLA",
+   "phase": "S",
+   "time": 1622915764.576,
+   "distanceKm": 10.78
+  },
+  {
+   "station": "CI.WMD",
+   "phase": "P",
+   "time": 1622915761.629,
+   "distanceKm": 12.33
+  },
+  {
+   "station": "CI.WMD",
+   "phase": "S",
+   "time": 1622915765.003,
+   "distanceKm": 12.33
+  },
+  {
+   "station": "CI.WWF",
+   "phase": "P",
+   "time": 1622915762.131,
+   "distanceKm": 16.28
+  },
+  {
+   "station": "CI.WWF",
+   "phase": "S",
+   "time": 1622915766.017,
+   "distanceKm": 16.28
+  },
+  {
+   "station": "CI.ERR",
+   "phase": "P",
+   "time": 1622915762.838,
+   "distanceKm": 17.67
+  },
+  {
+   "station": "CI.ERR",
+   "phase": "S",
+   "time": 1622915766.498,
+   "distanceKm": 17.67
+  },
+  {
+   "station": "NP.5271",
+   "phase": "P",
+   "time": 1622915764.159,
+   "distanceKm": 25.34
+  },
+  {
+   "station": "NP.5271",
+   "phase": "S",
+   "time": 1622915769.018,
+   "distanceKm": 25.34
+  },
+  {
+   "station": "CI.BOM",
+   "phase": "P",
+   "time": 1622915763.604,
+   "distanceKm": 26.47
+  },
+  {
+   "station": "CI.SWS",
+   "phase": "P",
+   "time": 1622915763.658,
+   "distanceKm": 26.55
+  },
+  {
+   "station": "CI.SWS",
+   "phase": "S",
+   "time": 1622915766.583,
+   "distanceKm": 26.55
+  },
+  {
+   "station": "NP.286",
+   "phase": "P",
+   "time": 1622915763.768,
+   "distanceKm": 27.1
+  },
+  {
+   "station": "NP.286",
+   "phase": "S",
+   "time": 1622915767.105,
+   "distanceKm": 27.1
+  },
+  {
+   "station": "CI.IMP",
+   "phase": "P",
+   "time": 1622915764.286,
+   "distanceKm": 27.39
+  },
+  {
+   "station": "CI.IMP",
+   "phase": "S",
+   "time": 1622915769.935,
+   "distanceKm": 27.39
+  },
+  {
+   "station": "CI.FRK",
+   "phase": "P",
+   "time": 1622915764.072,
+   "distanceKm": 29.12
+  },
+  {
+   "station": "CI.SLV",
+   "phase": "P",
+   "time": 1622915764.462,
+   "distanceKm": 32.64
+  },
+  {
+   "station": "CI.COK2",
+   "phase": "P",
+   "time": 1622915765.279,
+   "distanceKm": 33.32
+  },
+  {
+   "station": "CI.COK2",
+   "phase": "S",
+   "time": 1622915770.826,
+   "distanceKm": 33.32
+  },
+  {
+   "station": "NP.5056",
+   "phase": "P",
+   "time": 1622915765.455,
+   "distanceKm": 35.47
+  },
+  {
+   "station": "NP.5056",
+   "phase": "S",
+   "time": 1622915771.286,
+   "distanceKm": 35.47
+  },
+  {
+   "station": "CI.SNR",
+   "phase": "P",
+   "time": 1622915765.914,
+   "distanceKm": 36.02
+  },
+  {
+   "station": "CI.SNR",
+   "phase": "S",
+   "time": 1622915771.846,
+   "distanceKm": 36.02
+  },
+  {
+   "station": "CI.SAL",
+   "phase": "P",
+   "time": 1622915765.696,
+   "distanceKm": 36.18
+  },
+  {
+   "station": "CI.SAL",
+   "phase": "S",
+   "time": 1622915771.376,
+   "distanceKm": 36.18
+  },
+  {
+   "station": "CI.DRE",
+   "phase": "P",
+   "time": 1622915766.882,
+   "distanceKm": 41.1
+  },
+  {
+   "station": "CI.DRE",
+   "phase": "S",
+   "time": 1622915774.169,
+   "distanceKm": 41.1
+  },
+  {
+   "station": "CI.CRR",
+   "phase": "P",
+   "time": 1622915766.107,
+   "distanceKm": 41.94
+  },
+  {
+   "station": "CI.CRR",
+   "phase": "S",
+   "time": 1622915772.578,
+   "distanceKm": 41.94
+  },
+  {
+   "station": "NP.5058",
+   "phase": "P",
+   "time": 1622915767.377,
+   "distanceKm": 43.3
+  },
+  {
+   "station": "CI.SLB",
+   "phase": "P",
+   "time": 1622915766.833,
+   "distanceKm": 43.99
+  },
+  {
+   "station": "NP.5375",
+   "phase": "P",
+   "time": 1622915767.628,
+   "distanceKm": 49.63
+  },
+  {
+   "station": "CI.NSS2",
+   "phase": "P",
+   "time": 1622915768.808,
+   "distanceKm": 54.49
+  },
+  {
+   "station": "CI.NSS2",
+   "phase": "S",
+   "time": 1622915776.475,
+   "distanceKm": 54.49
+  },
+  {
+   "station": "CI.SGL",
+   "phase": "P",
+   "time": 1622915768.087,
+   "distanceKm": 55.18
+  },
+  {
+   "station": "CI.OCP",
+   "phase": "P",
+   "time": 1622915768.968,
+   "distanceKm": 56.4
+  },
+  {
+   "station": "CI.OCP",
+   "phase": "S",
+   "time": 1622915777.148,
+   "distanceKm": 56.4
+  },
+  {
+   "station": "CI.COA",
+   "phase": "P",
+   "time": 1622915768.947,
+   "distanceKm": 56.64
+  },
+  {
+   "station": "CI.COA",
+   "phase": "S",
+   "time": 1622915777.505,
+   "distanceKm": 56.64
+  },
+  {
+   "station": "CI.SWP",
+   "phase": "P",
+   "time": 1622915769.048,
+   "distanceKm": 57.85
+  },
+  {
+   "station": "CI.SWP",
+   "phase": "S",
+   "time": 1622915776.208,
+   "distanceKm": 57.85
+  },
+  {
+   "station": "CI.SLH",
+   "phase": "P",
+   "time": 1622915768.862,
+   "distanceKm": 57.9
+  },
+  {
+   "station": "CI.SLH",
+   "phase": "S",
+   "time": 1622915777.602,
+   "distanceKm": 57.9
+  },
+  {
+   "station": "BC.UABX",
+   "phase": "P",
+   "time": 1622915769.556,
+   "distanceKm": 59.19
+  },
+  {
+   "station": "BC.UABX",
+   "phase": "S",
+   "time": 1622915778.488,
+   "distanceKm": 59.19
+  },
+  {
+   "station": "CI.BC3",
+   "phase": "P",
+   "time": 1622915769.168,
+   "distanceKm": 59.67
+  },
+  {
+   "station": "CI.YUH2",
+   "phase": "P",
+   "time": 1622915769.018,
+   "distanceKm": 60.9
+  },
+  {
+   "station": "CI.YUH2",
+   "phase": "S",
+   "time": 1622915777.059,
+   "distanceKm": 60.9
+  },
+  {
+   "station": "CI.HAY",
+   "phase": "P",
+   "time": 1622915769.744,
+   "distanceKm": 63.04
+  },
+  {
+   "station": "CI.CTW",
+   "phase": "P",
+   "time": 1622915769.808,
+   "distanceKm": 63.65
+  },
+  {
+   "station": "CI.RUN",
+   "phase": "P",
+   "time": 1622915769.541,
+   "distanceKm": 63.88
+  },
+  {
+   "station": "CI.RUN",
+   "phase": "S",
+   "time": 1622915777.795,
+   "distanceKm": 63.88
+  },
+  {
+   "station": "CI.ACP",
+   "phase": "P",
+   "time": 1622915770.075,
+   "distanceKm": 65.52
+  },
+  {
+   "station": "CI.ACP",
+   "phase": "S",
+   "time": 1622915779.12,
+   "distanceKm": 65.52
+  },
+  {
+   "station": "CI.CTC",
+   "phase": "P",
+   "time": 1622915770.338,
+   "distanceKm": 66.1
+  },
+  {
+   "station": "CI.CTC",
+   "phase": "S",
+   "time": 1622915778.682,
+   "distanceKm": 66.1
+  },
+  {
+   "station": "CI.RCR",
+   "phase": "P",
+   "time": 1622915770.289,
+   "distanceKm": 67.47
+  },
+  {
+   "station": "NP.5272",
+   "phase": "P",
+   "time": 1622915770.588,
+   "distanceKm": 69.63
+  },
+  {
+   "station": "NP.5272",
+   "phase": "S",
+   "time": 1622915780.689,
+   "distanceKm": 69.63
+  },
+  {
+   "station": "NP.5444",
+   "phase": "P",
+   "time": 1622915771.25,
+   "distanceKm": 69.68
+  },
+  {
+   "station": "CI.IKP",
+   "phase": "P",
+   "time": 1622915770.748,
+   "distanceKm": 70.09
+  },
+  {
+   "station": "CI.IKP",
+   "phase": "S",
+   "time": 1622915779.248,
+   "distanceKm": 70.09
+  },
+  {
+   "station": "CI.THM",
+   "phase": "P",
+   "time": 1622915771.239,
+   "distanceKm": 70.1
+  },
+  {
+   "station": "CI.TOR",
+   "phase": "P",
+   "time": 1622915770.908,
+   "distanceKm": 73.23
+  },
+  {
+   "station": "CI.BOR",
+   "phase": "P",
+   "time": 1622915771.258,
+   "distanceKm": 74.17
+  },
+  {
+   "station": "CI.VLO",
+   "phase": "P",
+   "time": 1622915771.89,
+   "distanceKm": 74.56
+  },
+  {
+   "station": "CI.VLO",
+   "phase": "S",
+   "time": 1622915781.33,
+   "distanceKm": 74.56
+  },
+  {
+   "station": "BC.RMX",
+   "phase": "P",
+   "time": 1622915771.378,
+   "distanceKm": 74.77
+  },
+  {
+   "station": "BC.RMX",
+   "phase": "S",
+   "time": 1622915780.807,
+   "distanceKm": 74.77
+  },
+  {
+   "station": "CI.EMS",
+   "phase": "P",
+   "time": 1622915771.73,
+   "distanceKm": 75.07
+  },
+  {
+   "station": "CI.EMS",
+   "phase": "S",
+   "time": 1622915781.479,
+   "distanceKm": 75.07
+  },
+  {
+   "station": "CI.GLA",
+   "phase": "P",
+   "time": 1622915771.523,
+   "distanceKm": 75.79
+  },
+  {
+   "station": "CI.GLA",
+   "phase": "S",
+   "time": 1622915780.764,
+   "distanceKm": 75.79
+  },
+  {
+   "station": "CI.CKP",
+   "phase": "P",
+   "time": 1622915773.183,
+   "distanceKm": 83.21
+  },
+  {
+   "station": "CI.CKP",
+   "phase": "S",
+   "time": 1622915784.053,
+   "distanceKm": 83.21
+  },
+  {
+   "station": "AZ.TRO",
+   "phase": "P",
+   "time": 1622915773.118,
+   "distanceKm": 85.02
+  },
+  {
+   "station": "AZ.TRO",
+   "phase": "S",
+   "time": 1622915784.405,
+   "distanceKm": 85.02
+  },
+  {
+   "station": "CI.AGM",
+   "phase": "P",
+   "time": 1622915772.98,
+   "distanceKm": 85.67
+  },
+  {
+   "station": "CI.AGM",
+   "phase": "S",
+   "time": 1622915783.818,
+   "distanceKm": 85.67
+  },
+  {
+   "station": "BC.CPX",
+   "phase": "P",
+   "time": 1622915773.044,
+   "distanceKm": 85.73
+  },
+  {
+   "station": "CE.02496",
+   "phase": "P",
+   "time": 1622915773.428,
+   "distanceKm": 87.02
+  },
+  {
+   "station": "CE.02496",
+   "phase": "S",
+   "time": 1622915783.946,
+   "distanceKm": 87.02
+  },
+  {
+   "station": "CI.PMD",
+   "phase": "P",
+   "time": 1622915773.332,
+   "distanceKm": 89.22
+  },
+  {
+   "station": "CI.PMD",
+   "phase": "S",
+   "time": 1622915784.085,
+   "distanceKm": 89.22
+  },
+  {
+   "station": "AZ.LVA2",
+   "phase": "P",
+   "time": 1622915773.684,
+   "distanceKm": 89.36
+  },
+  {
+   "station": "AZ.LVA2",
+   "phase": "S",
+   "time": 1622915785.473,
+   "distanceKm": 89.36
+  },
+  {
+   "station": "CI.IDQ",
+   "phase": "P",
+   "time": 1622915773.898,
+   "distanceKm": 89.6
+  },
+  {
+   "station": "CI.IDQ",
+   "phase": "S",
+   "time": 1622915786.242,
+   "distanceKm": 89.6
+  },
+  {
+   "station": "CI.JEM",
+   "phase": "P",
+   "time": 1622915773.77,
+   "distanceKm": 89.81
+  },
+  {
+   "station": "CI.JEM",
+   "phase": "S",
+   "time": 1622915785.857,
+   "distanceKm": 89.81
+  },
+  {
+   "station": "NP.5491",
+   "phase": "P",
+   "time": 1622915773.898,
+   "distanceKm": 90.37
+  },
+  {
+   "station": "NP.5491",
+   "phase": "S",
+   "time": 1622915784.939,
+   "distanceKm": 90.37
+  },
+  {
+   "station": "CI.IDO",
+   "phase": "P",
+   "time": 1622915773.631,
+   "distanceKm": 91.13
+  },
+  {
+   "station": "CI.IDO",
+   "phase": "S",
+   "time": 1622915785.772,
+   "distanceKm": 91.13
+  },
+  {
+   "station": "PB.B084",
+   "phase": "P",
+   "time": 1622915774.101,
+   "distanceKm": 92.67
+  },
+  {
+   "station": "PB.B084",
+   "phase": "S",
+   "time": 1622915785.857,
+   "distanceKm": 92.67
+  },
+  {
+   "station": "AZ.PFO",
+   "phase": "P",
+   "time": 1622915774.068,
+   "distanceKm": 92.91
+  },
+  {
+   "station": "AZ.PFO",
+   "phase": "S",
+   "time": 1622915785.879,
+   "distanceKm": 92.91
+  },
+  {
+   "station": "CI.MTG",
+   "phase": "P",
+   "time": 1622915774.41,
+   "distanceKm": 94.42
+  },
+  {
+   "station": "PB.B086",
+   "phase": "P",
+   "time": 1622915774.548,
+   "distanceKm": 95.41
+  },
+  {
+   "station": "PB.B086",
+   "phase": "S",
+   "time": 1622915786.378,
+   "distanceKm": 95.41
+  },
+  {
+   "station": "CI.CYP",
+   "phase": "P",
+   "time": 1622915774.496,
+   "distanceKm": 95.92
+  },
+  {
+   "station": "CI.CYP",
+   "phase": "S",
+   "time": 1622915786.231,
+   "distanceKm": 95.92
+  },
+  {
+   "station": "CI.CPO",
+   "phase": "P",
+   "time": 1622915774.709,
+   "distanceKm": 96.5
+  },
+  {
+   "station": "CI.CPO",
+   "phase": "S",
+   "time": 1622915786.552,
+   "distanceKm": 96.5
+  },
+  {
+   "station": "AZ.FRD",
+   "phase": "P",
+   "time": 1622915774.976,
+   "distanceKm": 98.25
+  },
+  {
+   "station": "AZ.FRD",
+   "phase": "S",
+   "time": 1622915787.748,
+   "distanceKm": 98.25
+  },
+  {
+   "station": "PB.B087",
+   "phase": "P",
+   "time": 1622915775.051,
+   "distanceKm": 98.33
+  },
+  {
+   "station": "PB.B087",
+   "phase": "S",
+   "time": 1622915787.053,
+   "distanceKm": 98.33
+  },
+  {
+   "station": "BC.PESCX",
+   "phase": "P",
+   "time": 1622915775.478,
+   "distanceKm": 100.21
+  },
+  {
+   "station": "NP.5231",
+   "phase": "P",
+   "time": 1622915775.404,
+   "distanceKm": 100.39
+  },
+  {
+   "station": "NP.5231",
+   "phase": "S",
+   "time": 1622915788.516,
+   "distanceKm": 100.39
+  },
+  {
+   "station": "CI.KYV",
+   "phase": "P",
+   "time": 1622915775.158,
+   "distanceKm": 100.63
+  },
+  {
+   "station": "CI.KYV",
+   "phase": "S",
+   "time": 1622915787.908,
+   "distanceKm": 100.63
+  },
+  {
+   "station": "CI.BEL",
+   "phase": "P",
+   "time": 1622915775.489,
+   "distanceKm": 101.42
+  },
+  {
+   "station": "CI.BEL",
+   "phase": "S",
+   "time": 1622915787.758,
+   "distanceKm": 101.42
+  },
+  {
+   "station": "CI.MGE",
+   "phase": "P",
+   "time": 1622915775.553,
+   "distanceKm": 101.71
+  },
+  {
+   "station": "CI.MGE",
+   "phase": "S",
+   "time": 1622915788.783,
+   "distanceKm": 101.71
+  },
+  {
+   "station": "AZ.SND",
+   "phase": "P",
+   "time": 1622915775.51,
+   "distanceKm": 101.86
+  },
+  {
+   "station": "AZ.SND",
+   "phase": "S",
+   "time": 1622915788.954,
+   "distanceKm": 101.86
+  },
+  {
+   "station": "PB.B082",
+   "phase": "P",
+   "time": 1622915775.372,
+   "distanceKm": 102.9
+  },
+  {
+   "station": "PB.B082",
+   "phase": "S",
+   "time": 1622915788.249,
+   "distanceKm": 102.9
+  },
+  {
+   "station": "AZ.BZN",
+   "phase": "P",
+   "time": 1622915775.728,
+   "distanceKm": 103.67
+  },
+  {
+   "station": "AZ.BZN",
+   "phase": "S",
+   "time": 1622915789.275,
+   "distanceKm": 103.67
+  },
+  {
+   "station": "CI.DNR",
+   "phase": "P",
+   "time": 1622915776.151,
+   "distanceKm": 104.06
+  },
+  {
+   "station": "CI.DNR",
+   "phase": "S",
+   "time": 1622915790.3,
+   "distanceKm": 104.06
+  },
+  {
+   "station": "CI.LKH",
+   "phase": "P",
+   "time": 1622915776.098,
+   "distanceKm": 105.11
+  },
+  {
+   "station": "CI.LKH",
+   "phase": "S",
+   "time": 1622915790.535,
+   "distanceKm": 105.11
+  },
+  {
+   "station": "CI.CSH",
+   "phase": "P",
+   "time": 1622915775.799,
+   "distanceKm": 105.49
+  },
+  {
+   "station": "CI.CSH",
+   "phase": "S",
+   "time": 1622915789.413,
+   "distanceKm": 105.49
+  },
+  {
+   "station": "CE.12500",
+   "phase": "P",
+   "time": 1622915776.268,
+   "distanceKm": 105.73
+  },
+  {
+   "station": "CE.12500",
+   "phase": "S",
+   "time": 1622915788.869,
+   "distanceKm": 105.73
+  },
+  {
+   "station": "CI.BAR",
+   "phase": "P",
+   "time": 1622915776.514,
+   "distanceKm": 109.2
+  },
+  {
+   "station": "CI.BAR",
+   "phase": "S",
+   "time": 1622915789.424,
+   "distanceKm": 109.2
+  },
+  {
+   "station": "BC.TKX",
+   "phase": "P",
+   "time": 1622915776.802,
+   "distanceKm": 110.54
+  },
+  {
+   "station": "BC.TKX",
+   "phase": "S",
+   "time": 1622915789.659,
+   "distanceKm": 110.54
+  },
+  {
+   "station": "AZ.CRY",
+   "phase": "P",
+   "time": 1622915777.069,
+   "distanceKm": 112.94
+  },
+  {
+   "station": "CI.WWC",
+   "phase": "P",
+   "time": 1622915777.059,
+   "distanceKm": 114.45
+  },
+  {
+   "station": "PB.B093",
+   "phase": "S",
+   "time": 1622915791.078,
+   "distanceKm": 116.53
+  }
+ ],
+ "source": "Southern California Earthquake Data Center (SCEDC), Caltech. doi:10.7909/C3WD3xH1"
+}

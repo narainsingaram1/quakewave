@@ -1,0 +1,75 @@
+{
+ "rows": [
+  {
+   "detector": "PhaseNet",
+   "after": "10 to 22 s (its full 30 s window)",
+   "recall": 0.9831,
+   "precision": 1.0,
+   "n": 118
+  },
+  {
+   "detector": "PhaseNet",
+   "after": "1 s",
+   "recall": 0.9915,
+   "precision": 0.9,
+   "n": 118
+  },
+  {
+   "detector": "PhaseNet",
+   "after": "2 s",
+   "recall": 1.0,
+   "precision": 0.9672,
+   "n": 118
+  },
+  {
+   "detector": "PhaseNet",
+   "after": "4 s",
+   "recall": 0.9831,
+   "precision": 0.9831,
+   "n": 118
+  },
+  {
+   "detector": "QuakeWave model",
+   "after": "1 s",
+   "recall": 0.9831,
+   "precision": 0.7296,
+   "n": 118
+  },
+  {
+   "detector": "QuakeWave model",
+   "after": "2 s",
+   "recall": 1.0,
+   "precision": 0.7329,
+   "n": 118
+  },
+  {
+   "detector": "QuakeWave model",
+   "after": "4 s",
+   "recall": 1.0,
+   "precision": 0.7329,
+   "n": 118
+  },
+  {
+   "detector": "STA/LTA",
+   "after": "1 s",
+   "recall": 0.9492,
+   "precision": 0.9256,
+   "n": 118
+  },
+  {
+   "detector": "STA/LTA",
+   "after": "2 s",
+   "recall": 0.9576,
+   "precision": 0.9262,
+   "n": 118
+  },
+  {
+   "detector": "STA/LTA",
+   "after": "4 s",
+   "recall": 0.9576,
+   "precision": 0.9262,
+   "n": 118
+  }
+ ],
+ "note": "The 118 nearest strong-motion arrivals from every second earthquake in this benchmark. PhaseNet is the original pretrained model at its usual threshold of 0.3, reading 30 seconds at a time. It holds up very well even when cut off early, so our model's advantage is over STA/LTA, not over PhaseNet: it is smaller and needs only 4 seconds of history. Compare recall only. Precision is counted over different stretches of noise: up to 30 s for PhaseNet, at least 45 s for the other two."
+}

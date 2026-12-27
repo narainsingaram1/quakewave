@@ -1,0 +1,783 @@
+{
+ "rules": [
+  "Local earthquakes in the SCEDC catalog, 32-37 N, 121-114 W, magnitude 4.0 or more.",
+  "No other earthquake of magnitude 3.5 or more in the 2 minutes before or after.",
+  "Ridgecrest sequence (July-December 2019): the 14 largest. Everything else from the test period: all.",
+  "Plus 8 random earthquakes of magnitude 3.0 to 3.9. An alert there is neither required nor wrong.",
+  "Plus 8 random 20-minute periods with no cataloged earthquake of magnitude 1.8 or more, for false alerts.",
+  "Tuning uses the same rules on January-June 2020, which shares no earthquake with the test set."
+ ],
+ "qualifyingMagnitude": 4.0,
+ "test": {
+  "earthquakes": [
+   {
+    "id": "38443607",
+    "group": "ridgecrest",
+    "time": 1562265584.44,
+    "lat": 35.60133,
+    "lon": -117.597,
+    "depth": 2.81,
+    "mag": 4.59,
+    "place": "20.2 km (  12.5 mi) ESE (az= 104.4) from Inyokern, CA"
+   },
+   {
+    "id": "38443871",
+    "group": "ridgecrest",
+    "time": 1562268092.09,
+    "lat": 35.6715,
+    "lon": -117.4788333,
+    "depth": 5.16,
+    "mag": 4.5,
+    "place": "12.6 km (   7.8 mi) SSW (az= 212.5) from Searles Valley, CA"
+   },
+   {
+    "id": "38445087",
+    "group": "ridgecrest",
+    "time": 1562278328.49,
+    "lat": 35.74633,
+    "lon": -117.5636667,
+    "depth": 5.76,
+    "mag": 4.43,
+    "place": "14.6 km (   9.1 mi) W (az= 260.9) from Searles Valley, CA"
+   },
+   {
+    "id": "38460311",
+    "group": "ridgecrest",
+    "time": 1562401977.55,
+    "lat": 35.639,
+    "lon": -117.4913333,
+    "depth": 3.14,
+    "mag": 4.56,
+    "place": "16.3 km (  10.1 mi) SSW (az= 209.1) from Searles Valley, CA"
+   },
+   {
+    "id": "38463551",
+    "group": "ridgecrest",
+    "time": 1562418415.26,
+    "lat": 35.92833,
+    "lon": -117.705,
+    "depth": 2.37,
+    "mag": 4.5,
+    "place": "18.2 km (  11.3 mi) E (az=  92.8) from Little Lake, CA"
+   },
+   {
+    "id": "38469375",
+    "group": "ridgecrest",
+    "time": 1562457041.99,
+    "lat": 35.8235,
+    "lon": -117.663,
+    "depth": 6.51,
+    "mag": 4.5,
+    "place": "23.8 km (  14.8 mi) NE (az=  34.6) from Inyokern, CA"
+   },
+   {
+    "id": "38472279",
+    "group": "ridgecrest",
+    "time": 1562477895.48,
+    "lat": 35.76833,
+    "lon": -117.5781667,
+    "depth": 10.45,
+    "mag": 4.53,
+    "place": "15.8 km (   9.8 mi) W (az= 270.4) from Searles Valley, CA"
+   },
+   {
+    "id": "38527863",
+    "group": "ridgecrest",
+    "time": 1562818201.37,
+    "lat": 36.05633,
+    "lon": -117.8488333,
+    "depth": 2.07,
+    "mag": 4.3,
+    "place": "9.1 km (   5.6 mi) E (az=  82.0) from Coso Junction, CA"
+   },
+   {
+    "id": "38548295",
+    "group": "ridgecrest",
+    "time": 1562937097.99,
+    "lat": 35.63683,
+    "lon": -117.5861667,
+    "depth": 9.48,
+    "mag": 4.9,
+    "place": "22.0 km (  13.6 mi) SW (az= 228.8) from Searles Valley, CA"
+   },
+   {
+    "id": "38585023",
+    "group": "ridgecrest",
+    "time": 1563330547.38,
+    "lat": 36.116,
+    "lon": -117.884,
+    "depth": 5.3,
+    "mag": 4.37,
+    "place": "9.8 km (   6.1 mi) NE (az=  36.3) from Coso Junction, CA"
+   },
+   {
+    "id": "38593535",
+    "group": "ridgecrest",
+    "time": 1563422354.72,
+    "lat": 36.113,
+    "lon": -117.8875,
+    "depth": 1.56,
+    "mag": 4.64,
+    "place": "9.3 km (   5.8 mi) NE (az=  36.0) from Coso Junction, CA"
+   },
+   {
+    "id": "38624623",
+    "group": "main",
+    "time": 1563812816.07,
+    "lat": 33.99667,
+    "lon": -116.045,
+    "depth": 8.23,
+    "mag": 4.2,
+    "place": "29.1 km (  18.1 mi) ESE (az= 121.7) from Joshua Tree, CA"
+   },
+   {
+    "id": "38644943",
+    "group": "ridgecrest",
+    "time": 1564101767.77,
+    "lat": 35.92583,
+    "lon": -117.7066667,
+    "depth": 3.79,
+    "mag": 4.74,
+    "place": "18.1 km (  11.2 mi) E (az=  93.7) from Little Lake, CA"
+   },
+   {
+    "id": "38996632",
+    "group": "ridgecrest",
+    "time": 1566506990.18,
+    "lat": 35.90767,
+    "lon": -117.709,
+    "depth": 4.93,
+    "mag": 4.89,
+    "place": "18.1 km (  11.3 mi) E (az= 100.1) from Little Lake, CA"
+   },
+   {
+    "id": "38999296",
+    "group": "ridgecrest",
+    "time": 1566538449.74,
+    "lat": 35.90783,
+    "lon": -117.7046667,
+    "depth": 7.14,
+    "mag": 4.33,
+    "place": "18.5 km (  11.5 mi) E (az=  99.9) from Little Lake, CA"
+   },
+   {
+    "id": "39292639",
+    "group": "small",
+    "time": 1594728918.87,
+    "lat": 36.45383,
+    "lon": -117.987,
+    "depth": 3.7,
+    "mag": 3.58,
+    "place": "19.2 km (  11.9 mi) N (az=   4.8) from Olancha, CA"
+   },
+   {
+    "id": "38599882",
+    "group": "small",
+    "time": 1595282513.08,
+    "lat": 34.93183,
+    "lon": -119.0378333,
+    "depth": 13.57,
+    "mag": 3.6,
+    "place": "9.9 km (   6.2 mi) W (az= 262.7) from Grapevine, CA"
+   },
+   {
+    "id": "39322287",
+    "group": "main",
+    "time": 1596108569.05,
+    "lat": 34.30167,
+    "lon": -118.4383333,
+    "depth": 8.85,
+    "mag": 4.17,
+    "place": "1.1 km (    .7 mi) SE (az= 126.4) from Sylmar, CA"
+   },
+   {
+    "id": "39339191",
+    "group": "main",
+    "time": 1597087769.72,
+    "lat": 33.26533,
+    "lon": -115.6841667,
+    "depth": 2.87,
+    "mag": 4.03,
+    "place": "10.4 km (   6.5 mi) SSE (az= 154.0) from Bombay Beach, CA"
+   },
+   {
+    "id": "39340599",
+    "group": "small",
+    "time": 1597144797.69,
+    "lat": 33.22717,
+    "lon": -115.7018333,
+    "depth": 3.16,
+    "mag": 3.55,
+    "place": "13.9 km (   8.7 mi) SSE (az= 167.8) from Bombay Beach, CA"
+   },
+   {
+    "id": "39584648",
+    "group": "main",
+    "time": 1597858331.07,
+    "lat": 36.47867,
+    "lon": -117.5141667,
+    "depth": -0.57,
+    "mag": 4.72,
+    "place": "35.6 km (  22.1 mi) WSW (az= 247.2) from Stovepipe Wells, CA"
+   },
+   {
+    "id": "39587168",
+    "group": "small",
+    "time": 1597998008.36,
+    "lat": 35.64417,
+    "lon": -117.4598333,
+    "depth": 6.22,
+    "mag": 3.6,
+    "place": "14.6 km (   9.1 mi) SSW (az= 200.3) from Searles Valley, CA"
+   },
+   {
+    "id": "38683914",
+    "group": "main",
+    "time": 1599810945.45,
+    "lat": 36.44067,
+    "lon": -117.9945,
+    "depth": 3.93,
+    "mag": 4.22,
+    "place": "17.7 km (  11.0 mi) N (az=   3.1) from Olancha, CA"
+   },
+   {
+    "id": "38695658",
+    "group": "main",
+    "time": 1600497526.93,
+    "lat": 34.038,
+    "lon": -118.08,
+    "depth": 16.87,
+    "mag": 4.54,
+    "place": "3.4 km (   2.1 mi) WSW (az= 243.4) from South El Monte, CA"
+   },
+   {
+    "id": "39641064",
+    "group": "main",
+    "time": 1601508711.79,
+    "lat": 33.053,
+    "lon": -115.5955,
+    "depth": 4.78,
+    "mag": 4.35,
+    "place": "3.0 km (   1.9 mi) NE (az=  54.2) from Westmorland, CA"
+   },
+   {
+    "id": "39641528",
+    "group": "main",
+    "time": 1601512287.28,
+    "lat": 33.05467,
+    "lon": -115.5906667,
+    "depth": 14.19,
+    "mag": 4.93,
+    "place": "3.5 km (   2.1 mi) NE (az=  56.1) from Westmorland, CA"
+   },
+   {
+    "id": "39641632",
+    "group": "small",
+    "time": 1601513020.35,
+    "lat": 33.059,
+    "lon": -115.5931667,
+    "depth": 6.03,
+    "mag": 3.01,
+    "place": "3.6 km (   2.2 mi) NE (az=  47.6) from Westmorland, CA"
+   },
+   {
+    "id": "39641768",
+    "group": "main",
+    "time": 1601513893.85,
+    "lat": 33.065,
+    "lon": -115.5931667,
+    "depth": 11.07,
+    "mag": 4.09,
+    "place": "4.0 km (   2.5 mi) NE (az=  40.6) from Westmorland, CA"
+   },
+   {
+    "id": "39500455",
+    "group": "main",
+    "time": 1608597000.24,
+    "lat": 32.33717,
+    "lon": -115.3908333,
+    "depth": 15.21,
+    "mag": 4.05,
+    "place": "18.7 km (  11.6 mi) W (az= 264.0) from Delta, B.C., MX"
+   },
+   {
+    "id": "39759376",
+    "group": "main",
+    "time": 1610851748.8,
+    "lat": 36.18767,
+    "lon": -118.0938333,
+    "depth": 1.11,
+    "mag": 4.02,
+    "place": "13.1 km (   8.2 mi) SW (az= 217.5) from Olancha, CA"
+   },
+   {
+    "id": "39550567",
+    "group": "main",
+    "time": 1613174233.5,
+    "lat": 36.21833,
+    "lon": -117.9266667,
+    "depth": 3.11,
+    "mag": 4.03,
+    "place": "10.0 km (   6.2 mi) SE (az= 134.9) from Olancha, CA"
+   },
+   {
+    "id": "39596135",
+    "group": "main",
+    "time": 1617180985.94,
+    "lat": 32.39033,
+    "lon": -115.2498333,
+    "depth": 19.22,
+    "mag": 4.75,
+    "place": "6.6 km (   4.1 mi) NW (az= 306.3) from Delta, B.C., MX"
+   },
+   {
+    "id": "39838928",
+    "group": "main",
+    "time": 1617623041.95,
+    "lat": 33.9405,
+    "lon": -118.3333333,
+    "depth": 19.34,
+    "mag": 4.0,
+    "place": "1.8 km (   1.1 mi) E (az=  81.5) from Lennox, CA"
+   },
+   {
+    "id": "39842872",
+    "group": "small",
+    "time": 1617852531.23,
+    "lat": 32.77767,
+    "lon": -115.4376667,
+    "depth": 15.85,
+    "mag": 3.2,
+    "place": "6.5 km (   4.1 mi) SW (az= 235.3) from Holtville, CA"
+   },
+   {
+    "id": "39919656",
+    "group": "main",
+    "time": 1622917308.75,
+    "lat": 33.15133,
+    "lon": -115.6186667,
+    "depth": 7.06,
+    "mag": 4.09,
+    "place": "10.2 km (   6.3 mi) WNW (az= 286.3) from Calipatria, CA"
+   },
+   {
+    "id": "39928664",
+    "group": "main",
+    "time": 1623100108.59,
+    "lat": 33.16667,
+    "lon": -115.64,
+    "depth": 5.34,
+    "mag": 4.08,
+    "place": "14.5 km (   9.0 mi) N (az= 353.1) from Westmorland, CA"
+   },
+   {
+    "id": "39936288",
+    "group": "main",
+    "time": 1623473378.28,
+    "lat": 33.206,
+    "lon": -115.656,
+    "depth": 2.62,
+    "mag": 4.06,
+    "place": "13.3 km (   8.3 mi) WSW (az= 253.6) from Niland, CA"
+   },
+   {
+    "id": "39703959",
+    "group": "small",
+    "time": 1623594906.73,
+    "lat": 32.03917,
+    "lon": -116.1906667,
+    "depth": 13.11,
+    "mag": 3.36,
+    "place": "50.4 km (  31.3 mi) NE (az=  44.8) from Maneadero, B.C., MX"
+   },
+   {
+    "id": "40018784",
+    "group": "main",
+    "time": 1629730643.62,
+    "lat": 33.139,
+    "lon": -115.6413333,
+    "depth": 7.16,
+    "mag": 4.04,
+    "place": "11.4 km (   7.1 mi) N (az= 350.6) from Westmorland, CA"
+   },
+   {
+    "id": "40024128",
+    "group": "main",
+    "time": 1630067691.16,
+    "lat": 35.51517,
+    "lon": -118.3791667,
+    "depth": 5.01,
+    "mag": 4.0,
+    "place": "13.0 km (   8.1 mi) SE (az= 128.3) from Bodfish, CA"
+   },
+   {
+    "id": "39812319",
+    "group": "main",
+    "time": 1631933914.7,
+    "lat": 33.83133,
+    "lon": -118.2636667,
+    "depth": 11.86,
+    "mag": 4.28,
+    "place": "1.7 km (   1.1 mi) E (az=  90.2) from Carson, CA"
+   },
+   {
+    "id": "39928087",
+    "group": "main",
+    "time": 1643564786.97,
+    "lat": 33.3355,
+    "lon": -116.9146667,
+    "depth": 13.31,
+    "mag": 4.0,
+    "place": "5.2 km (   3.3 mi) WSW (az= 244.5) from Palomar Observatory, CA"
+   },
+   {
+    "id": "40027143",
+    "group": "main",
+    "time": 1653557012.53,
+    "lat": 35.60267,
+    "lon": -117.406,
+    "depth": 4.79,
+    "mag": 4.28,
+    "place": "18.1 km (  11.2 mi) S (az= 187.7) from Trona, CA"
+   },
+   {
+    "id": "40063391",
+    "group": "main",
+    "time": 1657847947.0,
+    "lat": 35.70917,
+    "lon": -117.5843333,
+    "depth": 6.3,
+    "mag": 4.58,
+    "place": "17.6 km (  10.9 mi) WSW (az= 248.5) from Searles Valley, CA"
+   },
+   {
+    "id": "40334320",
+    "group": "main",
+    "time": 1661849080.66,
+    "lat": 32.40633,
+    "lon": -115.2251667,
+    "depth": 12.18,
+    "mag": 4.03,
+    "place": "6.4 km (   4.0 mi) NNW (az= 332.1) from Delta, B.C., MX"
+   },
+   {
+    "id": "40151807",
+    "group": "main",
+    "time": 1672488746.65,
+    "lat": 33.3975,
+    "lon": -116.3933333,
+    "depth": 3.88,
+    "mag": 4.14,
+    "place": "15.8 km (   9.8 mi) N (az= 353.8) from Borrego Springs, CA"
+   },
+   {
+    "id": "40161279",
+    "group": "main",
+    "time": 1674640854.68,
+    "lat": 33.885,
+    "lon": -118.7045,
+    "depth": 14.71,
+    "mag": 4.19,
+    "place": "16.5 km (  10.2 mi) S (az= 185.2) from Malibu Beach, CA"
+   },
+   {
+    "id": "39508378",
+    "group": "main",
+    "time": 1680311767.81,
+    "lat": 33.38167,
+    "lon": -116.9096667,
+    "depth": 12.96,
+    "mag": 4.17,
+    "place": "5.1 km (   3.2 mi) NW (az= 303.9) from Palomar Observatory, CA"
+   },
+   {
+    "id": "40214151",
+    "group": "main",
+    "time": 1682770023.5,
+    "lat": 32.711,
+    "lon": -115.5448333,
+    "depth": 10.43,
+    "mag": 4.09,
+    "place": "2.6 km (   1.6 mi) SSW (az= 212.7) from Heber, CA"
+   },
+   {
+    "id": "40215735",
+    "group": "main",
+    "time": 1682841499.38,
+    "lat": 33.20367,
+    "lon": -115.5858333,
+    "depth": 1.89,
+    "mag": 4.26,
+    "place": "7.4 km (   4.6 mi) WSW (az= 237.2) from Niland, CA"
+   },
+   {
+    "id": "39627442",
+    "group": "main",
+    "time": 1690954688.62,
+    "lat": 33.186,
+    "lon": -115.5735,
+    "depth": 3.11,
+    "mag": 4.12,
+    "place": "7.9 km (   4.9 mi) SW (az= 220.4) from Niland, CA"
+   },
+   {
+    "id": "39645386",
+    "group": "main",
+    "time": 1692567660.97,
+    "lat": 34.4085,
+    "lon": -119.1883333,
+    "depth": 4.84,
+    "mag": 5.08,
+    "place": "6.7 km (   4.1 mi) SE (az= 131.2) from Ojai, CA"
+   },
+   {
+    "id": "39706674",
+    "group": "main",
+    "time": 1699042338.46,
+    "lat": 34.4215,
+    "lon": -119.1696667,
+    "depth": 6.91,
+    "mag": 4.02,
+    "place": "7.3 km (   4.6 mi) ESE (az= 113.7) from Ojai, CA"
+   },
+   {
+    "id": "39720706",
+    "group": "main",
+    "time": 1701416607.48,
+    "lat": 32.75183,
+    "lon": -115.8728333,
+    "depth": 8.69,
+    "mag": 4.8,
+    "place": "11.4 km (   7.1 mi) E (az=  80.6) from Ocotillo, CA"
+   },
+   {
+    "id": "40616768",
+    "group": "small",
+    "time": 1701837022.08,
+    "lat": 32.737,
+    "lon": -115.8783333,
+    "depth": 9.29,
+    "mag": 3.65,
+    "place": "10.8 km (   6.7 mi) E (az=  88.8) from Ocotillo, CA"
+   }
+  ],
+  "quiet": [
+   {
+    "id": "quiet-test-01",
+    "start": 1564762122,
+    "minutes": 20
+   },
+   {
+    "id": "quiet-test-02",
+    "start": 1650355976,
+    "minutes": 20
+   },
+   {
+    "id": "quiet-test-03",
+    "start": 1634394108,
+    "minutes": 20
+   },
+   {
+    "id": "quiet-test-04",
+    "start": 1618061916,
+    "minutes": 20
+   },
+   {
+    "id": "quiet-test-05",
+    "start": 1662444060,
+    "minutes": 20
+   },
+   {
+    "id": "quiet-test-06",
+    "start": 1675778488,
+    "minutes": 20
+   },
+   {
+    "id": "quiet-test-07",
+    "start": 1572172360,
+    "minutes": 20
+   },
+   {
+    "id": "quiet-test-08",
+    "start": 1679990809,
+    "minutes": 20
+   }
+  ]
+ },
+ "validation": {
+  "earthquakes": [
+   {
+    "id": "39020663",
+    "group": "main",
+    "time": 1577959980.02,
+    "lat": 33.91733,
+    "lon": -119.2283333,
+    "depth": 5.94,
+    "mag": 4.03,
+    "place": "25.7 km (  16.0 mi) S (az= 186.9) from Port Hueneme, CA"
+   },
+   {
+    "id": "39281440",
+    "group": "main",
+    "time": 1579921414.92,
+    "lat": 35.0975,
+    "lon": -116.9696667,
+    "depth": 3.07,
+    "mag": 4.62,
+    "place": "31.8 km (  19.7 mi) SW (az= 234.9) from Fort Irwin, CA"
+   },
+   {
+    "id": "39074143",
+    "group": "small",
+    "time": 1581921126.55,
+    "lat": 32.06033,
+    "lon": -116.359,
+    "depth": 16.36,
+    "mag": 3.0,
+    "place": "35.4 km (  22.0 mi) ENE (az=  59.8) from El Sauzal, B.C., MX"
+   },
+   {
+    "id": "39111991",
+    "group": "main",
+    "time": 1584942837.26,
+    "lat": 35.9555,
+    "lon": -117.363,
+    "depth": 0.94,
+    "mag": 4.32,
+    "place": "21.3 km (  13.2 mi) N (az=   4.0) from Trona, CA"
+   },
+   {
+    "id": "39406880",
+    "group": "main",
+    "time": 1587959160.41,
+    "lat": 35.67383,
+    "lon": -117.4963333,
+    "depth": 8.76,
+    "mag": 4.0,
+    "place": "13.3 km (   8.3 mi) SW (az= 218.9) from Searles Valley, CA"
+   },
+   {
+    "id": "38488354",
+    "group": "main",
+    "time": 1589148460.37,
+    "lat": 33.01833,
+    "lon": -116.0201667,
+    "depth": 10.16,
+    "mag": 4.54,
+    "place": "17.3 km (  10.8 mi) SE (az= 143.0) from Ocotillo Wells, CA"
+   },
+   {
+    "id": "39462536",
+    "group": "main",
+    "time": 1591234331.14,
+    "lat": 35.61483,
+    "lon": -117.4281667,
+    "depth": 8.44,
+    "mag": 5.51,
+    "place": "17.1 km (  10.6 mi) S (az= 187.4) from Searles Valley, CA"
+   },
+   {
+    "id": "39462920",
+    "group": "main",
+    "time": 1591237674.61,
+    "lat": 36.14983,
+    "lon": -117.9796667,
+    "depth": 2.01,
+    "mag": 4.16,
+    "place": "12.0 km (   7.4 mi) NNW (az= 346.4) from Coso Junction, CA"
+   },
+   {
+    "id": "39469848",
+    "group": "main",
+    "time": 1591589705.77,
+    "lat": 35.63767,
+    "lon": -117.4175,
+    "depth": 3.64,
+    "mag": 4.29,
+    "place": "14.4 km (   9.0 mi) S (az= 184.9) from Searles Valley, CA"
+   },
+   {
+    "id": "39490952",
+    "group": "main",
+    "time": 1592871946.39,
+    "lat": 36.44667,
+    "lon": -117.984,
+    "depth": 2.26,
+    "mag": 4.65,
+    "place": "18.4 km (  11.4 mi) N (az=   5.9) from Olancha, CA"
+   },
+   {
+    "id": "39493944",
+    "group": "main",
+    "time": 1593020449.24,
+    "lat": 36.44683,
+    "lon": -117.9751667,
+    "depth": 4.66,
+    "mag": 5.8,
+    "place": "18.5 km (  11.5 mi) N (az=   8.3) from Olancha, CA"
+   },
+   {
+    "id": "39494008",
+    "group": "main",
+    "time": 1593021559.96,
+    "lat": 36.456,
+    "lon": -117.9311667,
+    "depth": 9.62,
+    "mag": 4.59,
+    "place": "20.4 km (  12.7 mi) NNE (az=  18.9) from Olancha, CA"
+   },
+   {
+    "id": "39494128",
+    "group": "small",
+    "time": 1593023139.55,
+    "lat": 36.4845,
+    "lon": -117.9735,
+    "depth": 9.45,
+    "mag": 3.25,
+    "place": "22.7 km (  14.1 mi) N (az=   7.1) from Olancha, CA"
+   },
+   {
+    "id": "39268023",
+    "group": "small",
+    "time": 1593190625.33,
+    "lat": 36.44533,
+    "lon": -117.9783333,
+    "depth": 4.0,
+    "mag": 3.09,
+    "place": "18.3 km (  11.4 mi) N (az=   7.5) from Olancha, CA"
+   },
+   {
+    "id": "39271783",
+    "group": "small",
+    "time": 1593395749.01,
+    "lat": 36.48333,
+    "lon": -117.9756667,
+    "depth": 7.16,
+    "mag": 3.55,
+    "place": "22.5 km (  14.0 mi) N (az=   6.7) from Olancha, CA"
+   }
+  ],
+  "quiet": [
+   {
+    "id": "quiet-val-01",
+    "start": 1588048353,
+    "minutes": 20
+   },
+   {
+    "id": "quiet-val-02",
+    "start": 1586485731,
+    "minutes": 20
+   },
+   {
+    "id": "quiet-val-03",
+    "start": 1593164123,
+    "minutes": 20
+   },
+   {
+    "id": "quiet-val-04",
+    "start": 1587469764,
+    "minutes": 20
+   }
+  ]
+ }
+}

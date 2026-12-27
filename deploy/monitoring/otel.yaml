@@ -1,0 +1,23 @@
+# Every packet starts a trace, but only traces that led to a pick are kept.
+receivers:
+  otlp:
+    protocols:
+      http: { endpoint: 0.0.0.0:4318 }
+processors:
+  memory_limiter: { check_interval: 1s, limit_mib: 400 }
+  tail_sampling:
+    decision_wait: 8s
+    num_traces: 60000
+    policies:
+      - name: led-to-a-pick
+        type: boolean_attribute
+        boolean_attribute: { key: qw.has_pick, value: true }
+      - name: errors
+        type: status_code
+        status_code: { status_codes: [ERROR] }
+  batch: {}
+exporters:
+  otlp/tempo: { endpoint: tempo:4317, tls: { insecure: true } }
+service:
+  pipelines:
+    traces: { receivers: [otlp], processors: [memory_limiter, tail_sampling, batch], exporters: [otlp/tempo] }

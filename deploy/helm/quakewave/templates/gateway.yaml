@@ -1,0 +1,114 @@
+{{- $ctx := dict "root" . "component" "gateway" }}
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: gateway }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  labels: {{- include "qw.allLabels" $ctx | nindent 4 }}
+spec:
+  replicas: {{ .Values.gateway.replicas }}
+  strategy: { rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector:
+    matchLabels: {{- include "qw.labels" $ctx | nindent 6 }}
+  template:
+    metadata:
+      {{- with .Values.buildStamp }}
+      annotations: { quakewave.dev/build: {{ . | quote }} }
+      {{- end }}
+      labels: {{- include "qw.allLabels" $ctx | nindent 8 }}
+    spec:
+      serviceAccountName: gateway
+      automountServiceAccountToken: {{ .Values.gateway.failureControls }}
+      {{- include "qw.spread" $ctx | nindent 6 }}
+      {{- include "qw.volumes" . | nindent 6 }}
+      containers:
+        - name: gateway
+          image: {{ include "qw.image" (dict "root" . "name" "gateway") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - { name: http, containerPort: 8080 }
+            - { name: internal, containerPort: 9100 }
+          env:
+            - { name: QW_INGEST, value: "http://ingest:9100" }
+            - { name: QW_COOKIE_SECURE, value: {{ .Values.gateway.cookieSecure | quote }} }
+            - { name: QW_TRUST_PROXY, value: {{ .Values.gateway.trustProxy | quote }} }
+            {{- range $env, $key := dict "QW_DATABASE_URL" "database-url" "QW_ADMIN_PASSWORD_HASH" "admin-password-hash" "QW_SESSION_KEY" "session-key" "QW_INTERNAL_TOKEN" "internal-token" }}
+            {{- include "qw.secret" (dict "root" $ "env" $env "key" $key) | nindent 12 }}
+            {{- end }}
+            {{- include "qw.env" . | nindent 12 }}
+          resources: {{- toYaml .Values.gateway.resources | nindent 12 }}
+          {{- include "qw.probes" . | nindent 10 }}
+          {{- include "qw.container" . | nindent 10 }}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: gateway }
+spec:
+  type: {{ .Values.gateway.service.type }}
+  selector: { app.kubernetes.io/component: gateway }
+  ports: [{ name: http, port: {{ .Values.gateway.service.port }}, targetPort: http{{ with .Values.gateway.service.nodePort }}, nodePort: {{ . }}{{ end }} }]
+{{- if .Values.gateway.ingress.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gateway
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /api/status
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+    alb.ingress.kubernetes.io/ssl-policy: ELBSecurityPolicy-TLS13-1-2-2021-06
+    alb.ingress.kubernetes.io/certificate-arn: {{ .Values.gateway.ingress.certificateArn | quote }}
+    alb.ingress.kubernetes.io/load-balancer-attributes: idle_timeout.timeout_seconds=120
+spec:
+  ingressClassName: {{ .Values.gateway.ingress.className }}
+  rules:
+    - host: {{ .Values.gateway.ingress.host | quote }}
+      http: { paths: [{ path: /, pathType: Prefix, backend: { service: { name: gateway, port: { name: http } } } }] }
+{{- end }}
+{{- if .Values.gateway.failureControls }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: kill-scorers }
+rules:
+  - { apiGroups: [""], resources: [pods], verbs: [list, delete] }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: kill-scorers }
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: kill-scorers }
+subjects: [{ kind: ServiceAccount, name: gateway, namespace: {{ .Release.Namespace }} }]
+---
+# RBAC cannot filter by label, so the API server checks the label itself: this
+# account may delete a pod only if it is a scorer marked as killable.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: { name: {{ .Release.Namespace }}-gateway-kills-only-scorers }
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules: [{ apiGroups: [""], apiVersions: [v1], operations: [DELETE], resources: [pods] }]
+  matchConditions:
+    - name: from-the-gateway
+      expression: request.userInfo.username == "system:serviceaccount:{{ .Release.Namespace }}:gateway"
+  validations:
+    - expression: >-
+        has(oldObject.metadata.labels) &&
+        oldObject.metadata.labels[?"quakewave.dev/killable"].orValue("") == "true" &&
+        oldObject.metadata.labels[?"app.kubernetes.io/component"].orValue("") == "scorer"
+      message: The gateway may delete only scorer pods marked quakewave.dev/killable=true.
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: { name: {{ .Release.Namespace }}-gateway-kills-only-scorers }
+spec:
+  policyName: {{ .Release.Namespace }}-gateway-kills-only-scorers
+  validationActions: [Deny]
+  matchResources: { namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: {{ .Release.Namespace }} } } }
+{{- end }}

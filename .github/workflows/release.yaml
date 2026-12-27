@@ -1,0 +1,81 @@
+name: Release
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read, id-token: write }
+concurrency: { group: release }
+
+env:
+  AWS_REGION: us-west-2
+  TAG: ${{ github.sha }}
+
+jobs:
+  images:
+    if: vars.AWS_DEPLOY_ROLE != ''
+    runs-on: ubuntu-24.04-arm # the cluster runs on Graviton
+    environment: staging
+    strategy: { matrix: { service: [ingest, windower, associator, gateway, scorer] } }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: aws-actions/configure-aws-credentials@v5
+        with: { role-to-assume: "${{ vars.AWS_DEPLOY_ROLE }}", aws-region: "${{ env.AWS_REGION }}" }
+      - uses: aws-actions/amazon-ecr-login@v2
+        id: ecr
+      - uses: docker/setup-buildx-action@v3
+      - uses: sigstore/cosign-installer@v3
+      - id: image
+        run: echo "name=${{ steps.ecr.outputs.registry }}/quakewave/${{ matrix.service }}" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        id: build
+        with:
+          context: ${{ matrix.service == 'scorer' && 'services/scorer' || '.' }}
+          file: ${{ matrix.service == 'scorer' && 'services/scorer/Dockerfile' || 'services/Dockerfile' }}
+          target: ${{ matrix.service == 'gateway' && 'gateway' || (matrix.service == 'scorer' && '' || 'service') }}
+          build-args: SERVICE=${{ matrix.service }}
+          push: true
+          provenance: true
+          sbom: true
+          tags: ${{ steps.image.outputs.name }}:${{ env.TAG }}
+      - uses: aquasecurity/trivy-action@0.33.1
+        with: { image-ref: "${{ steps.image.outputs.name }}:${{ env.TAG }}", severity: "CRITICAL", ignore-unfixed: true, exit-code: "1" }
+      - run: cosign sign --yes "${{ steps.image.outputs.name }}@${{ steps.build.outputs.digest }}"
+
+  # The cluster exists only during benchmarks and demos, so this waits to be asked.
+  deploy:
+    if: github.event_name == 'workflow_dispatch'
+    needs: images
+    runs-on: ubuntu-24.04
+    environment: staging
+    steps:
+      - uses: actions/checkout@v6
+      - uses: aws-actions/configure-aws-credentials@v5
+        with: { role-to-assume: "${{ vars.AWS_DEPLOY_ROLE }}", aws-region: "${{ env.AWS_REGION }}" }
+      - uses: azure/setup-helm@v4
+      - run: aws eks update-kubeconfig --name quakewave
+      - name: Deploy, and go back on failure
+        run: >
+          helm upgrade --install quakewave deploy/helm/quakewave -n quakewave
+          -f deploy/helm/quakewave/values-aws.yaml --atomic --timeout 10m
+          --set image.registry=${{ vars.REGISTRY }} --set "image.tag=$TAG"
+          --set gateway.ingress.host=${{ vars.HOST }} --set gateway.ingress.certificateArn=${{ vars.CERTIFICATE_ARN }}
+      - name: Replay an earthquake before calling it a release
+        env: { QW_ADMIN_USER: admin, QW_ADMIN_PASSWORD: "${{ secrets.ADMIN_PASSWORD }}" }
+        run: |
+          printf 'QW_ADMIN_USER=%s\nQW_ADMIN_PASSWORD=%s\n' "$QW_ADMIN_USER" "$QW_ADMIN_PASSWORD" > .env
+          python3 bench/smoke.py "https://${{ vars.HOST }}" || { helm rollback quakewave -n quakewave --wait; exit 1; }
+
+  site:
+    if: vars.AWS_DEPLOY_ROLE != ''
+    runs-on: ubuntu-24.04
+    environment: production
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci && npm run build
+        working-directory: web
+      - uses: aws-actions/configure-aws-credentials@v5
+        with: { role-to-assume: "${{ vars.AWS_DEPLOY_ROLE }}", aws-region: "${{ env.AWS_REGION }}" }
+      - run: |
+          aws s3 sync web/out "s3://${{ vars.SITE_BUCKET }}" --delete
+          aws cloudfront create-invalidation --distribution-id "${{ vars.SITE_DISTRIBUTION }}" --paths "/*"

@@ -1,0 +1,34 @@
+[
+ {
+  "id": "ridgecrest",
+  "title": "Ridgecrest, magnitude 7.1",
+  "note": "The largest Southern California earthquake in 20 years, 6 July 2019 UTC. Los Angeles is 200 km away.",
+  "magnitude": 7.1,
+  "time": 1562383193040.0,
+  "file": "/data/recordings/ridgecrest.json"
+ },
+ {
+  "id": "ridgecrest-server-killed",
+  "title": "Ridgecrest, with a server killed",
+  "note": "The same earthquake. One detection server is killed two seconds after it begins.",
+  "magnitude": 7.1,
+  "time": 1562383193040.0,
+  "file": "/data/recordings/ridgecrest-server-killed.json"
+ },
+ {
+  "id": "ojai",
+  "title": "Ojai, magnitude 5.1",
+  "note": "20 August 2023, during Tropical Storm Hilary. A moderate earthquake close to the coast.",
+  "magnitude": 5.08,
+  "time": 1692567660970.0,
+  "file": "/data/recordings/ojai.json"
+ },
+ {
+  "id": "south-el-monte",
+  "title": "South El Monte, magnitude 4.5",
+  "note": "18 September 2020. Directly beneath Los Angeles, so nearby cities get little or no warning.",
+  "magnitude": 4.54,
+  "time": 1600497526930.0,
+  "file": "/data/recordings/south-el-monte.json"
+ }
+]

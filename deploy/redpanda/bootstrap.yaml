@@ -1,0 +1,5 @@
+# Cluster settings applied on first start.
+# Notice a dead consumer after 3 s instead of 6: an earthquake does not wait.
+group_min_session_timeout_ms: 2000
+group_initial_rebalance_delay: 300
+auto_create_topics_enabled: false

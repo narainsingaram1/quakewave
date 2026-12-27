@@ -1,0 +1,12 @@
+-r ../services/scorer/requirements.txt
+keras==3.16.0
+matplotlib==3.11.2
+mlflow-skinny==3.19.0
+obspy==1.5.2
+onnx==1.24.0
+pytest==9.2.0
+requests==2.34.2
+ruff==0.17.8
+seisbench==0.13.0
+tensorflow==2.22.1
+tf2onnx==1.18.0

@@ -1,0 +1,90 @@
+name: CI
+on:
+  pull_request:
+  push: { branches: [main] }
+permissions: { contents: read }
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+
+jobs:
+  go:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with: { go-version-file: services/go.mod, cache-dependency-path: services/go.sum }
+      - run: test -z "$(gofmt -l .)" && go vet ./...
+        working-directory: services
+      - run: go test -race ./...
+        working-directory: services
+      - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+        working-directory: services
+
+  python:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: "**/requirements.txt" }
+      - uses: actions/setup-go@v6
+        with: { go-version-file: services/go.mod, cache-dependency-path: services/go.sum }
+      - run: make bin/qwtool # the golden test compares Go windows with Python ones
+      - run: pip install -r services/scorer/requirements.txt pytest ruff requests obspy pip-audit
+      - run: ruff check ml services/scorer bench web/scripts
+      - run: python -m pytest -q tests
+        working-directory: ml
+      - run: pip-audit -r services/scorer/requirements.txt
+
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci && npm run typecheck && npm test && npm run build && npm audit --omit=dev --audit-level=high
+        working-directory: web
+
+  schemas:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with: { fetch-depth: 0 }
+      - uses: bufbuild/buf-action@v1
+        with: { setup_only: true }
+      - run: buf lint
+      - name: New message formats must still work with older consumers
+        if: github.event_name == 'pull_request'
+        run: buf breaking --against ".git#ref=refs/remotes/origin/${{ github.base_ref }}"
+
+  infrastructure:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: azure/setup-helm@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: |
+          for v in kind aws; do
+            helm lint deploy/helm/quakewave -f deploy/helm/quakewave/values-$v.yaml
+            helm template quakewave deploy/helm/quakewave -n quakewave -f deploy/helm/quakewave/values-$v.yaml > /dev/null
+          done
+      - run: |
+          terraform fmt -check -recursive deploy/terraform
+          for d in base cluster; do (cd deploy/terraform/$d && terraform init -backend=false && terraform validate); done
+      - uses: aquasecurity/trivy-action@0.33.1
+        with: { scan-type: config, scan-ref: deploy, severity: "CRITICAL", exit-code: "1" }
+      - uses: aquasecurity/trivy-action@0.33.1
+        with: { scan-type: fs, scanners: secret, exit-code: "1" }
+
+  # Real Redpanda and PostgreSQL, one short earthquake, start to finish.
+  end-to-end:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    needs: [go, python, web]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with: { go-version-file: services/go.mod, cache-dependency-path: services/go.sum }
+      - run: make up bin/qwtool
+      - run: python3 bench/failures.py compose clean "Kill one scorer"
+      - run: python3 bench/check.py compose clean "Kill one scorer"
+      - if: failure()
+        run: docker compose --env-file .env -f deploy/compose/compose.yaml logs --tail 200

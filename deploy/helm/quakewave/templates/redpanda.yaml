@@ -1,0 +1,130 @@
+{{- if .Values.redpanda.enabled }}
+{{- $ctx := dict "root" . "component" "redpanda" }}
+{{- $tls := .Values.redpanda.tls.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: redpanda }
+data:
+  bootstrap.yaml: |
+    group_min_session_timeout_ms: 2000
+    group_initial_rebalance_delay: 300
+    auto_create_topics_enabled: false
+    default_topic_replications: {{ .Values.redpanda.replication }}
+  start.sh: |
+    set -e
+    ORDINAL=${HOSTNAME##*-}
+    ME=$HOSTNAME.redpanda.$NAMESPACE.svc.cluster.local
+    cp /config/bootstrap.yaml /etc/redpanda/.bootstrap.yaml
+    SEEDS=""
+    for i in $(seq 0 $((REPLICAS - 1))); do SEEDS="$SEEDS,redpanda-$i.redpanda.$NAMESPACE.svc.cluster.local:33145"; done
+    exec rpk redpanda start --smp=1 --memory=$MEMORY --reserve-memory=0M --overprovisioned --check=false \
+      --seeds="${SEEDS#,}" \
+      --kafka-addr=internal://0.0.0.0:9092 --advertise-kafka-addr=internal://$ME:9092 \
+      --rpc-addr=0.0.0.0:33145 --advertise-rpc-addr=$ME:33145 --schema-registry-addr=0.0.0.0:8081 \
+      --set redpanda.empty_seed_starts_cluster=false{{ if $tls }} \
+      --set 'redpanda.kafka_api_tls=[{"name":"internal","enabled":true,"cert_file":"/tls/tls.crt","key_file":"/tls/tls.key","truststore_file":"/tls/ca.crt"}]' \
+      --set 'redpanda.rpc_server_tls={"enabled":true,"cert_file":"/tls/tls.crt","key_file":"/tls/tls.key","truststore_file":"/tls/ca.crt"}' \
+      --set 'schema_registry_client.broker_tls={"enabled":true,"truststore_file":"/tls/ca.crt"}'{{ end }}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: redpanda }
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true # brokers must find each other to become ready
+  selector: { app.kubernetes.io/component: redpanda }
+  ports: [{ name: kafka, port: 9092 }, { name: rpc, port: 33145 }, { name: admin, port: 9644 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: redpanda-registry }
+spec:
+  selector: { app.kubernetes.io/component: redpanda }
+  ports: [{ name: registry, port: 8081 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: redpanda
+  labels: {{- include "qw.allLabels" $ctx | nindent 4 }}
+spec:
+  serviceName: redpanda
+  replicas: {{ .Values.redpanda.replicas }}
+  podManagementPolicy: Parallel
+  selector:
+    matchLabels: {{- include "qw.labels" $ctx | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "qw.allLabels" $ctx | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 60
+      securityContext: { fsGroup: 101, runAsUser: 101, runAsGroup: 101, seccompProfile: { type: RuntimeDefault } }
+      topologySpreadConstraints:
+        - { maxSkew: 1, topologyKey: topology.kubernetes.io/zone, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app.kubernetes.io/component: redpanda } } }
+        - { maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app.kubernetes.io/component: redpanda } } }
+      containers:
+        - name: redpanda
+          image: {{ .Values.redpanda.image }}
+          command: [bash, /config/start.sh]
+          env:
+            - { name: NAMESPACE, valueFrom: { fieldRef: { fieldPath: metadata.namespace } } }
+            - { name: REPLICAS, value: {{ .Values.redpanda.replicas | quote }} }
+            - { name: MEMORY, value: {{ .Values.redpanda.memory | replace "Gi" "G" | replace "Mi" "M" | quote }} }
+          ports: [{ containerPort: 9092 }, { containerPort: 33145 }, { containerPort: 9644 }, { containerPort: 8081 }]
+          readinessProbe: { httpGet: { path: /v1/status/ready, port: 9644 }, periodSeconds: 3, failureThreshold: 3 }
+          startupProbe: { httpGet: { path: /v1/status/ready, port: 9644 }, periodSeconds: 3, failureThreshold: 100 }
+          securityContext: { allowPrivilegeEscalation: false, capabilities: { drop: [ALL] } }
+          resources:
+            requests: { cpu: {{ .Values.redpanda.cpu | quote }}, memory: {{ .Values.redpanda.memory }} }
+          volumeMounts:
+            - { name: data, mountPath: /var/lib/redpanda/data }
+            - { name: config, mountPath: /config, readOnly: true }
+            {{- if $tls }}
+            - { name: tls, mountPath: /tls, readOnly: true }
+            {{- end }}
+      volumes:
+        - { name: config, configMap: { name: redpanda } }
+        {{- if $tls }}
+        - { name: tls, secret: { secretName: redpanda-tls, defaultMode: 0440 } }
+        {{- end }}
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        {{- with .Values.redpanda.storageClass }}
+        storageClassName: {{ . }}
+        {{- end }}
+        resources: { requests: { storage: {{ .Values.redpanda.storage }} } }
+{{- if $tls }}
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata: { name: redpanda-self-signed }
+spec: { selfSigned: {} }
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: { name: redpanda-ca }
+spec:
+  isCA: true
+  commonName: quakewave-redpanda-ca
+  secretName: redpanda-ca
+  privateKey: { algorithm: ECDSA, size: 256 }
+  issuerRef: { name: redpanda-self-signed }
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata: { name: redpanda-ca }
+spec: { ca: { secretName: redpanda-ca } }
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: { name: redpanda }
+spec:
+  secretName: redpanda-tls
+  privateKey: { algorithm: ECDSA, size: 256 }
+  dnsNames: ["*.redpanda.{{ .Release.Namespace }}.svc.cluster.local", "redpanda.{{ .Release.Namespace }}.svc.cluster.local", localhost]
+  issuerRef: { name: redpanda-ca }
+{{- end }}
+{{- end }}

@@ -1,0 +1,1420 @@
+{
+ "region": "socal",
+ "spacingKm": 14,
+ "stations": [
+  {
+   "id": "CI.ADO",
+   "lat": 34.5505,
+   "lon": -117.4339,
+   "elevation": 908,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.AGM",
+   "lat": 32.8447,
+   "lon": -114.7843,
+   "elevation": 324,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.AGO",
+   "lat": 34.1465,
+   "lon": -118.767,
+   "elevation": 259,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.ALP",
+   "lat": 34.6871,
+   "lon": -118.2995,
+   "elevation": 753,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.APL",
+   "lat": 35.3415,
+   "lon": -116.8746,
+   "elevation": 959,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.ARV",
+   "lat": 35.1269,
+   "lon": -118.8301,
+   "elevation": 258,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.ASP",
+   "lat": 35.8611,
+   "lon": -119.3851,
+   "elevation": 64,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.AVC",
+   "lat": 33.3331,
+   "lon": -118.3354,
+   "elevation": 0,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.AVM",
+   "lat": 35.0656,
+   "lon": -116.6155,
+   "elevation": 708,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.BAC",
+   "lat": 33.6122,
+   "lon": -117.0406,
+   "elevation": 551,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.BAI",
+   "lat": 34.7769,
+   "lon": -118.7733,
+   "elevation": 1035,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.BAK",
+   "lat": 35.3444,
+   "lon": -119.1044,
+   "elevation": 116,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.BAR",
+   "lat": 32.6801,
+   "lon": -116.6722,
+   "elevation": 529,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.BBR",
+   "lat": 34.2623,
+   "lon": -116.9207,
+   "elevation": 2069,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.BBS",
+   "lat": 33.9214,
+   "lon": -116.9806,
+   "elevation": 785,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.BC3",
+   "lat": 33.6551,
+   "lon": -115.4537,
+   "elevation": 1137,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.BEL",
+   "lat": 34.0006,
+   "lon": -115.9982,
+   "elevation": 1388,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.BFS",
+   "lat": 34.2388,
+   "lon": -117.6585,
+   "elevation": 1312,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.BHP",
+   "lat": 33.9905,
+   "lon": -118.3617,
+   "elevation": 78,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.BLA2",
+   "lat": 34.0693,
+   "lon": -116.3899,
+   "elevation": 1245,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.BLY",
+   "lat": 33.7503,
+   "lon": -114.5238,
+   "elevation": 201,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.BOM",
+   "lat": 33.3646,
+   "lon": -115.7296,
+   "elevation": -54,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.BOR",
+   "lat": 33.2682,
+   "lon": -116.4172,
+   "elevation": 252,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.BRE",
+   "lat": 33.8078,
+   "lon": -117.9812,
+   "elevation": 24,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.BTP",
+   "lat": 34.6822,
+   "lon": -118.574,
+   "elevation": 1702,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.BUE",
+   "lat": 34.613,
+   "lon": -120.1968,
+   "elevation": 110,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CAC",
+   "lat": 34.1368,
+   "lon": -118.122,
+   "elevation": 230,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CAR",
+   "lat": 35.3082,
+   "lon": -119.8458,
+   "elevation": 765,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CCA",
+   "lat": 35.1525,
+   "lon": -118.0165,
+   "elevation": 710,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CCC",
+   "lat": 35.5249,
+   "lon": -117.3645,
+   "elevation": 670,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CDM",
+   "lat": 34.3685,
+   "lon": -119.3414,
+   "elevation": 167,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CFD",
+   "lat": 34.3993,
+   "lon": -119.5158,
+   "elevation": 8,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CFS",
+   "lat": 34.1054,
+   "lon": -117.2829,
+   "elevation": 312,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CFT",
+   "lat": 34.0355,
+   "lon": -117.1124,
+   "elevation": 682,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CGO",
+   "lat": 36.5504,
+   "lon": -117.8029,
+   "elevation": 2795,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CHF",
+   "lat": 34.3334,
+   "lon": -118.0259,
+   "elevation": 1594,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CHI",
+   "lat": 34.1816,
+   "lon": -119.2224,
+   "elevation": 3,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CHK",
+   "lat": 34.0671,
+   "lon": -118.9712,
+   "elevation": 258,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CHN",
+   "lat": 33.9988,
+   "lon": -117.6804,
+   "elevation": 208,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CHR",
+   "lat": 34.729,
+   "lon": -119.3927,
+   "elevation": 1022,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CJM",
+   "lat": 34.2712,
+   "lon": -117.4245,
+   "elevation": 1616,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CJV2",
+   "lat": 34.5298,
+   "lon": -118.1445,
+   "elevation": 1296,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CKP",
+   "lat": 33.5551,
+   "lon": -114.8904,
+   "elevation": 145,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CLC",
+   "lat": 35.8157,
+   "lon": -117.5975,
+   "elevation": 775,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CLI2",
+   "lat": 33.1211,
+   "lon": -115.5802,
+   "elevation": -60,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CLO",
+   "lat": 34.2204,
+   "lon": -119.0089,
+   "elevation": 48,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.COA",
+   "lat": 32.8634,
+   "lon": -115.1234,
+   "elevation": 36,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.COK2",
+   "lat": 32.8505,
+   "lon": -115.7284,
+   "elevation": -14,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CPO",
+   "lat": 32.6427,
+   "lon": -116.4851,
+   "elevation": 838,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CPT2",
+   "lat": 33.3418,
+   "lon": -117.325,
+   "elevation": 771,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CRN",
+   "lat": 33.8757,
+   "lon": -117.5611,
+   "elevation": 205,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CRR",
+   "lat": 32.8868,
+   "lon": -115.9692,
+   "elevation": 66,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CSH",
+   "lat": 33.6442,
+   "lon": -116.5956,
+   "elevation": 1637,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CSL",
+   "lat": 34.4965,
+   "lon": -118.6162,
+   "elevation": 354,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CTC",
+   "lat": 33.6552,
+   "lon": -115.9901,
+   "elevation": 538,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CVW",
+   "lat": 34.9222,
+   "lon": -118.9391,
+   "elevation": 805,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CWC",
+   "lat": 36.4399,
+   "lon": -118.0802,
+   "elevation": 1595,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CWP",
+   "lat": 33.558,
+   "lon": -117.5578,
+   "elevation": 243,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CYP",
+   "lat": 32.9061,
+   "lon": -116.6272,
+   "elevation": 1014,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.CZN",
+   "lat": 33.9138,
+   "lon": -116.7841,
+   "elevation": 538,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.DAN",
+   "lat": 34.6375,
+   "lon": -115.3812,
+   "elevation": 428,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.DAW",
+   "lat": 36.2715,
+   "lon": -117.5921,
+   "elevation": 1477,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.DEC",
+   "lat": 34.2535,
+   "lon": -118.3338,
+   "elevation": 519,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.DEV",
+   "lat": 33.936,
+   "lon": -116.5779,
+   "elevation": 337,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.DJJ",
+   "lat": 34.1062,
+   "lon": -118.455,
+   "elevation": 268,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.DPP",
+   "lat": 32.9989,
+   "lon": -116.9419,
+   "elevation": 463,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.DRE",
+   "lat": 32.8053,
+   "lon": -115.4468,
+   "elevation": -13,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.DSC",
+   "lat": 35.1425,
+   "lon": -116.1039,
+   "elevation": 283,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.DTP",
+   "lat": 35.2674,
+   "lon": -117.8458,
+   "elevation": 908,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.EDW2",
+   "lat": 34.8811,
+   "lon": -117.9939,
+   "elevation": 772,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.ELS2",
+   "lat": 33.6491,
+   "lon": -117.426,
+   "elevation": 844,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.EML",
+   "lat": 32.8908,
+   "lon": -116.8457,
+   "elevation": 161,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.EMS",
+   "lat": 32.7392,
+   "lon": -114.9852,
+   "elevation": 11,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.EOC",
+   "lat": 34.4503,
+   "lon": -119.7694,
+   "elevation": 75,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.ERR",
+   "lat": 33.1165,
+   "lon": -115.8227,
+   "elevation": -56,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.FDR",
+   "lat": 35.6426,
+   "lon": -118.9343,
+   "elevation": 350,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.FHO",
+   "lat": 34.0936,
+   "lon": -116.9359,
+   "elevation": 1614,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.FIG",
+   "lat": 34.7283,
+   "lon": -119.988,
+   "elevation": 945,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.FMO",
+   "lat": 34.4092,
+   "lon": -118.9212,
+   "elevation": 137,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.FMP",
+   "lat": 33.7126,
+   "lon": -118.2938,
+   "elevation": 89,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.FON",
+   "lat": 34.0996,
+   "lon": -117.4388,
+   "elevation": 389,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.FRM",
+   "lat": 34.7752,
+   "lon": -118.9694,
+   "elevation": 2443,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.FUR",
+   "lat": 36.467,
+   "lon": -116.8632,
+   "elevation": -37,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.GATR",
+   "lat": 34.5527,
+   "lon": -120.5024,
+   "elevation": 590,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.GFF",
+   "lat": 34.9238,
+   "lon": -115.0727,
+   "elevation": 791,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.GFS",
+   "lat": 34.4766,
+   "lon": -120.2144,
+   "elevation": 71,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.GLA",
+   "lat": 33.0515,
+   "lon": -114.8271,
+   "elevation": 610,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.GMA",
+   "lat": 34.2915,
+   "lon": -116.3826,
+   "elevation": 848,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.GMR",
+   "lat": 34.7846,
+   "lon": -115.6599,
+   "elevation": 1326,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.GOR",
+   "lat": 33.1537,
+   "lon": -117.2292,
+   "elevation": 138,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.GR2",
+   "lat": 34.1182,
+   "lon": -118.3002,
+   "elevation": 342,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.GRA",
+   "lat": 36.9961,
+   "lon": -117.3662,
+   "elevation": 689,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.HAR",
+   "lat": 35.0114,
+   "lon": -117.2991,
+   "elevation": 620,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.HAY",
+   "lat": 33.7073,
+   "lon": -115.6389,
+   "elevation": 458,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.HEC",
+   "lat": 34.8294,
+   "lon": -116.335,
+   "elevation": 920,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.HIW",
+   "lat": 35.04,
+   "lon": -115.3842,
+   "elevation": 1277,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.HOL",
+   "lat": 34.4583,
+   "lon": -117.8454,
+   "elevation": 1267,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.HYS",
+   "lat": 34.8653,
+   "lon": -117.5697,
+   "elevation": 833,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.IDO",
+   "lat": 33.7968,
+   "lon": -116.2215,
+   "elevation": 469,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.IDY",
+   "lat": 33.7464,
+   "lon": -116.7154,
+   "elevation": 1632,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.IKP",
+   "lat": 32.6501,
+   "lon": -116.1095,
+   "elevation": 906,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.IMP",
+   "lat": 32.9015,
+   "lon": -115.5607,
+   "elevation": -27,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.IRM",
+   "lat": 34.1574,
+   "lon": -115.1451,
+   "elevation": 567,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.ISA",
+   "lat": 35.6628,
+   "lon": -118.474,
+   "elevation": 873,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.JEM",
+   "lat": 33.081,
+   "lon": -116.5975,
+   "elevation": 1308,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.JRC2",
+   "lat": 35.9825,
+   "lon": -117.8089,
+   "elevation": 1469,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.JTH",
+   "lat": 34.1264,
+   "lon": -116.0379,
+   "elevation": 606,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.JVA",
+   "lat": 34.3662,
+   "lon": -116.6127,
+   "elevation": 904,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.KML",
+   "lat": 33.5974,
+   "lon": -117.8791,
+   "elevation": 9,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.KYV",
+   "lat": 33.9254,
+   "lon": -116.1734,
+   "elevation": 1498,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.LCP",
+   "lat": 34.7355,
+   "lon": -120.28,
+   "elevation": 199,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.LDF",
+   "lat": 35.1307,
+   "lon": -115.1842,
+   "elevation": 1239,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.LDR",
+   "lat": 34.9906,
+   "lon": -118.3416,
+   "elevation": 1121,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.LFP",
+   "lat": 34.3051,
+   "lon": -118.488,
+   "elevation": 368,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.LGB",
+   "lat": 33.9753,
+   "lon": -118.1492,
+   "elevation": 42,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.LKH",
+   "lat": 33.236,
+   "lon": -116.7588,
+   "elevation": 847,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.LOC",
+   "lat": 34.6907,
+   "lon": -120.4469,
+   "elevation": 95,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.LRL",
+   "lat": 35.4795,
+   "lon": -117.6821,
+   "elevation": 1340,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.LUC2",
+   "lat": 34.4564,
+   "lon": -116.9642,
+   "elevation": 886,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.LUS",
+   "lat": 33.0138,
+   "lon": -117.163,
+   "elevation": 121,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.LVO",
+   "lat": 34.5558,
+   "lon": -119.8839,
+   "elevation": 276,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.MAG",
+   "lat": 35.3616,
+   "lon": -118.9228,
+   "elevation": 135,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.MOR",
+   "lat": 33.5039,
+   "lon": -117.1399,
+   "elevation": 331,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.MPI",
+   "lat": 34.8126,
+   "lon": -119.1453,
+   "elevation": 2673,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.MPM",
+   "lat": 36.058,
+   "lon": -117.489,
+   "elevation": 1839,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.MPP",
+   "lat": 34.8885,
+   "lon": -119.8136,
+   "elevation": 1739,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.MTP",
+   "lat": 35.4843,
+   "lon": -115.5532,
+   "elevation": 1588,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.NBS",
+   "lat": 34.7803,
+   "lon": -116.558,
+   "elevation": 590,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.NCH",
+   "lat": 34.9427,
+   "lon": -119.674,
+   "elevation": 665,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.NEE2",
+   "lat": 34.7676,
+   "lon": -114.6188,
+   "elevation": 271,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.NPN",
+   "lat": 35.4674,
+   "lon": -115.2685,
+   "elevation": 935,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.NWH",
+   "lat": 33.7331,
+   "lon": -117.7511,
+   "elevation": 96,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.OLI",
+   "lat": 33.9454,
+   "lon": -117.9237,
+   "elevation": 162,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.OLP",
+   "lat": 32.6077,
+   "lon": -116.9302,
+   "elevation": 159,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.OSI",
+   "lat": 34.6145,
+   "lon": -118.7235,
+   "elevation": 718,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.PALA",
+   "lat": 33.389,
+   "lon": -117.0318,
+   "elevation": 552,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.PDM",
+   "lat": 34.3034,
+   "lon": -114.1415,
+   "elevation": 144,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.PER",
+   "lat": 33.8616,
+   "lon": -117.2053,
+   "elevation": 468,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.PLM",
+   "lat": 33.3536,
+   "lon": -116.8627,
+   "elevation": 1691,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.PMD",
+   "lat": 33.6478,
+   "lon": -116.3777,
+   "elevation": 296,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.POR",
+   "lat": 36.1037,
+   "lon": -119.0034,
+   "elevation": 198,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.PSR",
+   "lat": 34.0918,
+   "lon": -117.8071,
+   "elevation": 305,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.PTD",
+   "lat": 34.0044,
+   "lon": -118.8069,
+   "elevation": 7,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.PUT",
+   "lat": 34.6912,
+   "lon": -117.9692,
+   "elevation": 747,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.QLC",
+   "lat": 35.0408,
+   "lon": -119.9742,
+   "elevation": 557,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.RAG",
+   "lat": 34.6829,
+   "lon": -116.1514,
+   "elevation": 722,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.RHR",
+   "lat": 33.2902,
+   "lon": -117.1765,
+   "elevation": 173,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.RMM",
+   "lat": 34.6438,
+   "lon": -116.6244,
+   "elevation": 1777,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.RRX",
+   "lat": 34.875,
+   "lon": -116.9968,
+   "elevation": 676,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.RSB",
+   "lat": 33.9731,
+   "lon": -117.3272,
+   "elevation": 297,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.RSI",
+   "lat": 34.8519,
+   "lon": -120.2087,
+   "elevation": 181,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.RUN",
+   "lat": 32.9722,
+   "lon": -114.9781,
+   "elevation": 116,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SAL",
+   "lat": 33.2801,
+   "lon": -115.9858,
+   "elevation": 14,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SBI",
+   "lat": 33.4805,
+   "lon": -119.0299,
+   "elevation": 41,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SBPX",
+   "lat": 34.2324,
+   "lon": -117.2348,
+   "elevation": 1860,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SCI2",
+   "lat": 32.9799,
+   "lon": -118.547,
+   "elevation": 199,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SCZ2",
+   "lat": 33.9954,
+   "lon": -119.6351,
+   "elevation": 440,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SDG",
+   "lat": 32.784,
+   "lon": -117.1381,
+   "elevation": 101,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SES",
+   "lat": 34.4369,
+   "lon": -119.1375,
+   "elevation": 480,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SGL",
+   "lat": 32.6493,
+   "lon": -115.7264,
+   "elevation": 75,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SHO",
+   "lat": 35.8995,
+   "lon": -116.2753,
+   "elevation": 451,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SLA",
+   "lat": 35.8909,
+   "lon": -117.2833,
+   "elevation": 1174,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SLB",
+   "lat": 33.4852,
+   "lon": -115.8664,
+   "elevation": 0,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SLH",
+   "lat": 33.1927,
+   "lon": -116.254,
+   "elevation": 208,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SLM",
+   "lat": 34.4523,
+   "lon": -118.4227,
+   "elevation": 523,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SMI",
+   "lat": 34.0382,
+   "lon": -120.3513,
+   "elevation": 165,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SMR",
+   "lat": 35.377,
+   "lon": -120.6125,
+   "elevation": 341,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SMW",
+   "lat": 35.0111,
+   "lon": -120.41,
+   "elevation": 169,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SNCC",
+   "lat": 33.2479,
+   "lon": -119.5244,
+   "elevation": 275,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SOC",
+   "lat": 33.3876,
+   "lon": -117.5801,
+   "elevation": 52,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SPF",
+   "lat": 34.0593,
+   "lon": -118.6461,
+   "elevation": 470,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SPG2",
+   "lat": 36.2006,
+   "lon": -118.7662,
+   "elevation": 627,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SRA",
+   "lat": 34.606,
+   "lon": -115.9499,
+   "elevation": 339,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SRI",
+   "lat": 33.9787,
+   "lon": -120.0789,
+   "elevation": 392,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SRT",
+   "lat": 35.6923,
+   "lon": -117.7505,
+   "elevation": 667,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.SWP",
+   "lat": 32.7918,
+   "lon": -116.0972,
+   "elevation": 265,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.TA2",
+   "lat": 34.382,
+   "lon": -117.6782,
+   "elevation": 2249,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.TEH",
+   "lat": 35.2913,
+   "lon": -118.4208,
+   "elevation": 846,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.TEJ",
+   "lat": 35.2311,
+   "lon": -118.6888,
+   "elevation": 650,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.TFT",
+   "lat": 35.1459,
+   "lon": -119.4195,
+   "elevation": 233,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.THC",
+   "lat": 34.9085,
+   "lon": -118.6644,
+   "elevation": 1688,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.TOR",
+   "lat": 33.5753,
+   "lon": -116.2258,
+   "elevation": 4,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.TPO",
+   "lat": 34.8788,
+   "lon": -118.2286,
+   "elevation": 769,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.TUQ",
+   "lat": 35.4358,
+   "lon": -115.9239,
+   "elevation": 1350,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.VCP",
+   "lat": 33.2393,
+   "lon": -117.0212,
+   "elevation": 427,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.VDJ",
+   "lat": 34.1899,
+   "lon": -114.5714,
+   "elevation": 285,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.VES",
+   "lat": 35.8409,
+   "lon": -119.0847,
+   "elevation": 154,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.VLY",
+   "lat": 33.7361,
+   "lon": -117.1565,
+   "elevation": 446,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.VOG",
+   "lat": 36.321,
+   "lon": -119.3823,
+   "elevation": 90,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.WBM",
+   "lat": 35.6084,
+   "lon": -117.8905,
+   "elevation": 892,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.WBS",
+   "lat": 35.5366,
+   "lon": -118.1403,
+   "elevation": 1927,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.WGR",
+   "lat": 34.5108,
+   "lon": -119.2741,
+   "elevation": 554,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.WLH2",
+   "lat": 36.1521,
+   "lon": -118.3132,
+   "elevation": 2672,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.WLS2",
+   "lat": 34.579,
+   "lon": -117.7194,
+   "elevation": 889,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.WMF",
+   "lat": 36.1176,
+   "lon": -117.8549,
+   "elevation": 1537,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.WNM",
+   "lat": 35.8422,
+   "lon": -117.9062,
+   "elevation": 974,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.WOR",
+   "lat": 35.6956,
+   "lon": -118.2425,
+   "elevation": 795,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.WRC2",
+   "lat": 35.9479,
+   "lon": -117.6504,
+   "elevation": 943,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.WWC",
+   "lat": 33.9407,
+   "lon": -116.4088,
+   "elevation": 619,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.WWF",
+   "lat": 33.2788,
+   "lon": -115.5789,
+   "elevation": -61,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.YEG2",
+   "lat": 35.4383,
+   "lon": -119.9631,
+   "elevation": 963,
+   "sensor": "HN"
+  },
+  {
+   "id": "CI.YUH2",
+   "lat": 32.6475,
+   "lon": -115.9223,
+   "elevation": 184,
+   "sensor": "HN"
+  }
+ ]
+}

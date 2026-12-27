@@ -1,0 +1,78 @@
+{
+  "version": "tcn-05ef6923",
+  "preprocessing": "pre-1",
+  "parameters": 45315,
+  "temperature": 1.0,
+  "onnx_max_difference": 2.980232238769531e-07,
+  "validation_loss": 0.22039606546362242,
+  "seed": 1,
+  "settings": {
+    "epochs": 18,
+    "steps": 320,
+    "batch": 256,
+    "lr": 0.002,
+    "seed": 1
+  },
+  "code": "uncommitted",
+  "code_sha256": "9e158b07202f",
+  "data": {
+    "train": {
+      "split": "train",
+      "earthquakes": 416,
+      "checks": {
+        "kept": 23847,
+        "no visible arrival at pick": 840,
+        "event skipped: FileNotFoundError": 4,
+        "gap at arrival": 6
+      },
+      "sha256": "89880d966426fa42"
+    },
+    "val": {
+      "split": "val",
+      "earthquakes": 60,
+      "checks": {
+        "kept": 3518,
+        "no visible arrival at pick": 81,
+        "gap at arrival": 3
+      },
+      "sha256": "6ca7cdfd8f7aec7c"
+    }
+  },
+  "noise": {
+    "train": {
+      "split": "train",
+      "seconds": 300,
+      "sha256": "5614b64643173a79"
+    },
+    "val": {
+      "split": "val",
+      "seconds": 300,
+      "sha256": "4b7bf066d66c1d21"
+    }
+  },
+  "thresholds": {
+    "p": 0.83,
+    "s": 0.83
+  },
+  "tuning": {
+    "falsePickLimit": 40.0,
+    "validation": {
+      "model": {
+        "threshold": 0.83,
+        "falsePicksPerStationDay": 38.1,
+        "recall1": 0.9125,
+        "recall2": 0.943,
+        "recall4": 0.9582,
+        "precision2": 0.9202
+      },
+      "stalta": {
+        "threshold": 8.75,
+        "falsePicksPerStationDay": 38.48,
+        "recall1": 0.8099,
+        "recall2": 0.8669,
+        "recall4": 0.8802,
+        "precision2": 0.958
+      }
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{{- $components := list "windower" "scorer" "associator" "gateway" }}
+{{- if .Values.redpanda.enabled }}{{ $components = append $components "redpanda" }}{{ end }}
+{{- range $components }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: {{ . }} }
+spec:
+  maxUnavailable: 1
+  selector: { matchLabels: { app.kubernetes.io/component: {{ . }} } }
+---
+{{- end }}
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: deny-all }
+spec: { podSelector: {}, policyTypes: [Ingress, Egress] }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: allow-dns }
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress: [{ ports: [{ protocol: UDP, port: 53 }, { protocol: TCP, port: 53 }] }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: services-to-redpanda }
+spec:
+  podSelector: { matchExpressions: [{ key: app.kubernetes.io/component, operator: In, values: [ingest, ingest-live, windower, scorer, associator, gateway, tools] }] }
+  policyTypes: [Egress]
+  egress: [{ to: [{ podSelector: { matchLabels: { app.kubernetes.io/component: redpanda } } }], ports: [{ port: 9092 }, { port: 8081 }] }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: redpanda }
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/component: redpanda } }
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector: { matchExpressions: [{ key: app.kubernetes.io/component, operator: In, values: [ingest, ingest-live, windower, scorer, associator, gateway, tools] }] }
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: keda } }
+      ports: [{ port: 9092 }, { port: 8081 }]
+    - from: [{ podSelector: { matchLabels: { app.kubernetes.io/component: redpanda } } }]
+    - from: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: {{ .Values.networkPolicy.monitoringNamespace }} } } }]
+      ports: [{ port: 9644 }]
+  egress: [{ to: [{ podSelector: { matchLabels: { app.kubernetes.io/component: redpanda } } }] }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: metrics }
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/name: quakewave } }
+  policyTypes: [Ingress]
+  ingress: [{ from: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: {{ .Values.networkPolicy.monitoringNamespace }} } } }], ports: [{ port: 9100 }] }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: ingest }
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/component: ingest } }
+  policyTypes: [Ingress]
+  ingress: [{ from: [{ podSelector: { matchLabels: { app.kubernetes.io/component: gateway } } }], ports: [{ port: 9100 }] }]
+---
+{{- if .Values.ingest.live.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: ingest-live-seedlink }
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/component: ingest-live } }
+  policyTypes: [Egress]
+  egress: [{ to: [{ ipBlock: { cidr: 0.0.0.0/0, except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16] } }], ports: [{ port: 443 }] }]
+---
+{{- end }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: gateway }
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/component: gateway } }
+  policyTypes: [Ingress, Egress]
+  ingress: [{ ports: [{ port: 8080 }] }]
+  egress:
+    - { to: [{ podSelector: { matchLabels: { app.kubernetes.io/component: ingest } } }], ports: [{ port: 9100 }] }
+    {{- if .Values.postgres.enabled }}
+    - { to: [{ podSelector: { matchLabels: { app.kubernetes.io/component: postgres } } }], ports: [{ port: 5432 }] }
+    {{- else }}
+    - { to: [{ ipBlock: { cidr: 10.0.0.0/8 } }], ports: [{ port: 5432 }] }
+    {{- end }}
+    - { ports: [{ port: 443 }, { port: 6443 }] } # Kubernetes API, for the failure controls
+{{- if .Values.postgres.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: postgres }
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/component: postgres } }
+  policyTypes: [Ingress]
+  ingress: [{ from: [{ podSelector: { matchExpressions: [{ key: app.kubernetes.io/component, operator: In, values: [gateway, postgres-backup] }] } }], ports: [{ port: 5432 }] }]
+{{- if .Values.postgres.backup.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: postgres-backup }
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/component: postgres-backup } }
+  policyTypes: [Egress]
+  egress: [{ to: [{ podSelector: { matchLabels: { app.kubernetes.io/component: postgres } } }], ports: [{ port: 5432 }] }]
+{{- end }}
+{{- end }}
+{{- end }}
+{{- if .Values.secrets.external.enabled }}
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata: { name: {{ .Values.secrets.name }} }
+spec:
+  refreshInterval: 1h
+  secretStoreRef: { kind: ClusterSecretStore, name: {{ .Values.secrets.external.store }} }
+  target: { name: {{ .Values.secrets.name }} }
+  dataFrom: [{ extract: { key: {{ .Values.secrets.external.key }} } }]
+{{- end }}
+{{- if .Values.monitors.enabled }}
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata: { name: quakewave }
+spec:
+  selector: { matchLabels: { app.kubernetes.io/name: quakewave } }
+  podMetricsEndpoints:
+    - port: internal
+      interval: 5s
+      relabelings: [{ sourceLabels: [__meta_kubernetes_pod_label_app_kubernetes_io_component], targetLabel: service }]
+{{- end }}

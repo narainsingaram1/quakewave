@@ -1,0 +1,12 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata: { name: gp3-encrypted }
+provisioner: ebs.csi.aws.com
+volumeBindingMode: WaitForFirstConsumer
+reclaimPolicy: Delete # teardown leaves nothing that costs money
+parameters: { type: gp3, encrypted: "true" }
+---
+apiVersion: external-secrets.io/v1
+kind: ClusterSecretStore
+metadata: { name: aws-secrets-manager }
+spec: { provider: { aws: { service: SecretsManager, region: {{ .Values.region }} } } }

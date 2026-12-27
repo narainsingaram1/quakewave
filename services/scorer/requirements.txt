@@ -1,0 +1,8 @@
+numpy==2.5.5
+scipy==1.18.1
+onnxruntime==1.32.0
+confluent-kafka==2.16.2
+protobuf==7.37.1
+prometheus-client==0.27.0
+opentelemetry-sdk==1.46.2
+opentelemetry-exporter-otlp-proto-http==1.46.2
