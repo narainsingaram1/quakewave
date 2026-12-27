@@ -17,7 +17,7 @@ USER 65532:65532
 EXPOSE 9100
 ENTRYPOINT ["/service"]
 
-FROM --platform=$BUILDPLATFORM node:24-slim AS web
+FROM --platform=$BUILDPLATFORM node:26-slim AS web
 WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
