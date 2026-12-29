@@ -69,9 +69,9 @@ jobs:
       - run: |
           terraform fmt -check -recursive deploy/terraform
           for d in base cluster; do (cd deploy/terraform/$d && terraform init -backend=false && terraform validate); done
-      - uses: aquasecurity/trivy-action@0.33.1
+      - uses: aquasecurity/trivy-action@v0.36.0
         with: { scan-type: config, scan-ref: deploy, severity: "CRITICAL", exit-code: "1" }
-      - uses: aquasecurity/trivy-action@0.33.1
+      - uses: aquasecurity/trivy-action@v0.36.0
         with: { scan-type: fs, scanners: secret, exit-code: "1" }
 
   # Real Redpanda and PostgreSQL, one short earthquake, start to finish.
