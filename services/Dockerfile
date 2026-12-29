@@ -1,6 +1,6 @@
 # Builds one Go service. Pick it with --build-arg SERVICE=ingest|windower|associator|gateway
 # Build context: the repository root.
-FROM --platform=$BUILDPLATFORM golang:1.26 AS build
+FROM --platform=$BUILDPLATFORM golang:1.27 AS build
 WORKDIR /src
 COPY services/go.mod services/go.sum ./
 RUN go mod download
