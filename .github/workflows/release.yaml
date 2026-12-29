@@ -25,7 +25,7 @@ jobs:
       - uses: sigstore/cosign-installer@v3
       - id: image
         run: echo "name=${{ steps.ecr.outputs.registry }}/quakewave/${{ matrix.service }}" >> "$GITHUB_OUTPUT"
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         id: build
         with:
           context: ${{ matrix.service == 'scorer' && 'services/scorer' || '.' }}
