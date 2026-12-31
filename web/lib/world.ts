@@ -2,7 +2,7 @@ import { intensity, ROUGH_DEPTH } from "./shaking";
 import { distanceKm } from "./traveltime";
 
 export interface Point { lat: number; lon: number }
-export interface WorldQuake extends Point { year: number; mag: number; depth: number; place: string }
+export interface WorldQuake extends Point { year: number; mag: number; depth: number; place: string; event?: string }
 export interface Town extends Point { name: string; country: string; population: number }
 
 /** P and S first arrivals from the ak135 model, by depth and distance. */
@@ -106,8 +106,8 @@ export function felt(place: Point, quakes: WorldQuake[], stations: Stations, tim
   return out.sort((a, b) => b.mmi - a.mmi);
 }
 
-export const readQuakes = (rows: [number, number, number, number, number, string][]): WorldQuake[] =>
-  rows.map(([year, mag, lat, lon, depth, place]) => ({ year, mag, lat, lon, depth, place }));
+export const readQuakes = (rows: [number, number, number, number, number, string, string?][]): WorldQuake[] =>
+  rows.map(([year, mag, lat, lon, depth, place, event]) => ({ year, mag, lat, lon, depth, place, ...(event ? { event } : {}) }));
 export const readTowns = (rows: [string, string, number, number, number][]): Town[] =>
   rows.map(([name, country, lat, lon, population]) => ({ name, country, lat, lon, population }));
 

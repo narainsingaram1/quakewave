@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { json } from "@/lib/api";
 import { day, percent, town, type Benchmark, type Range } from "@/lib/benchmark";
+import type { AftershockFile } from "@/lib/aftershocks";
 import { intensity } from "@/lib/shaking";
 import { distanceKm } from "@/lib/traveltime";
 import { ALERT_OVERHEAD, WorldTimes, type WorldTable } from "@/lib/world";
@@ -12,12 +13,13 @@ const MODEL = "#1b62b5";
 const CLASSIC = "#d07f00";
 
 export function Results() {
-  const [data, setData] = useState<{ b: Benchmark; cities: City[]; shaking: Shaken[]; abroad: Abroad | null; times: WorldTimes } | null>(null);
+  const [data, setData] = useState<{ b: Benchmark; cities: City[]; shaking: Shaken[]; abroad: Abroad | null; times: WorldTimes; exposed: Exposure[]; after: AftershockFile | null } | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     Promise.all([json<Benchmark>("/data/benchmark.json"), json<{ targets: City[] }>("/data/targets.json"),
-      json<{ quakes: Shaken[] }>("/data/shaking.json").catch(() => ({ quakes: [] })), json<Abroad>("/data/abroad.json").catch(() => null), json<WorldTable>("/data/world/times.json")])
-      .then(([b, c, s, abroad, t]) => setData({ b, cities: c.targets, shaking: s.quakes, abroad, times: new WorldTimes(t) }))
+      json<{ quakes: Shaken[] }>("/data/shaking.json").catch(() => ({ quakes: [] })), json<Abroad>("/data/abroad.json").catch(() => null), json<WorldTable>("/data/world/times.json"),
+      json<{ quakes: Exposure[] }>("/data/exposure.json").catch(() => ({ quakes: [] })), json<AftershockFile>("/data/aftershocks.json").catch(() => null)])
+      .then(([b, c, s, abroad, t, e, after]) => setData({ b, cities: c.targets, shaking: s.quakes, abroad, times: new WorldTimes(t), exposed: e.quakes, after }))
       .catch(() => setFailed(true));
   }, []);
   if (failed) return <main id="main" className="page"><h1>Results</h1><p>No benchmark has been run for this build. Run <code>make benchmark</code> and reload.</p></main>;
@@ -26,6 +28,53 @@ export function Results() {
 }
 
 const r = (x: Range, unit: string, digits = 1) => (x.n ? `${x.median!.toFixed(digits)}${unit}` : "none");
+
+/** Forecast chances against what happened, from bench/aftershocks.py. */
+function After({ file }: { file: AftershockFile }) {
+  const { fitted, tested, scores } = file.test;
+  const rows = [["Magnitude 5 or more, first week", "hour-week-5"], ["Magnitude 5 or more, first month", "hour-month-5"], ["Magnitude 6 or more, first month", "hour-month-6"], ["Something as large or larger, first month", "hour-month-larger"], ["Magnitude 5 or more, next month, forecast after a day", "day-month-5"]] as const;
+  const bins = scores["hour-month-5"]!.bins;
+  const whole = (x: number) => `${Math.round(x * 100)}%`;
+  return (
+    <section id="aftershocks">
+      <h2>Aftershock forecasts</h2>
+      <p>The forecast uses the model USGS uses for its public ones, fitted here on {fitted.toLocaleString("en-US")} earthquakes from 1980 to 2009. It was then tested on all {tested.toLocaleString("en-US")} of magnitude 6 or more from 2010 to 2024 that were not aftershocks themselves, using only what was known at the time.</p>
+      <div className="scroll" tabIndex={0} role="region" aria-label="Aftershock forecasts against what happened">
+        <table className="table">
+          <thead><tr><th scope="col">Forecast</th><th scope="col">Expected</th><th scope="col">Happened</th><th scope="col">Count inside the 95% range</th><th scope="col">Better than always giving the average</th></tr></thead>
+          <tbody>{rows.map(([label, key]) => { const s = scores[key]!; return <tr key={key}><th scope="row">{label}</th><td>{Math.round(s.expected)}</td><td>{s.happened}</td><td>{whole(s.inside)}</td><td>{s.skill < 0.03 ? "No" : `By ${whole(s.skill)}`}</td></tr>; })}</tbody>
+        </table>
+      </div>
+      <p>Split into five groups from least to most likely, it gave {bins.map((b) => whole(b.said)).join(", ")} for a magnitude 5 within a month. It happened in {bins.map((b) => whole(b.was)).join(", ")}.</p>
+      <p>It cannot tell which earthquake will be followed by a larger one. It gives about the same few percent each time, and that is how often it happens.</p>
+      <p className="aside">Earthquakes of the same sequence are counted by distance, so some unrelated ones slip in. Magnitudes below 6, and shaking from aftershocks at a given town, have not been tested.</p>
+    </section>
+  );
+}
+
+interface Exposure { name: string; year: number; id: string; mag: number; depth: number; usgs: Counts; formula: Counts; shakemap: Counts | null }
+interface Counts { strong: number; severe: number }
+
+/** People in strong shaking, against what USGS PAGER published. From bench/exposure.py. */
+function Exposed({ quakes }: { quakes: Exposure[] }) {
+  const near = (get: (q: Exposure) => Counts | null) => quakes.filter((q) => { const x = (get(q)?.strong ?? 0) / q.usgs.strong; return x >= 0.5 && x <= 2; }).length;
+  const people = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} million` : n.toLocaleString("en-US"));
+  const times = (c: Counts | null, q: Exposure) => (c ? `${people(c.strong)} (${(c.strong / q.usgs.strong).toFixed(2)}×)` : "No ShakeMap");
+  return (
+    <section id="people">
+      <h2>How many people it reaches</h2>
+      <p>The Watch page counts people in strong shaking or worse. We compared {quakes.length} well-known earthquakes, chosen before looking, with the counts USGS published. With a USGS ShakeMap, {near((q) => q.shakemap)} of {quakes.length} came within a factor of two. From size and depth alone, {near((q) => q.formula)} did.</p>
+      <div className="scroll" tabIndex={0} role="region" aria-label="People exposed, compared with USGS">
+        <table className="table">
+          <thead><tr><th scope="col">Earthquake</th><th scope="col">USGS</th><th scope="col">QuakeWave with the ShakeMap</th><th scope="col">QuakeWave from size and depth</th></tr></thead>
+          <tbody>{quakes.map((q) => <tr key={q.id}><th scope="row">{q.name} {q.year}, {q.mag.toFixed(1)}</th><td>{people(q.usgs.strong)}</td><td>{times(q.shakemap, q)}</td><td>{times(q.formula, q)}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p>Amatrice stands out because USGS redrew its ShakeMap in 2020, much weaker, and its published count still uses the 2016 map. Four of the fourteen earthquakes on the list have no published count and are left out: Northridge, Kobe, Christchurch and Tohoku.</p>
+      <p className="aside">The hospitals, bridges and other places come from OpenStreetMap and have not been checked. The seconds each action needs are planning guesses.</p>
+    </section>
+  );
+}
 
 /** What stations recorded in one earthquake, from bench/shaking.py. */
 interface Shaken { id: string; title: string; lat: number; lon: number; depthKm: number; magnitude: number; stations: (Site & { mmi: number })[] }
@@ -94,7 +143,7 @@ function Elsewhere({ data, times }: { data: Abroad; times: WorldTimes }) {
   );
 }
 
-function Report({ b, cities, shaking, abroad, times }: { b: Benchmark; cities: City[]; shaking: Shaken[]; abroad: Abroad | null; times: WorldTimes }) {
+function Report({ b, cities, shaking, abroad, times, exposed, after }: { b: Benchmark; cities: City[]; shaking: Shaken[]; abroad: Abroad | null; times: WorldTimes; exposed: Exposure[]; after: AftershockFile | null }) {
   const m = b.detectors.model;
   const c = b.detectors.stalta;
   const s = m.summary;
@@ -171,6 +220,8 @@ function Report({ b, cities, shaking, abroad, times }: { b: Benchmark; cities: C
       {abroad && <Elsewhere data={abroad} times={times} />}
 
       {shaking.length > 0 && <Strength quakes={shaking} b={b} />}
+      {exposed.length > 0 && <Exposed quakes={exposed} />}
+      {after && <After file={after} />}
 
       {b.faults && (
         <section>

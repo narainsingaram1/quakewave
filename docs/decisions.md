@@ -43,3 +43,17 @@ Short notes on choices that were open in the plan, or that changed while buildin
 **The world from open data only.** Watch and Your place use stations whose data anyone can get, from twelve data centres, thinned to 14 km apart. That is the spacing of the network the alert timing was measured on; dense local arrays would make alerts look faster than was ever measured. Where the fourth station is over 150 km away, they show no number.
 
 **One ID per earthquake.** An event's ID came from its first station and a 10-second slot, so a mainshock seconds after a foreshock could get the same ID and be dropped as a repeat. No California recording showed this; the 2016 Visso earthquake in Italy did. A second event in the same slot now gets its own ID. The California benchmark is unchanged. `TestForeshockAndMainshockGetTheirOwnIDs` covers it.
+
+**Lifelines as files, not a live query.** Infrastructure is fetched once from OpenStreetMap and stored in 10-degree tiles, about 50 MB in all, so the site needs no map server and works offline. A browser loads only the tiles near an earthquake. Volunteers' data is shown as it is, apart from joining places mapped twice.
+
+**No verdict without an alert time.** Where too few open stations exist, a lifeline is grey, not red. People can enter their own network's time instead.
+
+**ShakeMap first.** From size and depth alone, a third of the test earthquakes were off by more than two times. USGS maps use recordings, soil and the fault, so they are used whenever they exist, and the page says which one it is showing.
+
+**No web worker for the counting.** The largest case, the 2011 Tohoku earthquake, takes under 0.1 s on a laptop, so a worker would add loading code and save nothing anyone could notice.
+
+**Aftershocks from the published model, fitted here.** Reasenberg and Jones (1989) with the spread between sequences of Page and others (2016) is what USGS uses, has four numbers, and can be checked. A learned model would need far more care to show it is better. It is fitted on magnitude 5 and up because catalogs are complete there worldwide. An earthquake later followed by a larger one stays in the test, because nobody could have known.
+
+**A fault line only for simulated earthquakes.** On the ten earthquakes with USGS counts, drawing the fault as a line instead of a point brought the counts only slightly closer on average, but clearly closer for the longest faults. Its direction is not known for past earthquakes here, and most of those have a ShakeMap, so only simulations use it.
+
+**Live opens with nothing chosen.** Opening on one earthquake hid the rest of the world, and the largest of the day is often under open sea.

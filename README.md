@@ -27,11 +27,32 @@ To start replays or break things from the page, sign in as `admin` with the pass
 
 ## What can I use it for?
 
-**Watch** is a globe you can zoom, turn and drag. It shows the last day or week of earthquakes, 6,800 open stations and the plate edges. Click any earthquake, live or one of 1,027 of magnitude 7 or more since 1950, and its waves spread out while nearby cities count down: a fast, weak P-wave (dashed blue) and the slower, damaging S-wave (orange) behind it. Colors and contour lines show how hard the ground shakes, from the size and depth, and a block of ground cut through the earthquake shows how deep it began, to scale. Waves and shaking are calculated, not recorded.
+**Watch** is a globe you can zoom, turn and drag, with the world's population and lifelines on it. It has three modes:
+
+- **Live:** the last seven days of earthquakes from USGS, refreshed each minute, with what is new since your last visit and the strongest at your saved place.
+- **Past:** 1,027 earthquakes of magnitude 7 or more since 1950, searchable.
+- **Simulate:** click the map, set size, depth and fault direction, and watch the affected places change as you drag. Then start it.
+
+Click any earthquake and its waves spread out while nearby cities count down: a fast, weak P-wave (dashed blue) and the slower, damaging S-wave (orange) behind it. Colors and contour lines show how hard the ground shakes, from the size and depth, and a block of ground cut through the earthquake shows how deep it began, to scale. Waves and shaking are calculated, not recorded.
 
 Waves, shaking and stations are drawn by shaders inside the map ([`web/lib/waves.ts`](web/lib/waves.ts)), so a frame updates a few numbers instead of rebuilding shapes, and frames in which nothing would visibly move are skipped.
 
 ![The globe](docs/images/watch.jpg)
+
+![Hospitals in a magnitude 7 on the Hayward fault](docs/images/impact.jpg)
+
+**Impact** turns that into something to plan with. For any earthquake, real or invented, it shows:
+
+- **People:** how many are in moderate, strong or severe shaking, and how many get no warning, under 10 seconds, or more.
+- **Lifelines:** 550,000 hospitals, rail stations, airports, major bridges, power plants, substations, refineries, dams, water works, data centers and fire stations, plus high-speed rail and gas lines. Each is marked as having enough time, too little, or no warning for a step such as stopping trains. Filter by type, or click one for its details.
+- **Your own case:** set how fast your network alerts and how long your steps take, paste in your own sites, or simulate an earthquake anywhere. The page also shows what alerts a few seconds sooner would change.
+- **Something to hand on:** a CSV of every place affected, and a link that opens the same view. Sites and settings stay in the browser.
+
+![Aftershocks of the 2023 earthquake in Turkey](docs/images/aftershocks.jpg)
+
+**Aftershocks** gives the chance of magnitude 5, 6 or larger in the next day, week or month, which towns are likeliest to shake strongly again, and one possible month played on the map. For past earthquakes it compares the forecast with what happened.
+
+Shaking comes from the USGS ShakeMap when USGS has made one, and from size and depth otherwise.
 
 **Your place** answers one question for anywhere on Earth: is earthquake early warning any use where I am? Search 7,300 cities, click the map, or use your location. You get:
 
@@ -69,6 +90,10 @@ Failure tests during the Ridgecrest replay: 6 of 6 passed, with 0 accepted packe
 
 - **Alert time:** a median error under 1 s on the California benchmark, which one constant was fitted to. On the six foreign alerts, four were within about 2 s; Kaikoura and Visso came 4 s and 8 s later than estimated.
 - **Shaking:** within one Mercalli level at 83% of 367 station records from four California earthquakes, given the catalog size. With QuakeWave's own size estimate this ranges from 20% (Westmorland, sized too high) to 96%. It has not been checked in other countries. `make shaking` repeats the measurement.
+
+- **People in strong shaking:** compared with USGS PAGER on ten well-known earthquakes. With a ShakeMap, 9 of 10 are within a factor of two; the tenth differs because USGS has since redrawn its map. From size and depth alone, 7 of 10 are, and the worst (Ridgecrest) is six times too high. `make exposure` repeats it.
+
+- **Aftershocks:** fitted on 1980 to 2009, tested on 1,569 earthquakes from 2010 to 2024. It expected 599 to have a magnitude 5 or larger within a month; 606 did. It cannot tell which ones will be followed by something larger. `make aftershocks` repeats it.
 
 The full report, with the rules that were fixed beforehand, is in [docs/benchmark.md](docs/benchmark.md) and on the dashboard's Results page.
 
@@ -115,12 +140,16 @@ Some places to extend it:
 
 - **Another earthquake:** `cd ml && .venv/bin/python -m quakewave_ml.bundle replay <SCEDC event id> --slug my-quake --title "My quake"`. It shows up in the replay list.
 - **Fresher world data:** `make world` fetches the station, earthquake and city lists again.
+- **Fresher lifelines:** `make lifelines` fetches population and infrastructure again (185 MB download).
 - **Another city:** add it to `data/targets.json` and `web/public/data/targets.json`.
 - **Another model:** export an ONNX file that takes `(n, 400, 3)` and returns `(n, 400, 3)` probabilities, next to a `detector.json` card, then run `make benchmark`.
 - **Another alert rule:** `services/internal/alert` is one pure function, and `services/internal/assoc` holds the association settings.
 
 ## Limits
 
+- Aftershock forecasts are chances, not predictions, and are not official. For a real earthquake, use USGS or your national agency.
+- Impact figures are for planning and study. OpenStreetMap is made by volunteers: some places are missing, closed or mislabeled, and coverage varies by country. Shaking is not damage; nothing here says whether a building survives.
+- The seconds each protective step needs are planning guesses until you replace them.
 - Expected shaking ignores local soil and treats every earthquake as a single point. Deep earthquakes and those along ocean trenches may differ more.
 - Warning times on Watch and Your place show what open data could do, assuming every listed station works and streams without delay. Japan, China, Taiwan and others have dense networks that are not fully open, so their own services do better.
 - Places close to the source get no warning. The S-wave is there before four stations can agree.
@@ -132,6 +161,6 @@ Some places to extend it:
 
 ## Credits
 
-The design follows [QuakeFlow](https://github.com/AI4EPS/QuakeFlow) (Zhu and others); no code was taken from it. Waveforms, picks and catalog: Southern California Earthquake Data Center, Caltech, [doi:10.7909/C3WD3xH1](https://doi.org/10.7909/C3WD3xH1), and the Southern California Seismic Network, [doi:10.7914/SN/CI](https://doi.org/10.7914/SN/CI). Live data: EarthScope. World earthquakes: USGS. Plate boundaries: Bird (2003), converted by Hugo Ahlenius (ODC-By). Magnitudes: Kuyuk and Allen (2013). Travel times: Hadley and Kanamori (1977). Map: Natural Earth, Mapzen terrain tiles, and GEM Global Active Faults (CC BY-SA 4.0).
+The design follows [QuakeFlow](https://github.com/AI4EPS/QuakeFlow) (Zhu and others); no code was taken from it. Waveforms, picks and catalog: Southern California Earthquake Data Center, Caltech, [doi:10.7909/C3WD3xH1](https://doi.org/10.7909/C3WD3xH1), and the Southern California Seismic Network, [doi:10.7914/SN/CI](https://doi.org/10.7914/SN/CI). Live data: EarthScope. World earthquakes, ShakeMaps and PAGER counts: USGS. Lifelines: © OpenStreetMap contributors, ODbL (the files in `web/public/data/lifelines/places` and `lines` are under the same license), through [QLever](https://qlever.dev). Population: [Kontur](https://data.humdata.org/dataset/kontur-population-dataset) (CC BY 4.0). Plate boundaries: Bird (2003), converted by Hugo Ahlenius (ODC-By). Magnitudes: Kuyuk and Allen (2013). Travel times: Hadley and Kanamori (1977). Map: Natural Earth, Mapzen terrain tiles, and GEM Global Active Faults (CC BY-SA 4.0).
 
 Licensed under [Apache 2.0](LICENSE).

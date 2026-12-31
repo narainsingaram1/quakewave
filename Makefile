@@ -5,7 +5,7 @@ PY := ml/.venv/bin/python
 PORT ?= 8090
 
 .DEFAULT_GOAL := help
-.PHONY: help demo up down clean monitoring live venv proto test test-go test-py test-web lint train benchmark shaking world \
+.PHONY: help demo up down clean monitoring live venv proto test test-go test-py test-web lint train benchmark shaking exposure aftershocks world lifelines \
 	failure-tests failure-tests-kind load-test soak-test kind-up kind-down recordings rollback
 
 help: ## Show this list
@@ -72,6 +72,18 @@ benchmark: bin/qwtool ## Regenerate the full benchmark report
 
 shaking: ## Measure the shaking recorded in the bundled replays
 	$(PY) bench/shaking.py
+
+aftershocks: ## Fit and test the aftershock forecast
+	$(PY) bench/aftershocks.py
+
+exposure: ## Compare people exposed with USGS PAGER
+	$(PY) bench/exposure.py
+
+lifelines: ## Fetch the population grid and infrastructure again
+	$(PY) bench/lifelines.py people
+	$(PY) bench/lifelines.py places
+	$(PY) bench/lifelines.py lines
+	$(PY) bench/lifelines.py overview
 
 world: ## Fetch the worldwide station, earthquake, city and travel-time data again
 	for p in stations quakes times map; do $(PY) bench/world.py $$p & done; wait

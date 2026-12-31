@@ -1,7 +1,8 @@
 import type { CustomLayerInterface, CustomRenderMethodInput, Map as MapLibre } from "maplibre-gl";
+import type { Cells } from "./impact";
 import { reach, type Shock } from "./play";
 import type { Playhead } from "./playhead";
-import { intensity } from "./shaking";
+import { estimate } from "./rupture";
 import { HEAT, night } from "./theme";
 import { destination, distanceKm } from "./traveltime";
 import type { WorldTimes } from "./world";
@@ -29,14 +30,14 @@ const ringKm = (i: number, most: number) => most * (i / RINGS) ** 2.2;
 /** A disc around the source: x, y, distance, shaking level and turn (0 to 1) for each corner. */
 export function disc(q: Shock, most: number): Float32Array {
   const out = new Float32Array((RINGS + 1) * (TURNS + 1) * 5);
+  const shaking = estimate(q);
   let o = 0;
   for (let i = 0; i <= RINGS; i++) {
     const km = ringKm(i, most);
-    const mmi = intensity(q.mag, km, q.depth);
     for (let j = 0; j <= TURNS; j++) {
       const [lon, lat] = destination(q, km, (j / TURNS) * 2 * Math.PI);
       const [x, y] = mercator(lon, lat);
-      out[o++] = x; out[o++] = y; out[o++] = km; out[o++] = mmi; out[o++] = j / TURNS;
+      out[o++] = x; out[o++] = y; out[o++] = km; out[o++] = shaking({ lat, lon }, km); out[o++] = j / TURNS;
     }
   }
   return out;
@@ -114,7 +115,7 @@ void main() {
   float p = step(a_wave.x, u_time), s = step(a_wave.y, u_time);
   float fresh = max(p * exp((a_wave.x - u_time) / 6.0), s * exp((a_wave.y - u_time) / 9.0));
   vec3 c = mix(mix(${vec(night.station)}, ${vec(night.p)}, p), ${vec("#ff8a5c")}, s);
-  v_color = vec4(mix(c, vec3(1.0), fresh * 0.7), mix(0.7, 1.0, p));
+  v_color = vec4(mix(c, vec3(1.0), fresh * 0.7), mix(0.6, 0.85, p));
   v_size = u_size * (1.0 + 0.25 * p + 0.9 * fresh);
   gl_PointSize = v_size + 1.0;
   gl_Position = projectTile(a_pos);
@@ -130,33 +131,60 @@ void main() {
   color = vec4(v_color.rgb * a, a);
 }`;
 
+const SHADES = ["#16414f", "#1f6b80", "#37a0bb", "#7bd4ea", "#e2f8ff"];
+const CELL_VERTEX = `
+in vec4 a_cell; // x, y, size and shade of one hexagon
+uniform float u_least; // the smallest size still seen
+out vec3 v_color;
+const vec3 SHADE[${SHADES.length}] = vec3[](${SHADES.map(vec).join(",")});
+void main() {
+  // Six corners as a strip: 0, 1, 5, 2, 4, 3.
+  int i = gl_VertexID;
+  float turn = float(i == 0 ? 0 : i == 5 ? 3 : (i & 1) == 1 ? (i + 1) / 2 : 6 - i / 2) * 1.0471976 + 0.3;
+  v_color = SHADE[int(a_cell.w)];
+  gl_Position = projectTile(a_cell.xy + vec2(sin(turn), cos(turn)) * max(a_cell.z, u_least));
+}`;
+const CELL_FRAGMENT = `#version 300 es
+precision mediump float;
+in vec3 v_color;
+out vec4 color;
+void main() { color = vec4(v_color, 1.0) * 0.38; }`;
+
 type GL = WebGL2RenderingContext;
-interface Program { program: WebGLProgram; at: (name: string) => WebGLUniformLocation | null }
+interface Program { program: WebGLProgram; checked: boolean; at: (name: string) => WebGLUniformLocation | null }
 
 /** One shader pair. MapLibre swaps its projection code while zooming, so there is one build for each kind. */
 class Shader {
   private built = new Map<string, Program>();
   constructor(private vertex: string, private fragment: string, private inputs: string[]) {}
-  use(gl: GL, input: CustomRenderMethodInput): Program {
+  /** Starts the build without waiting for it, so that the first use does not stop the page. */
+  warm(gl: GL, input: CustomRenderMethodInput): void {
+    if (!this.built.has(input.shaderData.variantName)) this.build(gl, input);
+  }
+  private build(gl: GL, input: CustomRenderMethodInput): Program {
     const { variantName, vertexShaderPrelude, define } = input.shaderData;
-    let b = this.built.get(variantName);
-    if (!b) {
-      const program = gl.createProgram();
-      for (const [kind, code] of [[gl.VERTEX_SHADER, `#version 300 es\n${vertexShaderPrelude}\n${define}\n${this.vertex}`], [gl.FRAGMENT_SHADER, this.fragment]] as const) {
-        const shader = gl.createShader(kind)!;
-        gl.shaderSource(shader, code);
-        gl.compileShader(shader);
-        gl.attachShader(program, shader);
-        gl.deleteShader(shader);
+    const program = gl.createProgram();
+    for (const [kind, code] of [[gl.VERTEX_SHADER, `#version 300 es\n${vertexShaderPrelude}\n${define}\n${this.vertex}`], [gl.FRAGMENT_SHADER, this.fragment]] as const) {
+      const shader = gl.createShader(kind)!;
+      gl.shaderSource(shader, code);
+      gl.compileShader(shader);
+      gl.attachShader(program, shader);
+      gl.deleteShader(shader);
+    }
+    this.inputs.forEach((name, i) => gl.bindAttribLocation(program, i, name));
+    gl.linkProgram(program);
+    const found = new Map<string, WebGLUniformLocation | null>();
+    const b: Program = { program, checked: false, at: (name) => { if (!found.has(name)) found.set(name, gl.getUniformLocation(program, name)); return found.get(name)!; } };
+    this.built.set(variantName, b);
+    return b;
+  }
+  use(gl: GL, input: CustomRenderMethodInput): Program {
+    const b = this.built.get(input.shaderData.variantName) ?? this.build(gl, input);
+    if (!b.checked) {
+      b.checked = true;
+      if (!gl.getProgramParameter(b.program, gl.LINK_STATUS) && !gl.isContextLost()) {
+        throw new Error(`Map shader failed: ${gl.getProgramInfoLog(b.program)} ${gl.getAttachedShaders(b.program)?.map((s) => gl.getShaderInfoLog(s)).join(" ")}`);
       }
-      this.inputs.forEach((name, i) => gl.bindAttribLocation(program, i, name));
-      gl.linkProgram(program);
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS) && !gl.isContextLost()) {
-        throw new Error(`Map shader failed: ${gl.getProgramInfoLog(program)} ${gl.getAttachedShaders(program)?.map((s) => gl.getShaderInfoLog(s)).join(" ")}`);
-      }
-      const found = new Map<string, WebGLUniformLocation | null>();
-      b = { program, at: (name) => { if (!found.has(name)) found.set(name, gl.getUniformLocation(program, name)); return found.get(name)!; } };
-      this.built.set(variantName, b);
     }
     gl.useProgram(b.program);
     const d = input.defaultProjectionData;
@@ -194,17 +222,18 @@ const dots = (gl: GL, map: MapLibre) => gl.drawingBufferWidth / Math.max(1, map.
 /** Kilometres that one CSS pixel covers at the middle of the map. */
 export const kmPerPixel = (map: MapLibre) => (40075 * Math.cos((map.getCenter().lat * Math.PI) / 180)) / (512 * 2 ** map.getZoom());
 
-/** Milliseconds between screen refreshes, measured once while the map loads. */
+/** Milliseconds between screen refreshes. Loading delays many of the frames, so the shortest gaps tell. */
 let refresh = 16.7;
 function measureRefresh(): void {
   const at: number[] = [];
   const tick = (t: number) => {
     at.push(t);
-    if (at.length < 12) requestAnimationFrame(tick);
-    else refresh = at.slice(1).map((x, i) => x - at[i]!).sort((a, b) => a - b)[5]!;
+    if (at.length < 30) requestAnimationFrame(tick);
+    else refresh = at.slice(1).map((x, i) => x - at[i]!).sort((a, b) => a - b)[3]!;
   };
   requestAnimationFrame(tick);
 }
+export const frameTime = (): number => refresh;
 /** Draws the next frame; on a 120 Hz screen every second one, which looks the same for half the work. */
 const again = (map: MapLibre) => (refresh < 12 ? requestAnimationFrame(() => map.triggerRepaint()) : map.triggerRepaint());
 
@@ -249,7 +278,8 @@ export class WaveLayer implements CustomLayerInterface {
   }
   render = (gl: GL | WebGLRenderingContext, input: CustomRenderMethodInput): void => {
     const { quake: q, map, shape, times } = this;
-    if (!q || !map || !shape || !("bindVertexArray" in gl)) return;
+    if (!map || !shape || !("bindVertexArray" in gl)) return;
+    if (!q) { this.shader.warm(gl, input); return; }
     const most = times.reach;
     if (this.fresh) {
       gl.bindBuffer(gl.ARRAY_BUFFER, shape.buffer);
@@ -334,9 +364,82 @@ export class StationLayer implements CustomLayerInterface {
     }
     const { at } = this.shader.use(gl, input);
     gl.uniform1f(at("u_time"), this.quake ? this.head.now() : -1);
-    gl.uniform1f(at("u_size"), Math.min(8, 1.4 + 0.85 * Math.max(0, map.getZoom() - 1)) * dots(gl, map));
+    gl.uniform1f(at("u_size"), Math.min(4.5, 1.3 + 0.4 * Math.max(0, map.getZoom() - 1)) * dots(gl, map));
     gl.bindVertexArray(shape.vao);
     gl.drawArrays(gl.POINTS, 0, this.at.length / 2);
     gl.bindVertexArray(null);
   };
+}
+
+const KEEP = 40; // population tiles left on the graphics card
+
+/** Where people live, as hexagons of about 6 km. Each tile is sent to the graphics card once; moving around then costs nothing more. */
+export class PeopleLayer implements CustomLayerInterface {
+  readonly id = "people";
+  readonly type = "custom";
+  visible = true;
+  private cells: Cells[] = [];
+  private map: MapLibre | null = null;
+  private tiles = new Map<Cells, { vao: WebGLVertexArrayObject; buffer: WebGLBuffer; count: number }>();
+  private shader = new Shader(CELL_VERTEX, CELL_FRAGMENT, ["a_cell"]);
+  constructor(private from: number) {}
+
+  show(cells: Cells[]): void {
+    this.cells = cells;
+    this.map?.triggerRepaint();
+  }
+  onAdd(map: MapLibre): void { this.map = map; }
+  onRemove(_: MapLibre, gl: GL): void {
+    this.shader.drop(gl);
+    for (const t of this.tiles.values()) { gl.deleteVertexArray(t.vao); gl.deleteBuffer(t.buffer); }
+    this.tiles.clear();
+    this.map = null;
+  }
+  private send(gl: GL, cells: Cells) {
+    const { vao, buffer } = layout(gl, [4]);
+    gl.vertexAttribDivisor(0, 1);
+    const data = hexagons(cells);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    const tile = { vao, buffer, count: data.length / 4 };
+    this.tiles.set(cells, tile);
+    return tile;
+  }
+  render = (gl: GL | WebGLRenderingContext, input: CustomRenderMethodInput): void => {
+    const { map } = this;
+    if (!map || !("bindVertexArray" in gl)) return;
+    if (!this.visible || map.getZoom() < this.from || !this.cells.length) { this.shader.warm(gl, input); return; }
+    const { at } = this.shader.use(gl, input);
+    gl.uniform1f(at("u_least"), 0.7 / (512 * 2 ** map.getZoom()));
+    let sent = 0;
+    for (const cells of this.cells) {
+      let tile = this.tiles.get(cells);
+      // A few new tiles each frame, so that arriving somewhere new stays smooth.
+      if (!tile) { if (++sent > 3) continue; tile = this.send(gl, cells); }
+      gl.bindVertexArray(tile.vao);
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 6, tile.count);
+    }
+    gl.bindVertexArray(null);
+    if (sent > 3) map.triggerRepaint();
+    for (const [cells, t] of this.tiles) {
+      if (this.tiles.size <= KEEP) break;
+      if (this.cells.includes(cells)) continue;
+      gl.deleteVertexArray(t.vao);
+      gl.deleteBuffer(t.buffer);
+      this.tiles.delete(cells);
+    }
+  };
+}
+
+/** One tile as x, y, size and shade for each hexagon with at least 50 people. */
+export function hexagons({ lat, lon, people }: Cells): Float32Array {
+  const out = new Float32Array(lat.length * 4);
+  let o = 0;
+  for (let i = 0; i < lat.length; i++) {
+    if (people[i]! < 50) continue;
+    const [x, y] = mercator(lon[i]!, lat[i]!);
+    out[o++] = x; out[o++] = y;
+    out[o++] = 3.4 / (40075 * Math.cos((lat[i]! * Math.PI) / 180));
+    out[o++] = Math.min(SHADES.length - 1, Math.max(0, Math.floor(Math.log10(people[i]!) - 1)));
+  }
+  return out.subarray(0, o);
 }

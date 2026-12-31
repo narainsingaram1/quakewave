@@ -1,12 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { alertTime, reach, reachBelow, townsFor, type Shock } from "../lib/play";
+import { alertTime, mostFelt, reach, reachBelow, townsFor, type Shock } from "../lib/play";
 import { Playhead } from "../lib/playhead";
 import { readFeed } from "../lib/recent";
 import { intensity, shakingReach } from "../lib/shaking";
 import { distanceKm } from "../lib/traveltime";
 import type { Site } from "../lib/types";
-import { disc } from "../lib/waves";
+import { disc, hexagons } from "../lib/waves";
+import { badgeFrom } from "../lib/pins";
 import { ALERT_OVERHEAD, felt, readQuakes, readTowns, search, Stations, warningAt, WorldTimes } from "../lib/world";
 
 const load = (f: string) => JSON.parse(readFileSync(`public/data/${f}`, "utf8"));
@@ -76,6 +77,12 @@ describe("playing an earthquake", () => {
     expect(rows.map((r) => r.name)).toEqual(expect.arrayContaining(["Tokyo", "Sendai"]));
     expect(rows.map((r) => r.s)).toEqual(rows.map((r) => r.s).sort((a, b) => a - b));
   });
+  it("opens on an earthquake that reached people, not a larger one at sea", () => {
+    const sea = { ...tohoku, id: "sea", lat: -3.8, lon: 148.9, mag: 5.8, depth: 10 };
+    const city = { ...tohoku, id: "city", lat: 40.8, lon: 29.2, mag: 5.2, depth: 10 };
+    expect(mostFelt([sea, city], towns)!.id).toBe("city");
+    expect(mostFelt([sea], towns)).toBeNull();
+  });
   it("gives no alert where nobody shares data", () => {
     expect(alertTime({ ...tohoku, lat: 14.6, lon: 121 }, stations, times)).toBeNull();
     expect(alertTime({ ...tohoku, lat: -41.3, lon: 174.8 }, stations, times)).toBeLessThan(15);
@@ -131,5 +138,28 @@ describe("the playhead", () => {
     expect(h.pause(5)).toBe(100);
     h.speed = 30;
     expect(h.pause(5)).toBeLessThan(17);
+  });
+});
+
+describe("the population layer", () => {
+  it("draws a hexagon for each cell with enough people, brighter where more live", () => {
+    const f = (list: number[]) => Float32Array.from(list);
+    const out = hexagons({ lat: f([0, 60, 0]), lon: f([0, 90, 10]), people: f([49, 60, 2e6]) });
+    expect(out.length).toBe(8); // the first has too few people
+    expect(out[0]).toBeCloseTo(0.75, 5);
+    expect(out[3]).toBe(0);
+    expect(out[7]).toBe(4);
+    expect(out[2]! / out[6]!).toBeCloseTo(2, 3); // the map stretches twofold at 60 degrees north
+  });
+});
+
+describe("badges on the map", () => {
+  it("lets few places of a common kind compete from afar, all of a rare one, and everything from close up", () => {
+    const at = (n: number, zoom: number) => Array.from({ length: n }, (_, id) => badgeFrom(id, n, 700)).filter((z) => z <= zoom).length;
+    const whole = Math.floor(Math.log2((40075 * 800) / (512 * 1400)));
+    expect(at(100, whole)).toBe(100);
+    expect(at(8000, whole)).toBeGreaterThan(200);
+    expect(at(8000, whole)).toBeLessThan(300);
+    expect(at(8000, 11)).toBe(8000);
   });
 });

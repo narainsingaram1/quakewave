@@ -93,7 +93,7 @@ def quakes() -> None:
         if p["type"] != "earthquake" or p["mag"] is None:
             continue
         year = datetime.fromtimestamp(p["time"] / 1000, UTC).year
-        rows.append([year, round(p["mag"], 1), round(lat, 2), round(lon, 2), round(max(depth or 10, 0)), p["place"] or ""])
+        rows.append([year, round(p["mag"], 1), round(lat, 2), round(lon, 2), round(max(depth or 10, 0)), p["place"] or "", *([f["id"]] if round(p["mag"], 1) >= 7 else [])])  # the id finds its ShakeMap
     (OUT / "quakes.json").write_text(json.dumps(rows, separators=(",", ":"), ensure_ascii=False))
     print(len(rows), "earthquakes of magnitude 6 or more since 1950")
 
